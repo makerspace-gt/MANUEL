@@ -464,6 +464,16 @@ Das Journal von systemd ist auf 1 GB begrenzt, siehe [ADR 72](adr/0072-firmware-
       Kalibriert am 11.11.2026 mit einem Wasserkocher mit 2200 W laut Typenschild, ohne Multimeter mit 230 V. Tasmota antwortete mit `VoltageSetCal` 1611 und `PowerSetCal` 12367. Werte im Log vor 06:57 Uhr sind unkalibriert. Zur Kontrolle zeigte die Steckdose um 07:07 Uhr 230,9 V, ein Multimeter maß 229,7 V. Die Spannung stimmt damit auf 0,5 Prozent. Die Leistung hängt an der Angabe auf dem Typenschild und ist auf einige Prozent genau. MANUEL zog im Leerlauf rund 20 bis 28 W bei einem Leistungsfaktor von 0,68.
 
    6. Im Router der Steckdose eine feste Adresse geben.
+   7. Das WLAN wechseln. Ist das alte WLAN noch erreichbar, trägt `Backlog SSID2 <wlan>; Password2 <passwort>` in der Console das neue als zweites Netz ein, und alle Einstellungen bleiben. Ist es nicht mehr erreichbar, hilft nur ein Zurücksetzen. 6-mal Drücken für den Modus zum Einrichten des WLAN klappte am 02.12.2026 nicht, vermutlich wegen `SetOption73 1`. Stattdessen die Taste 40 Sekunden halten oder den Strom 30 Sekunden trennen und dann 6-mal im Abstand von etwa 2 Sekunden ein- und ausstecken, siehe [Device Recovery](https://tasmota.github.io/docs/Device-Recovery/). MANUEL dabei nicht an der Steckdose betreiben. Danach Schritt 1.1 bis 1.4 wiederholen und die Kalibrierung ohne neue Messung direkt setzen:
+
+      ```
+      Template {"NAME":"NOUS A1T","GPIO":[32,0,0,0,2720,2656,0,0,2624,320,224,0,0,0],"FLAG":0,"BASE":49}
+      Module 0
+      Backlog PowerOnState 1; SetOption73 1; DeviceName MANUEL; VoltRes 1; WattRes 2
+      Backlog VoltageCal 1611; PowerCal 12367
+      ```
+
+      Ändert sich die Adresse, `NOUS_URL` in `/etc/manuel/metrics.env` anpassen.
 2. Adresse und Passwort der Steckdose auf MANUEL eintragen. Die Datei liegt nur auf dem Gerät und ist nur für root lesbar. Ohne `NOUS_URL` bleiben die Spalten für Strom leer.
 
 ```bash

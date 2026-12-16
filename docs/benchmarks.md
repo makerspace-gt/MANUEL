@@ -228,7 +228,7 @@ Gemessen am 15.12.2026 von 22:34 bis 22:43 Uhr mit Ollama 0.40.21, 1 Lauf zum Au
 - Die Vorhersagen von MTP trafen bei `qwen4:35b-a3b` nur zu rund 37 Prozent zu, bei `qwen3.6:35b-a3b` zu rund 80 Prozent. Das erklärt vermutlich einen Teil des Abstands. Ob andere Prompts oder weniger Vorhersagen je Schritt helfen, ist nicht gemessen.
 - Im Grafikspeicher sind 1,9 GiB Grundlast schon abgezogen.
 
-Ob `qwen4:35b-a3b` besser antwortet und der Zeitverlust sich damit lohnt, ist offen. Das zeigt erst ein Probelauf nach [ADR 70](adr/0070-aufwertung-des-datensatzes-je-modell-messen.adoc).
+Der Probelauf zur Qualität vom 16.12.2026 steht in [ADR 70](adr/0070-aufwertung-des-datensatzes-je-modell-messen.adoc). Er zeigt keinen klaren Gewinn, `qwen3.6:35b-a3b` bleibt vorerst das Hauptmodell.
 
 ## Decision-Modelle im Test
 

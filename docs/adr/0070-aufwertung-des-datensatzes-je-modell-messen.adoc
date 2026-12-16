@@ -56,6 +56,27 @@ Ein Probelauf mit 8 Tickets je Aufgabe vom 20. und 21.11.2026 verglich beide mit
 
 8 Tickets reichen nicht für ein Urteil, die Intervalle überlappen sich überall. Die Wattstunden enthalten außerdem Last aus Tests des Teams, die am 20.11. zur gleichen Zeit liefen. Für volle Läufe kommen daher nur Modelle in Frage, die neben Zammad in Ollama laufen.
 
+=== Probelauf mit Qwen4
+
+Am 16.12.2026 lief `qwen4:35b-a3b` mit denselben 8 Tickets je Aufgabe gegen `qwen3.6:35b-a3b`. Beide liefen neu, weil sich seit November der Prompt für den Lösungsansatz und die Einstellungen von Ollama geändert haben. Die Zahlen stehen in {repo}/eval/results/enrich/probe-2026-12-16/summary.csv[summary.csv].
+
+[cols="3,2,2",options="header"]
+|===
+|Aufgabe |`qwen3.6:35b-a3b` |`qwen4:35b-a3b`
+|Kategorie, gleicher Eintrag |5 von 6, einmal leer |5 von 7
+|Marke und Bezeichnung, wo gepflegt |5 von 5 |5 von 5
+|Defekt, Ähnlichkeit im Median |0,89 |0,80
+|Lösungsansatz laut Richter |1 von 2 |2 von 2
+|Lösungsansatz, Wörter im Mittel |70 |114
+|Lösungsansatz, Sekunden im Median |9 |21
+|===
+
+* Bei Kategorie, Marke und Bezeichnung liegen beide gleichauf. Das Ticket, das `qwen3.6:35b-a3b` leer ließ, ordnete `qwen4:35b-a3b` falsch ein, aber in der richtigen ORA-Gruppe.
+* Beim Lösungsansatz schreibt `qwen4:35b-a3b` ausführlicher und nennt in 7 statt 4 von 8 Notizen, was der Gast mitbringen soll. Werkzeug verlangt keines der beiden vom Gast.
+* Beide begründen nicht jeden Schritt, obwohl der Prompt das verlangt. Das ist ein Punkt für den Prompt, nicht für die Wahl des Modells.
+
+8 Tickets reichen nicht für ein Urteil, beim Lösungsansatz sind es nur 2 mit gepflegter Lösung. Ein klarer Gewinn, der das langsamere Tempo aus {repo}/docs/benchmarks.md[benchmarks.md] aufwiegt, zeigt sich nicht. `qwen3.6:35b-a3b` bleibt deshalb vorerst das Hauptmodell.
+
 === Konsequenzen
 
 * Gut, weil jedes Modell an denselben Tickets mit denselben Prompts läuft und ein Lauf mit gleichem Seed dieselbe Stichprobe zieht.

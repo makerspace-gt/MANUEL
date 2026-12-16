@@ -1,0 +1,11 @@
+task,run,field,tickets,errors,filled_human,filled_model,gained,filled_after,compared,hits,hit_rate,hit_lower,hit_upper,top_hits,similarity
+category,qwen3.6-35b-a3b,device_type,7,0,7,6,0,7,6,5,0.833,0.436,0.97,5,
+category,qwen4-35b-a3b,device_type,7,0,7,7,0,7,7,5,0.714,0.359,0.918,6,
+device,qwen3.6-35b-a3b,brand,8,0,4,6,3,7,3,3,1,0.439,1,,
+device,qwen3.6-35b-a3b,device_model,8,0,3,2,0,3,2,2,1,0.342,1,,
+device,qwen4-35b-a3b,brand,8,0,4,6,3,7,3,3,1,0.439,1,,
+device,qwen4-35b-a3b,device_model,8,0,3,2,0,3,2,2,1,0.342,1,,
+problem,qwen3.6-35b-a3b,problem_reported,8,0,6,6,1,7,0,0,,,,,0.888
+problem,qwen4-35b-a3b,problem_reported,8,0,6,7,1,7,0,0,,,,,0.802
+solution,qwen3.6-35b-a3b,solution,8,0,2,8,6,8,2,1,0.5,0.095,0.905,1,
+solution,qwen4-35b-a3b,solution,8,0,2,8,6,8,2,2,1,0.342,1,2,

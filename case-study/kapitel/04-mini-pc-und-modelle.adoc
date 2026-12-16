@@ -127,7 +127,7 @@ sudo podman run -d --name llamacpp-vulkan --security-opt label=disable \
 
 * `qwen3.6:35b-a3b` ist als Mixture-of-Experts-Modell mit rund 3B aktiven Parametern je Token unter den größeren Modellen am schnellsten <<adr-0023>>.
 * Es versteht Deutsch und Bilder, etwa Fotos von Typenschildern.
-* Der Nachfolger `qwen4:35b-a3b` generiert auf dem Mini-PC gut 40 Prozent langsamer, gemessen am 15.12.2026 mit 22 statt 37 bis 40 Token pro Sekunde. Ein neueres Modell gleicher Bezeichnung ist also nicht von selbst schneller. Ob es besser antwortet, ist noch nicht geprüft.
+* Der Nachfolger `qwen4:35b-a3b` generiert auf dem Mini-PC gut 40 Prozent langsamer, gemessen am 15.12.2026 mit 22 statt 37 bis 40 Token pro Sekunde. Ein neueres Modell gleicher Bezeichnung ist also nicht von selbst schneller. In einem Probelauf mit 8 Tickets je Aufgabe ordnete es gleich gut ein und schrieb ausführlichere Lösungsansätze, ein klarer Gewinn zeigte sich nicht <<adr-0070>>.
 * Für schwierige Fälle käme `qwen3.8:27b` mit rund 100 Sekunden für eine lange Antwort in Frage.
 
 === Speicher

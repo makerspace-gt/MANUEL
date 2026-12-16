@@ -214,6 +214,22 @@ Die Spalte für das Neuladen zeigt den Median aus 5 Wechseln mit Datei im Zwisch
 
 Der Gesamtbedarf von `qwen3.6:35b-a3b` liegt mit llama.cpp bei rund 30 GiB, also 16 GiB UMA und etwa 14 GiB Rest. `gemma4:31b` erreicht bis zu 37 GiB.
 
+## Qwen4
+
+Gemessen am 15.12.2026 von 22:34 bis 22:43 Uhr mit Ollama 0.40.21, 1 Lauf zum Aufwärmen und 5 gemessenen Läufen in 1 Durchgang. Das laufende Ollama blieb dafür in Betrieb. Die Bedingungen weichen von den Runden im November ab, deshalb lief `qwen3.6:35b-a3b` neu mit. UMA steht auf 32 GiB, dazu kommen 15 GiB GTT, der KV-Cache ist `q8_0`, Flash Attention ist an, und Ollama bedient zwei Anfragen gleichzeitig. Skript und Rohdaten liegen in [eval/results/2026-12-15-qwen4](../eval/results/2026-12-15-qwen4/run.sh). Alle Werte stehen für Prompts mit 512 und 4096 Tokens.
+
+| Modell | Generierung in Token/s | Prompt in Token/s | Erstes Token in s | Gesamtzeit in s | Grafikspeicher in GiB | Höchste Temperatur |
+|---|---|---|---|---|---|---|
+| `qwen3.6:35b-a3b` | 39,7 / 37,3 | 437 / 463 | 1,2 / 8,9 | 6,2 / 14,3 | 22,2 | 55 °C |
+| `qwen4:35b-a3b` | 22,5 / 22,4 | 336 / 364 | 1,5 / 11,3 | 10,4 / 20,2 | 22,8 | 57 °C |
+
+- `qwen4:35b-a3b` generiert gut 40 Prozent langsamer und verarbeitet Prompts gut 20 Prozent langsamer. Die Antwort auf einen langen Prompt dauert 20 statt 14 Sekunden.
+- Die Datei ist mit 36 GB deutlich größer als die 22 GB von `qwen3.6:35b-a3b`. Auf der GPU braucht das Modell trotzdem fast gleich viel. Die übrigen 13,1 GiB sind eine Tabelle mit Embeddings je Schicht, die Ollama im Arbeitsspeicher einblendet und nur bei Bedarf liest.
+- Die Vorhersagen von MTP trafen bei `qwen4:35b-a3b` nur zu rund 37 Prozent zu, bei `qwen3.6:35b-a3b` zu rund 80 Prozent. Das erklärt vermutlich einen Teil des Abstands. Ob andere Prompts oder weniger Vorhersagen je Schritt helfen, ist nicht gemessen.
+- Im Grafikspeicher sind 1,9 GiB Grundlast schon abgezogen.
+
+Ob `qwen4:35b-a3b` besser antwortet und der Zeitverlust sich damit lohnt, ist offen. Das zeigt erst ein Probelauf nach [ADR 70](adr/0070-aufwertung-des-datensatzes-je-modell-messen.adoc).
+
 ## Decision-Modelle im Test
 
 Gemessen am 06.11.2026 mit Ollama 0.40.15 an 83 frei erfundenen deutschen Tickets aus [eval/decision/tickets.tsv](../eval/decision/tickets.tsv). Die Etiketten haben wir selbst vergeben, die Schwelle stammt aus demselben Testsatz. Die Werte eignen sich deshalb für den Vergleich, nicht als endgültige Schwelle. Von den Tickets sind 49 sicherheitsrelevant und 34 harmlos. Die Spalte Fehlalarme ohne Übersehen nennt die Fehlalarme bei der niedrigsten Schwelle, die keinen Fall übersieht. Sprachmodelle liefern nur Ja oder Nein und liefen nur mit deutschen Anweisungen.

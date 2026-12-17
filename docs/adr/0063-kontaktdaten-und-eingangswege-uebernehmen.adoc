@@ -50,6 +50,8 @@ Nachtrag vom 17.12.2026, Makro und Trigger statt Filter. Im echten Zammad beginn
 
 Eine Zählung im echten Zammad zeigte, dass beim Kontaktformular in 35 von 37 Anfragen der letzten 180 Tage der Gast schon zur Adresse im Formular passt. Bei sipgate gehörten 16 von 110 Anrufen noch sipgate. Am meisten hilft das Makro also bei Anrufen. Lokal lief es auf Zammad 7.3.1 mit zehn erfundenen Anfragen, darunter eine mehrdeutige Nummer, ein abweichender Name und ein von Hand gewählter Gast. Der zweite Lauf änderte nichts.
 
+Beim ersten Versuch im echten Zammad blieb der Name aus dem Kontaktformular liegen. Bringt eine Mail keinen Namen mit, trägt Zammad beim neuen Gast die E-Mail-Adresse als Namen ein, und das Makro hielt sie für einen abweichenden Namen. Ein Name mit @ gilt seitdem als leer.
+
 === Konsequenzen
 
 * Gut, weil Gäste mit Anrufen und Mails unter einem Konto zusammenkommen.

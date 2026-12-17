@@ -146,8 +146,10 @@ module ManuelContact
     User.create!(roles: Role.where(name: 'Customer'), created_by_id: 1, updated_by_id: 1, **attributes)
   end
 
+  # Zammad enters the email address as name when a mail brings none, that counts as empty
   def fill_name(user, name)
     stored = "#{user.firstname} #{user.lastname}".squish
+    stored = '' if stored.include?('@')
     return [[], []] if name.blank? || stored.casecmp?(name)
     return [[], ['Im Formular steht ein anderer Name als beim Gast.']] if stored.present?
 

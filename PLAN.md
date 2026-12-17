@@ -382,7 +382,9 @@ git push
 - [ ] Prüfen, dass der Status des Anbieters nach der ersten Anfrage grün ist
 - [ ] bge-m3 als Embedding-Modell beim Anbieter eintragen
 - [ ] Speicherverbrauch von Elasticsearch in Beszel beobachten, weil dort auch die Vektoren der semantischen Suche liegen. Die Zammad-Rolle erlaubt bisher 4 GB
-- [ ] Dienst aus [category_check/](category_check/README.md) im Betrieb auf MANUEL starten, nur auf der Tailnet-Adresse, und `MANUEL_CATEGORY_CHECK_URL` im echten Zammad setzen. Nach den ersten Terminen die Tags `category-differs` zählen, siehe [ADR 68](docs/adr/0068-art-des-geraets-mit-d3-pruefen.adoc)
+- [x] Whisper und den Dienst aus [category_check/](category_check/README.md) auf MANUEL für das echte Zammad öffnen, nur auf der Tailnet-Adresse, seit dem 17.12.2026
+- [ ] Container mit Tailscale neben dem echten Zammad ausrollen und prüfen, dass es Ollama, Whisper und die Geräteart erreicht, siehe [ADR 42](docs/adr/0042-tailscale-als-uebergang-bis-netbird-nutzen.adoc)
+- [ ] `MANUEL_CATEGORY_CHECK_URL` im echten Zammad setzen. Nach den ersten Terminen die Tags `category-differs` zählen, siehe [ADR 68](docs/adr/0068-art-des-geraets-mit-d3-pruefen.adoc)
 - [ ] Agenten Ticket Categorizer für die Art des Geräts mit der Liste aus dem Vorabtest und Ticket Text Extractor für die übrigen Felder anlegen
 - [ ] Nach den ersten zwei Terminen den Anteil falscher Kategorien zählen. Ab 5 Prozent oder auf Wunsch des Teams auf n8n mit `d3:9b` und Rückfrage umsteigen, siehe [ADR 40](docs/adr/0040-mit-dem-ticket-categorizer-von-zammad-beginnen.adoc)
 - [x] Custom AI Agent für den Reparaturansatz mit Nachfragen bei zu wenig Angaben, als Code in [agents.rb](zammad/agents.rb), am 15.11.2026 an einer Nähmaschine getestet, siehe [ADR 61](docs/adr/0061-loesungsansatz-eine-woche-vor-dem-termin-schreiben.adoc)

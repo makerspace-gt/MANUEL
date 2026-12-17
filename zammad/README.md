@@ -116,7 +116,9 @@ Steht die neue Helpdesk-VM am 01.12.2026 nicht, startet MANUEL am 05.12. am alte
 
 Die Rolle kann das seit dem Branch `manuel-anbindung` von docker-compose-server, noch nicht auf main. Ohne die Variable `zammad_manuel` bleibt alles wie bisher.
 
-1. **Netzweg.** Der Server braucht Zugang zum Tailnet und eine Regel, nach der er auf MANUEL nur Ollama und die Prüfung mit d3 erreicht, siehe [ADR 47](../docs/adr/0047-dienste-zum-testen-im-tailnet-oeffnen.adoc). Später übernimmt das NetBird.
+Seit dem 17.12.2026 läuft das alte Zammad mit 7.3.1. Die Dateien aus diesem Ordner kommen nun einzeln über den Branch `zammad-7.3` dazu, siehe [ADR 74](../docs/adr/0074-zammad-7-3-vor-dem-start.adoc). Die Schritte unten beschreiben noch den ursprünglichen Weg in einem Zug.
+
+1. **Netzweg.** Ein Container mit Tailscale neben Zammad leitet `http://manuel` an MANUEL weiter, siehe [ADR 42](../docs/adr/0042-tailscale-als-uebergang-bis-netbird-nutzen.adoc). Eine Regel im Tailnet erlaubt ihm nur Ollama, Whisper und die Prüfung mit d3, siehe [ADR 47](../docs/adr/0047-dienste-zum-testen-im-tailnet-oeffnen.adoc). Später übernimmt das NetBird.
 2. **Variablen** für den Host in `group_vars` oder `host_vars`:
 
    ```yaml

@@ -26,7 +26,7 @@ Anrufe auf den Anrufbeantworter kommen als Mail von sipgate mit der Aufnahme im 
 
 == Entscheidung
 
-Vorgeschlagen wird whisper.cpp auf MANUEL mit dem Modell `large-v3-turbo`, angesteuert vom Scheduler in Zammad. Der Dienst läuft im Netz der Testumgebung ohne eigenen Port, siehe {repo}/testumgebung/compose.override.yml[compose.override.yml]. Das Image ist auf einen Stand vom 30.10.2026 festgelegt.
+Vorgeschlagen wird whisper.cpp auf MANUEL mit dem Modell `large-v3-turbo`, angesteuert vom Scheduler in Zammad. Der Dienst läuft in der Testumgebung und ist für das echte Zammad seit dem 17.12.2026 auch über das Tailnet auf Port 8081 erreichbar, siehe xref:0047-dienste-zum-testen-im-tailnet-oeffnen.adoc[ADR 47] und {repo}/testumgebung/compose.override.yml[compose.override.yml]. Das Image ist auf einen Stand vom 30.10.2026 festgelegt.
 
 {repo}/zammad/voicemail.rb[voicemail.rb] wird als Initializer eingebunden und läuft alle fünf Minuten. Es schickt die Aufnahme einer neuen Voicemail an `MANUEL_WHISPER_URL` und schreibt den Text als interne Notiz. Ist der Text leer, bekommt das Ticket `no-info` und wird geschlossen. Das ersetzt den Trigger, der am Text von sipgate hängt.
 

@@ -94,9 +94,11 @@ Dieses Kapitel steht noch in Stichpunkten.
 ** Zammad, Postgres, Redis und Memcached folgen jetzt ihrer Nebenversion. Kleine Updates kommen damit von selbst, große nur nach einer Änderung in Ansible. Elasticsearch bietet solche Tags nicht an und bleibt auf einer festen Version.
 * Eine Panne gab es dabei. Das Backup schaltet den Abruf der Mails ab, solange es läuft. Eines startete während des Updates von selbst und brach ab, als die Datenbank neu angelegt wurde. Der Abruf blieb aus und weitere Backups wurden übersprungen, bis es nach gut einer halben Stunde bei der Prüfung auffiel. Nach einem Update gehört deshalb ein Blick auf Mailabruf und Backup dazu, gesunde Container allein reichen nicht.
 * Am selben Tag wurden die Kontakte übernommen, also Telefonnummern vereinheitlicht und Anrufe ihren Gästen zugeordnet <<adr-0058>>.
-* Die Anbindung von MANUEL ist vorbereitet. Ein Container neben Zammad verbindet es über Tailscale mit dem Mini-PC <<adr-0042>> und erreicht dort nur Ollama, Whisper und die Geräteart mit d3 <<adr-0047>>. Die KI in Zammad bleibt dabei noch aus.
-* Als erste Funktion ist die Transkription auf Klick vorbereitet. Ein Makro schickt alle Aufnahmen eines Tickets an Whisper, jede bekommt eine eigene interne Notiz <<adr-0064>>. Der Text von sipgate bleibt daneben stehen, so lassen sich beide vergleichen. Automatisch läuft nichts, auch weil Whisper im Test aus Stille ein „Vielen Dank.“ machte.
-* Noch offen sind die Übernahme der Felder und Tags und das Einschalten der KI.
+* Seit dem Abend des 17.12.2026 ist MANUEL mit dem echten Zammad verbunden. Ein Container neben Zammad leitet die Anfragen über Tailscale an den Mini-PC weiter <<adr-0042>>. Erlaubt sein sollen dort nur Ollama, Whisper und die Geräteart mit d3 <<adr-0047>>. Im Test waren auch andere Dienste erreichbar, weil eine ältere Regel im Tailnet noch alles erlaubt.
+* Die erste Funktion ist die Transkription auf Klick. Ein Makro schickt alle Aufnahmen eines Tickets an Whisper, jede bekommt eine eigene interne Notiz <<adr-0064>>. Der Text von sipgate bleibt daneben stehen, so lassen sich beide vergleichen. Automatisch läuft nichts, auch weil Whisper im Test aus Stille ein „Vielen Dank.“ machte.
+* Als zweite Funktion fasst `qwen3.6:35b-a3b` Tickets zusammen, sobald jemand sie öffnet. Der erste Versuch brach nach fünf Minuten ab. Auf dem Mini-PC rechnete gerade ein anderes Projekt mit einem anderen Modell, und beide passten nicht zugleich in den Speicher. Wer sich einen kleinen Rechner teilt, braucht also Absprachen über die Zeiten.
+* Gruppen und Rollen tragen jetzt die neutralen Namen. Regeln und Postfächer liefen ohne Änderung weiter, weil Zammad sie über die Nummer der Gruppe zuordnet. Kein Ticket ging verloren <<adr-0060>>.
+* Noch offen sind die Übernahme der Felder und Tags, die neuen Regeln und die eigenen KI-Agenten.
 
 === Grundsätze
 

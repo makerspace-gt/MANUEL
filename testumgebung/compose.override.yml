@@ -49,7 +49,8 @@ services:
       - n8n-data:/home/node/.n8n
 
   # Transcribes voicemails locally instead of sipgate, see docs/adr/0064-voicemails-lokal-transkribieren.adoc.
-  # Only reachable inside the network of the stack, Zammad calls it as http://whisper:8080/inference.
+  # The test instance calls it as http://whisper:8080/inference, the Zammad of the helpdesk through the
+  # tailnet as http://manuel:8081/inference.
   whisper-model:
     image: docker.io/curlimages/curl:8.11.1
     user: "0"
@@ -64,6 +65,8 @@ services:
     command: ["--model", "/models/ggml-large-v3-turbo.bin", "--host", "0.0.0.0", "--port", "8080", "--language", "de", "--convert"]
     devices:
       - /dev/dri:/dev/dri
+    ports:
+      - "${MANUEL_BIND_IP:-127.0.0.1}:8081:8080"
     security_opt:
       - label=disable
     volumes:
@@ -73,7 +76,8 @@ services:
         condition: service_completed_successfully
 
   # Checks the device type with d3:9b in Ollama, see docs/adr/0068-art-des-geraets-mit-d3-pruefen.adoc.
-  # Only reachable inside the network of the stack, Zammad calls it as http://category-check:8090/check.
+  # The test instance calls it as http://category-check:8090/check, the Zammad of the helpdesk through the
+  # tailnet as http://manuel:8090/check.
   category-check:
     image: docker.io/library/python:3.13.7-slim
     restart: always
@@ -81,6 +85,8 @@ services:
     environment:
       OLLAMA_URL: http://${MANUEL_BIND_IP:-127.0.0.1}:11434
       CACHE: /cache/vectors.json
+    ports:
+      - "${MANUEL_BIND_IP:-127.0.0.1}:8090:8090"
     security_opt:
       - label=disable
     volumes:

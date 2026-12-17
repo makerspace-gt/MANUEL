@@ -7,6 +7,7 @@ ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
 Status:: angenommen
 Datum:: 2026-11-28
 Beteiligte:: Michael Prange
+Überarbeitet:: 2026-12-17, Update ohne Generalprobe ausgeführt
 
 == Kontext und Problem
 
@@ -37,6 +38,8 @@ Gelesen wurden die Änderungen von 7.2.2 bis 7.3.0 an allen Stellen, an denen MA
 |===
 
 Neu in 7.3 ist eine Übersetzung von Nachrichten über einen externen Dienst. Sie ist ab Werk aus und bleibt aus, weil Text dabei das Haus verlassen würde, siehe xref:0048-keine-personenbezogenen-daten-nach-aussen-geben.adoc[ADR 48].
+
+Nachtrag vom 17.12.2026. Das echte Zammad wurde an diesem Tag von 7.2.0 auf 7.3.1 aktualisiert, nicht vor dem 05.12. und ohne vorherige Generalprobe. Abgesichert war das Update durch ein eigenes Backup direkt davor. Den Rückweg über dieses Backup haben wir nicht geprobt. Update und Anbindung von MANUEL sind jetzt zwei getrennte Schritte, damit die Ursache eines Fehlers leichter zu finden ist. Statt auf feste Versionen zeigen die Images von Zammad, Postgres, Redis und Memcached auf ihre Nebenversion, etwa `7.3`, und bekommen kleine Updates automatisch. Elasticsearch bleibt auf einer festen Version, weil es dort keine solchen Tags gibt.
 
 === Konsequenzen
 

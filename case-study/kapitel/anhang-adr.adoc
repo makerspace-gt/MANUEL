@@ -157,5 +157,7 @@ include::../../docs/adr/0074-zammad-7-3-vor-dem-start.adoc[]
 
 include::../../docs/adr/0075-geraet-und-defekt-auf-klick-erkennen.adoc[]
 
+include::../../docs/adr/0076-strom-gefahren-und-pruefung-aus-dem-katalog-vorschlagen.adoc[]
+
 :leveloffset: -2
 :sectnums:

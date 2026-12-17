@@ -1,0 +1,63 @@
+ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
+[[adr-0076]]
+= 0076 Strom, Gefahren und Prüfung aus dem Katalog vorschlagen
+
+[horizontal]
+Status:: angenommen
+Datum:: 2026-12-17
+Beteiligte:: Michael Prange
+
+== Kontext und Problem
+
+Nach xref:0056-gefahren-am-geraet-festhalten.adoc[ADR 56] kommen die Gefahren als Vorschlag aus dem Katalog ins Ticket, offen war, wer sie einträgt. Der Katalog kennt auch die übliche Stromversorgung. Das Feld für die Prüfung nach VDE 0701 kennt den Wert empfohlen, den bisher niemand setzt. Wer füllt diese drei Felder?
+
+== Entscheidungskriterien
+
+* Gleiche Geräte bekommen gleiche Vorschläge
+* Angaben von Menschen und Gästen gehen vor
+* Es funktioniert auch, wenn MANUEL nicht läuft
+
+== Betrachtete Optionen
+
+* Sprachmodell schließt aus dem Text auf alle drei Felder
+* Feste Regel aus dem Katalog, sobald die Art des Geräts gesetzt ist
+* Weiter von Hand
+
+== Entscheidung
+
+Gewählt wird die feste Regel in {repo}/zammad/catalog_defaults.rb[catalog_defaults.rb]. Sie läuft in Zammad beim Speichern, wenn sich die Art des Geräts ändert, egal ob ein Mensch oder ein Agent sie setzt.
+
+* *Stromversorgung.* Der Wert aus dem Katalog, wenn dort genau einer steht. Das gilt für 268 der 347 Einträge, die der Categorizer kennt. Bei mehreren, etwa 230 V oder Akku beim Staubsauger, bleibt das Feld leer. Nennt der Gast die Stromversorgung, trägt der Agent nach xref:0075-geraet-und-defekt-auf-klick-erkennen.adoc[ADR 75] sie ein und darf dabei den Vorschlag ersetzen.
+* *Gefahren.* Die Werte aus dem Katalog. Nur 13 der 347 Einträge haben welche.
+* *Prüfung.* Empfohlen bei 230 V. Solange die Stromversorgung leer ist, reicht es, dass der Katalog 230 V als Möglichkeit nennt. Ja und Nein setzen nur Menschen.
+* Ein Vorschlag, den niemand geändert hat, geht bei einer neuen Art mit. Alles andere bleibt stehen.
+
+=== Konsequenzen
+
+* Gut, weil die Vorschläge nachvollziehbar sind und kein Modell rechnet.
+* Gut, weil mehr Geräte mit 230 V eine Empfehlung zur Prüfung bekommen, bevor jemand sie öffnet.
+* Schlecht, weil eine falsche Art auch falsche Vorschläge macht.
+* Schlecht, weil ein leeres Feld Gefahren nicht heißt, dass ein Gerät ungefährlich ist.
+* Schlecht, weil ein Gerät mit Netzteil oder Akku keine Empfehlung bekommt, auch wenn das Ladegerät selbst am Netz hängt.
+
+== Vor- und Nachteile der Optionen
+
+=== Sprachmodell
+
+* Gut, weil es Sonderfälle aus dem Text erkennt.
+* Schlecht, weil es bei gleichen Geräten verschieden antworten kann und eine übersehene Gefahr schwer auffällt.
+
+=== Feste Regel
+
+* Gut, weil sie immer gleich antwortet.
+* Schlecht, weil der Katalog gepflegt werden muss.
+
+=== Von Hand
+
+* Gut, weil ein Mensch das Gerät sieht.
+* Schlecht, weil die Felder am Termin oft leer bleiben.
+
+== Quellen
+
+* {repo}/katalog/kategorien.tsv[Katalog], Spalten power und hazards, gezählt am 17.12.2026
+* Festlegung von Michael Prange am 17.12.2026, Prüfung auf empfohlen setzen

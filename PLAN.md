@@ -392,7 +392,8 @@ git push
 - [ ] `MANUEL_CATEGORY_CHECK_URL` im echten Zammad setzen. Nach den ersten Terminen die Tags `category-differs` zählen, siehe [ADR 68](docs/adr/0068-art-des-geraets-mit-d3-pruefen.adoc)
 - [x] Agenten für Art des Geräts und Defekt laut Anmeldung mit Makro und ausgeschaltetem Trigger bauen, am 17.12.2026 lokal geprüft, siehe [ADR 75](docs/adr/0075-geraet-und-defekt-auf-klick-erkennen.adoc)
 - [ ] Makro „Gerät und Defekt erkennen“ im echten Zammad ausrollen und ausprobieren, danach über den Trigger entscheiden
-- [ ] Agenten für Marke, Bezeichnung und die übrigen Felder anlegen
+- [x] Agent für Marke, Bezeichnung, Alter und Stromversorgung und feste Regel für Strom, Gefahren und Prüfung bauen, am 17.12.2026 lokal geprüft, siehe [ADR 76](docs/adr/0076-strom-gefahren-und-pruefung-aus-dem-katalog-vorschlagen.adoc)
+- [ ] Mit dem Team klären, für welche Geräte die Prüfung nach VDE 0701 empfohlen sein soll, bisher bei 230 V
 - [ ] Nach den ersten zwei Terminen den Anteil falscher Kategorien zählen. Ab 5 Prozent oder auf Wunsch des Teams auf n8n mit `d3:9b` und Rückfrage umsteigen, siehe [ADR 40](docs/adr/0040-mit-dem-ticket-categorizer-von-zammad-beginnen.adoc)
 - [x] Custom AI Agent für den Reparaturansatz mit Nachfragen bei zu wenig Angaben, als Code in [agents.rb](zammad/agents.rb), am 15.11.2026 an einer Nähmaschine getestet, siehe [ADR 61](docs/adr/0061-loesungsansatz-eine-woche-vor-dem-termin-schreiben.adoc)
 - [ ] Custom AI Agent für erkannte Kontaktdaten anlegen, er schreibt nur interne Notizen

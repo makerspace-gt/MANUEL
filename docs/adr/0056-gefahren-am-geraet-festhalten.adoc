@@ -42,7 +42,7 @@ Netzspannung allein ist kein Wert. Ist die Art des Geräts gesetzt, kommen ihre 
 * Gut, weil die Gefahr im Ticket steht, bevor jemand das Gerät öffnet.
 * Gut, weil häufige Fälle über den Katalog sicher markiert sind.
 * Schlecht, weil eine Gefahr, die nur eine Bauart betrifft, keine Vorgabe bekommt. Das Kriterium für `d3:9b` muss für solche Fälle zu den neuen Werten passen.
-* Schlecht, weil noch offen ist, wer den Vorschlag ins Ticket schreibt, ein Agent in Zammad oder ein Workflow.
+* Den Vorschlag schreibt seit dem 17.12.2026 eine feste Regel ins Ticket, siehe xref:0076-strom-gefahren-und-pruefung-aus-dem-katalog-vorschlagen.adoc[ADR 76].
 
 == Vor- und Nachteile der Optionen
 

@@ -7,7 +7,7 @@ ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
 Status:: angenommen
 Datum:: 2026-11-15
 Beteiligte:: Michael Prange
-Überarbeitet:: 2026-11-15, Trigger mit Ergänzung statt KI-Agent, dazu ein Makro
+Überarbeitet:: 2026-11-15, Trigger mit Ergänzung statt KI-Agent, dazu ein Makro, und 2026-12-17, eigene Datei und Anfragen mit Termin
 
 == Kontext und Problem
 
@@ -30,11 +30,13 @@ Am Empfang muss für Spontane ein Betreff eingetippt werden, obwohl die Art des 
 Gewählt wird ein Trigger mit einer kleinen Ergänzung, ohne KI. Zuerst lief ein Agent vom Typ Ticket Title Rewriter. Er übernahm die Marke, das Gerät aber nicht. Beide Probleme hatten dieselbe Ursache. Zammad erwartet bei Baum-Feldern als Wert einen Pfad aus Namen. Bei uns ist der Wert nach xref:0013-eintraege-mit-hierarchischem-schluessel-kennzeichnen.adoc[ADR 13] ein Schlüssel. Der Agent sah deshalb `21.18.593` statt Aktenvernichter ({zammad-src}/app/services/service/ai/agent/run/context/entity/object_attributes/options.rb[options.rb]). Der Platzhalter im Trigger lieferte ebenso den Schlüssel ({zammad-src}/lib/notification_factory/renderer.rb[renderer.rb]). Sind Marke und Art bekannt, braucht der Betreff kein Modell.
 
 * {repo}/zammad/tree_select_label.rb[tree_select_label.rb] setzt bei Baum-Feldern in Platzhaltern und im Kontext der Agenten den Namen der Option in der Sprache von Zammad ein. Bäume, deren Werte schon Namen sind, bleiben unverändert. Außerdem verliert der Betreff Leerzeichen am Rand, so wird ohne Marke aus „ Beamer“ „Beamer“.
-* Der Trigger „Repairs: Title from brand and device“ in {repo}/zammad/workflows.rb[workflows.rb] setzt `#{ticket.brand} #{ticket.device_type.value}` in Repairs, sobald eine Art gesetzt ist. Er greift beim Anlegen, bei der Bestätigung eines Termins und wenn sich Art oder Marke ändern. Die Bestätigung erkennt er am Wechsel auf terminiert. Die Verschiebung nach Repairs macht ein anderer Trigger im selben Durchlauf, und `has changed` sieht nur die ursprüngliche Änderung. Solange es eine Anfrage ist, bleibt der Betreff des Gastes.
+* Der Trigger „Repairs: Title from brand and device“ in {repo}/zammad/title.rb[title.rb] setzt `#{ticket.brand} #{ticket.device_type.value}` in Repairs, sobald eine Art gesetzt ist. Er greift beim Anlegen, bei der Bestätigung eines Termins und wenn sich Art oder Marke ändern. Die Bestätigung erkennt er am Wechsel auf terminiert. Die Verschiebung nach Repairs macht ein anderer Trigger im selben Durchlauf, und `has changed` sieht nur die ursprüngliche Änderung. Solange es eine Anfrage ist, bleibt der Betreff des Gastes.
 * Das Makro „Title from brand and device“ setzt den Betreff von Hand neu. Es setzt den Tag `retitle` und den festen Text „Betreff wird gesetzt“, den der Trigger sofort ersetzt. Die klassische Oberfläche wendet Makros im Browser an und setzt Tags über eine eigene Schnittstelle, ohne das Ticket zu ändern. Nur der feste Text löst die Trigger aus ({zammad-src}/app/controllers/tickets_controller.rb[tickets_controller.rb]). Der Trigger läuft deshalb im Modus `always`, sonst übersähe er den Tag.
 * Die Vorlage „Walk-in“ füllt den Betreff mit „Spontan“, der Trigger ersetzt ihn.
 
 Am 15.11.2026 in der Testinstanz geprüft, mit der Ergänzung von Hand geladen. Braun und Kaffeemaschine ergaben „Braun Kaffeemaschine“, nach dem Wechsel „Acer Beamer“, ohne Marke „Beamer“. Ein von Hand geschriebener Betreff blieb, bis jemand Art oder Marke änderte oder das Makro nutzte. Eine Anfrage „Hilfe, mein Frühstück“ hieß nach der Bestätigung „Philips Toaster“.
+
+Nachtrag vom 17.12.2026. Trigger laufen in der Reihenfolge ihrer Namen. Im echten Zammad verschiebt ein Trigger mit V am Anfang die bestätigten Anfragen nach Repairs, also erst nach dem Betreff. Eine Anfrage mit Termin zählt deshalb schon wie ein Ticket in Repairs. Lokal geprüft mit einem Trigger in derselben Reihenfolge.
 
 === Konsequenzen
 

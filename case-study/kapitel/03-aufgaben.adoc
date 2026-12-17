@@ -98,10 +98,11 @@ Dieses Kapitel steht noch in Stichpunkten.
 * Die erste Funktion ist die Transkription auf Klick. Ein Makro schickt alle Aufnahmen eines Tickets an Whisper, jede bekommt eine eigene interne Notiz <<adr-0064>>. Der Text von sipgate bleibt daneben stehen, so lassen sich beide vergleichen. Automatisch läuft nichts, auch weil Whisper im Test aus Stille ein „Vielen Dank.“ machte.
 * Als zweite Funktion fasst `qwen3.6:35b-a3b` Tickets zusammen, sobald jemand sie öffnet. Der erste Versuch brach nach fünf Minuten ab. Auf dem Mini-PC rechnete gerade ein anderes Projekt mit einem anderen Modell, und beide passten nicht zugleich in den Speicher. Wer sich einen kleinen Rechner teilt, braucht also Absprachen über die Zeiten.
 * Gruppen und Rollen tragen jetzt die neutralen Namen. Regeln und Postfächer liefen ohne Änderung weiter, weil Zammad sie über die Nummer der Gruppe zuordnet. Kein Ticket ging verloren <<adr-0060>>.
-* Auch die neuen Felder sind da, und die Werte der alten sind übernommen, darunter 814 Ergebnisse und 750 Beschreibungen des Defekts <<adr-0058>>. Gäste bekamen dabei keine Mail. Zwei Fehler zeigte erst das echte Zammad.
+* Auch die neuen Felder sind da, und die Werte der alten sind übernommen, darunter 814 Ergebnisse und 750 Beschreibungen des Defekts <<adr-0058>>. Gäste bekamen dabei keine Mail. Drei Fehler zeigte erst das echte Zammad.
 ** Es startet sich nach neuen Feldern selbst neu und brach dabei das Skript ab. Im lokalen Test lief kein Server, der neu starten konnte.
 ** 17 Übersichten gruppierten noch nach dem alten Ergebnis, und Zammad ließ das alte Feld deshalb nicht abschalten. Die nachgebauten Übersichten im Test hatten keine Gruppierung.
-** Beide Male ließ sich der Lauf nach der Korrektur wiederholen, ohne Werte doppelt zu schreiben. Skripte, die man gefahrlos noch einmal starten kann, haben sich hier ausgezahlt.
+** In den Übersichten standen danach englische Ergebnisse. Zammad übersetzt sie dort als ganzen Wert und im Ticket in Teilen. Aufgefallen ist das beim Arbeiten, nicht bei der Prüfung der Datenbank.
+** Jedes Mal ließ sich der Lauf nach der Korrektur wiederholen, ohne Werte doppelt zu schreiben. Skripte, die man gefahrlos noch einmal starten kann, haben sich hier ausgezahlt.
 * Auch Kontaktdaten übernimmt MANUEL seit dem 17.12.2026 auf Klick. Geplant war ein Filter, der jede eingehende Mail sofort verändert. Stattdessen beginnt es mit einem Makro, und ein Trigger für den automatischen Weg liegt ausgeschaltet bereit <<adr-0063>>.
 ** Beide nutzen denselben Code. So sehen Engagierte erst am einzelnen Ticket, was MANUEL macht, und entscheiden danach über die Automatik. Bei den Aufnahmen hat sich dieser Weg schon bewährt.
 ** Wen ein Mensch als Gast zugeordnet hat, den ersetzt MANUEL nicht.

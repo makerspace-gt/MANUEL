@@ -6,6 +6,7 @@ ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
 Status:: vorgeschlagen
 Datum:: 2026-11-15
 Beteiligte:: Michael Prange, Entscheidung über das Abschalten bei sipgate durch das Team
+Überarbeitet:: 2026-12-17, Beginn im echten Zammad auf Klick mit einem Makro
 
 == Kontext und Problem
 
@@ -31,6 +32,12 @@ Vorgeschlagen wird whisper.cpp auf MANUEL mit dem Modell `large-v3-turbo`, anges
 {repo}/zammad/voicemail.rb[voicemail.rb] wird als Initializer eingebunden und läuft alle fünf Minuten. Es schickt die Aufnahme einer neuen Voicemail an `MANUEL_WHISPER_URL` und schreibt den Text als interne Notiz. Ist der Text leer, bekommt das Ticket `no-info` und wird geschlossen. Das ersetzt den Trigger, der am Text von sipgate hängt.
 
 Am 15.11.2026 lief das auf MANUEL mit einer künstlich gesprochenen Nachricht von 18,7 Sekunden. Whisper nutzte die GPU über Vulkan, brauchte 1,2 Sekunden und belegte 1,6 GB. Gerät, Defekt und Nummer kamen richtig an, der künstlich gesprochene Name nicht. In der Testinstanz entstand genau eine Notiz, ein zweiter Lauf fügte keine hinzu.
+
+Im echten Zammad beginnt das auf Klick, so festgelegt am 17.12.2026. Das Makro „Aufnahmen transkribieren“ setzt den Tag `transcribe`, der Scheduler schaut jede Minute danach. Jede Aufnahme im Ticket bekommt eine eigene interne Notiz mit Dateiname und Zeitpunkt, danach ist der Tag wieder weg und das Makro lässt sich erneut nutzen. Das Ticket wird dabei nie geschlossen. Ist MANUEL nicht erreichbar, steht auch das als Notiz im Ticket. Ein KI-Agent von Zammad kann das nicht übernehmen, weil er nur Text an ein Sprachmodell schickt. Das Transkript von sipgate bleibt daneben stehen, so entsteht der Vergleich mit echten Voicemails.
+
+Die Automatik für neue Voicemails läuft nur mit `MANUEL_VOICEMAIL_AUTO=true`. Im Test am 17.12.2026 schrieb Whisper zu einer stillen Aufnahme „Vielen Dank.“ statt eines leeren Textes. Leere Voicemails lassen sich daran also nicht sicher erkennen. Vor der Automatik braucht es dafür eine eigene Erkennung von Sprache.
+
+Whisper rechnet weiter auf der GPU. whisper.cpp kann laut https://github.com/ggml-org/whisper.cpp#amd-ryzen-ai-npu-support[Anleitung] auch die NPU in Prozessoren der Reihe Ryzen AI 300 nutzen, wie sie im Mini-PC steckt. Das braucht aber ein selbst gebautes Programm mit den Laufzeiten XRT und FlexML, unter Linux ist nur Ubuntu 24.04 genannt. Bei etwa einer Sekunde je Voicemail lohnt der Aufwand derzeit nicht.
 
 === Konsequenzen
 

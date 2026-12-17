@@ -1,6 +1,6 @@
-# Article type walk-in and the pre filter for contact data, loaded by zammad/setup.rb, see
-# docs/adr/0063-kontaktdaten-und-eingangswege-uebernehmen.adoc. The filter is only registered when its
-# class is loaded, see zammad/compose.yml.
+# Article type walk-in, the macro and the trigger that take over contact data, loaded by zammad/setup.rb, see
+# docs/adr/0063-kontaktdaten-und-eingangswege-uebernehmen.adoc. Macro and trigger only add a tag, the work is done
+# by the initializer zammad/contact_filter.rb, so nothing is added while it is not loaded.
 
 Ticket::Article::Type.find_or_create_by!(name: 'walk-in') do |type|
   type.communication = true
@@ -8,19 +8,49 @@ Ticket::Article::Type.find_or_create_by!(name: 'walk-in') do |type|
   type.updated_by_id = 1
 end
 
-if Object.const_defined?(:ManuelContactFilter)
-  Setting.create_if_not_exists(
-    title:       'Defines postmaster filter.',
-    name:        '6400_postmaster_filter_manuel_contact',
-    area:        'Postmaster::PreFilter',
-    description: 'Takes over contact data from the contact form and from sipgate, see MANUEL.',
-    options:     {},
-    state:       'ManuelContactFilter',
-    frontend:    false,
-  )
-end
+# Earlier versions did this in a postmaster filter, whose class no longer exists
+Setting.find_by(name: '6400_postmaster_filter_manuel_contact')&.destroy!
 
-puts "Eingangswege: Typ walk-in, Filter #{Setting.find_by(name: '6400_postmaster_filter_manuel_contact') ? 'registriert' : 'nicht geladen'}"
+contact_loaded = Object.const_defined?(:ManuelContact) && ManuelContact.respond_to?(:run_requested)
+if contact_loaded
+  Tag::Item.lookup_by_name_and_create(ManuelContact::REQUEST_TAG)
+  request = { 'ticket.tags' => { 'operator' => 'add', 'value' => ManuelContact::REQUEST_TAG } }
+
+  macro = Macro.find_or_initialize_by(name: tr('Take over contact data', 'Kontaktdaten übernehmen'))
+  macro.active = true if macro.new_record?
+  macro.created_by_id ||= 1
+  macro.update!(perform: request, ux_flow_next_up: 'none', updated_by_id: 1,
+                note: 'Fills in the guest from the contact form or the call of sipgate within about a minute, ADR 63')
+
+  # Off until the macro has proved itself, a later run never changes active
+  trigger = Trigger.find_or_initialize_by(name: tr('Take over contact data on arrival', 'Kontaktdaten beim Eingang übernehmen'))
+  trigger.active = false if trigger.new_record?
+  trigger.created_by_id ||= 1
+  trigger.update!(
+    activator:                'action',
+    execution_condition_mode: 'selective',
+    condition:                {
+      'operator'   => 'AND',
+      'conditions' => [
+        { 'name' => 'ticket.action', 'operator' => 'is', 'value' => 'create' },
+        { 'operator' => 'OR', 'conditions' => [
+          { 'name' => 'article.from', 'operator' => 'contains', 'value' => 'sipgate' },
+          { 'name' => 'article.subject', 'operator' => 'contains', 'value' => 'Kontaktformular' },
+        ] },
+      ],
+    },
+    perform:                  request,
+    note:                     'Does the same as the macro for every new request, ADR 63',
+    updated_by_id:            1,
+  )
+
+  entry = Scheduler.find_or_initialize_by(method: 'ManuelContact.run_requested')
+  entry.update!(name: 'Take over contact data on request', period: 1.minute, prio: 2, active: true,
+                created_by_id: entry.created_by_id || 1, updated_by_id: 1)
+  puts "Kontaktdaten: Makro #{macro.name}, aktiv #{macro.active}, Trigger #{trigger.name}, aktiv #{trigger.active}"
+else
+  puts 'Kontaktdaten: contact_filter.rb nicht geladen, Makro und Trigger fehlen'
+end
 
 # Copies of sent mails: Zammad adds MANUEL_SENT_BCC as BCC to every mail it sends, the sieve rules in
 # mail/sieve/ file them to Sent, see docs/adr/0065-postfach-archivieren-und-aufbewahrung-begrenzen.adoc.

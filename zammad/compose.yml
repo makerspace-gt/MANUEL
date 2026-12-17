@@ -53,6 +53,7 @@ services:
       - ./zammad/category_check.rb:/opt/zammad/config/initializers/zz_category_check.rb:ro
       - ./zammad/agent_note.rb:/opt/zammad/config/initializers/zz_agent_note.rb:ro
       - ./zammad/agent_guard.rb:/opt/zammad/config/initializers/zz_agent_guard.rb:ro
+      - ./zammad/catalog_defaults.rb:/opt/zammad/config/initializers/zz_catalog_defaults.rb:ro
     # The files may lie on a read-only system path, for example /usr/share/manuel on MANUEL, where
     # SELinux labels cannot be changed with :z
     security_opt:
@@ -74,6 +75,8 @@ services:
       - ./zammad/category_check.rb:/opt/zammad/config/initializers/zz_category_check.rb:ro
       - ./zammad/agent_note.rb:/opt/zammad/config/initializers/zz_agent_note.rb:ro
       - ./zammad/agent_guard.rb:/opt/zammad/config/initializers/zz_agent_guard.rb:ro
+      - ./zammad/catalog_defaults.rb:/opt/zammad/config/initializers/zz_catalog_defaults.rb:ro
+      - ./katalog/kategorien.tsv:/opt/manuel/katalog/kategorien.tsv:ro
     security_opt:
       - label=disable
 
@@ -92,5 +95,7 @@ services:
       - ./zammad/category_check.rb:/opt/zammad/config/initializers/zz_category_check.rb:ro
       - ./zammad/agent_note.rb:/opt/zammad/config/initializers/zz_agent_note.rb:ro
       - ./zammad/agent_guard.rb:/opt/zammad/config/initializers/zz_agent_guard.rb:ro
+      - ./zammad/catalog_defaults.rb:/opt/zammad/config/initializers/zz_catalog_defaults.rb:ro
+      - ./katalog/kategorien.tsv:/opt/manuel/katalog/kategorien.tsv:ro
     security_opt:
       - label=disable

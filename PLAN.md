@@ -258,7 +258,8 @@ Die Hausarbeit [Datenpotenzialanalyse des Repair Café Gütersloh](https://codeb
 - [ ] Im echten Zammad die Felder mit [zammad/setup.rb](zammad/README.md) anlegen und danach die alten deutschen Felder mit `zammad/migrate_fields.rb` übernehmen, zuerst als Probelauf und mit dem Backup in der Testinstanz, siehe [ADR 58](docs/adr/0058-felder-des-bestehenden-zammad-uebernehmen.adoc). Die Art des Geräts kommt aus dem Katalog nach ADR 13
 - [x] Felder, Auswahlwerte und Makros als Ruby-Dateien unter [zammad/](zammad/README.md) ablegen, damit sie sich in der Testinstanz und bei anderen Initiativen einspielen lassen. Am 13.11.2026 in der Testinstanz geprüft
 - [x] Einrichtung englisch mit deutscher Übersetzung, mit Gruppe Repairs und Untergruppe Requests und den Rollen Repair Agent und Repair Coordinator, ohne den Namen Repair Café, mit Gast statt Kunde, nachnutzbar per docker compose ohne eigene Einstellungen, siehe [zammad/README.md](zammad/README.md). Am 14.11.2026 in der Testinstanz geprüft
-- [ ] Im echten Zammad die Gruppe Repairs anlegen, Repair Café Anfragen als Untergruppe Requests darunter verschieben, die Rollen in Repair Agent und Repair Coordinator umbenennen und ihre Rechte mit dem Team abstimmen. Wer Repair Coordinator ist, macht Empfang, Termine und Statistik. Artikel der Wissensdatenbank bearbeiten beide Rollen
+- [x] Im echten Zammad Repair Café in Repairs umbenennen, Repair Café Anfragen als Untergruppe Requests darunter verschieben und die Rollen in Repair Agent und Repair Coordinator umbenennen, am 17.12.2026
+- [ ] Rechte der beiden Rollen mit dem Team abstimmen. Wer Repair Coordinator ist, macht Empfang, Termine und Statistik. Artikel der Wissensdatenbank bearbeiten beide Rollen
 - [ ] Im echten Zammad das Feld „VDE 0701/0702 geprüft“ von ja und nein auf leer, empfohlen, ja und nein umstellen. Es steht bisher per Standard auf nein, sein Wert belegt also keine Prüfung. In der Testinstanz legt `zammad/setup.rb` das Feld so an
 - [ ] Im echten Zammad die Felder für Spenden und Bedarf im Statistik-Ticket jedes Termins anlegen, in der Testinstanz mit `zammad/setup.rb` erledigt
 - [ ] Im echten Zammad die Makros „Vorschlag hilfreich“ und „Vorschlag nicht hilfreich“ mit Tags anlegen, in der Testinstanz mit `zammad/setup.rb` erledigt, siehe [ADR 32](docs/adr/0032-kennzahlen-der-erprobung-erheben.adoc)
@@ -383,7 +384,11 @@ git push
 - [ ] bge-m3 als Embedding-Modell beim Anbieter eintragen
 - [ ] Speicherverbrauch von Elasticsearch in Beszel beobachten, weil dort auch die Vektoren der semantischen Suche liegen. Die Zammad-Rolle erlaubt bisher 4 GB
 - [x] Whisper und den Dienst aus [category_check/](category_check/README.md) auf MANUEL für das echte Zammad öffnen, nur auf der Tailnet-Adresse, seit dem 17.12.2026
-- [ ] Container mit Tailscale neben dem echten Zammad ausrollen und prüfen, dass es Ollama, Whisper und die Geräteart erreicht, siehe [ADR 42](docs/adr/0042-tailscale-als-uebergang-bis-netbird-nutzen.adoc)
+- [x] Container mit Tailscale neben dem echten Zammad ausrollen und prüfen, dass es Ollama, Whisper und die Geräteart erreicht, am 17.12.2026, siehe [ADR 42](docs/adr/0042-tailscale-als-uebergang-bis-netbird-nutzen.adoc)
+- [ ] Regel im Tailnet von `"*"` auf `autogroup:member` ändern und prüfen, dass das echte Zammad auf MANUEL nichts anderes erreicht, siehe [ADR 47](docs/adr/0047-dienste-zum-testen-im-tailnet-oeffnen.adoc)
+- [x] Anbieter mit `qwen3.6:35b-a3b` und `qwen4:35b-a3b` im echten Zammad eintragen, die Zusammenfassung läuft seit dem 17.12.2026
+- [ ] Zusammenfassung auf die Gruppen des Repair Café beschränken
+- [ ] Zeiten absprechen, in denen andere Projekte auf MANUEL rechnen, damit Zammad nicht warten muss
 - [ ] `MANUEL_CATEGORY_CHECK_URL` im echten Zammad setzen. Nach den ersten Terminen die Tags `category-differs` zählen, siehe [ADR 68](docs/adr/0068-art-des-geraets-mit-d3-pruefen.adoc)
 - [ ] Agenten Ticket Categorizer für die Art des Geräts mit der Liste aus dem Vorabtest und Ticket Text Extractor für die übrigen Felder anlegen
 - [ ] Nach den ersten zwei Terminen den Anteil falscher Kategorien zählen. Ab 5 Prozent oder auf Wunsch des Teams auf n8n mit `d3:9b` und Rückfrage umsteigen, siehe [ADR 40](docs/adr/0040-mit-dem-ticket-categorizer-von-zammad-beginnen.adoc)
@@ -440,7 +445,7 @@ git push
 - [ ] Workflow für Terminvorschläge bauen, der Anmeldungen in Nuudel auswertet
 - [ ] Problem, Lösung und Befund nach [ADR 50](docs/adr/0050-problem-loesung-und-befund-mit-drei-agenten-erfassen.adoc) erfassen, sobald das Team den Vorschlag annimmt. Stufe 1, das Problem aus der Anmeldung, geht schon ohne n8n
 - [x] Spracherkennung mit whisper.cpp auf MANUEL getestet, `large-v3-turbo` über Vulkan, 18,7 Sekunden Sprache in 1,2 Sekunden, 1,6 GB, siehe [ADR 64](docs/adr/0064-voicemails-lokal-transkribieren.adoc)
-- [ ] Makro „Aufnahmen transkribieren“ im echten Zammad ausrollen und an einer Voicemail ausprobieren
+- [x] Makro „Aufnahmen transkribieren“ im echten Zammad ausrollen und an einer Voicemail ausprobieren, am 17.12.2026
 - [ ] Voicemails nur lokal mit dem Transkript von sipgate vergleichen, danach entscheidet das Team, ob sipgate nicht mehr transkribiert und der Trigger „Voicemail ohne Nachricht ignorieren“ aus geht
 - [ ] Workflow bauen, der eine Sprachnachricht der Engagierten in Text umwandelt und daraus die Lösung als Vorschlag schreibt, danach den Befund mit Einordnung der Schilderung und, wo es eine Liste gibt, der Fehlerart aus den Quests der Open Repair Data
 - [ ] Workflow für den Newsletter bauen, der nur Gäste anmeldet, für die Engagierte den Wunsch im Feld zur Einwilligung vermerkt haben. Die KI-Agenten dürfen dieses Feld nie setzen. Übermittelt wird nur die E-Mail-Adresse, der Endpunkt löst die Bestätigungsmail aus, jede Übermittlung erscheint einmalig als interne Notiz im Ticket und Fehler werden gemeldet

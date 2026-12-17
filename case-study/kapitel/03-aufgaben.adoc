@@ -93,7 +93,9 @@ Dieses Kapitel steht noch in Stichpunkten.
 ** Die alte `ticket.rb` im Helpdesk ist durch die kleine Datei für die Wartezeit ersetzt. Das ist der erste Teil von MANUEL im echten Zammad <<adr-0053>>.
 ** Zammad, Postgres, Redis und Memcached folgen jetzt ihrer Nebenversion. Kleine Updates kommen damit von selbst, große nur nach einer Änderung in Ansible. Elasticsearch bietet solche Tags nicht an und bleibt auf einer festen Version.
 * Eine Panne gab es dabei. Das Backup schaltet den Abruf der Mails ab, solange es läuft. Eines startete während des Updates von selbst und brach ab, als die Datenbank neu angelegt wurde. Der Abruf blieb aus und weitere Backups wurden übersprungen, bis es nach gut einer halben Stunde bei der Prüfung auffiel. Nach einem Update gehört deshalb ein Blick auf Mailabruf und Backup dazu, gesunde Container allein reichen nicht.
-* Noch offen sind die Übernahme der Felder, Tags und Kontakte <<adr-0058>> und die Anbindung von MANUEL.
+* Am selben Tag wurden die Kontakte übernommen, also Telefonnummern vereinheitlicht und Anrufe ihren Gästen zugeordnet <<adr-0058>>.
+* Die Anbindung von MANUEL ist vorbereitet. Ein Container neben Zammad verbindet es über Tailscale mit dem Mini-PC <<adr-0042>> und erreicht dort nur Ollama, Whisper und die Geräteart mit d3 <<adr-0047>>. Die KI in Zammad bleibt dabei noch aus.
+* Noch offen sind die Übernahme der Felder und Tags und das Einschalten der KI.
 
 === Grundsätze
 

@@ -32,4 +32,8 @@ macro.update!(
   updated_by_id:   1,
 )
 
-puts "Makros: #{Macro.where(name: MACROS.keys + ['Transcribe recordings']).pluck(:name).join(', ')}"
+# Lists all attachments of a ticket in the sidebar, so recordings are easy to find. Zammad has no switch for
+# it in the interface.
+Setting.set('ui_ticket_zoom_sidebar_article_attachments', true)
+
+puts "Makros:#{Macro.where(name: MACROS.keys + ['Transcribe recordings']).pluck(:name).join(', ')}"

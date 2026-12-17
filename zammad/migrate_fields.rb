@@ -6,9 +6,10 @@
 #
 # It copies a value only where the new field is still empty, so it can run again. Tickets are written
 # without callbacks, so no trigger fires and no guest gets an email. Triggers, scheduled jobs, macros,
-# overviews and core workflows that use an old field are switched to the new one. Rules that code in
-# zammad/ replaces, listed in REPLACED_RULES, are switched off. Press triggers and tags with older names
-# are renamed. Last, the old fields are deactivated, their values stay in the database.
+# overviews and core workflows that use an old field are switched to the new one, and the core workflow
+# that zammad/core_workflows.rb replaces is switched off. Last, the old fields are deactivated, their
+# values stay in the database. Other rules, tags and press triggers follow in zammad/migrate_rules.rb
+# and zammad/migrate_press.rb.
 #
 # The mapping below is the one of the Repair Café of Makerspace Gütersloh. Other initiatives replace
 # OLD_FIELDS with their own names and values.
@@ -48,70 +49,8 @@ FIELD_MAP = OLD_FIELDS.to_h do |old, (new, values)|
   [old, [new, old == 'ergebnis' ? result_map : values]]
 end.freeze
 
-# Rules of our Zammad that code in zammad/ replaces. They are switched off, not deleted.
-REPLACED_RULES = {
-  Macro => ['1. Tag Date', '2. Untag next-event'],
-  # The cancellation of zammad/workflows.rb asks first, a proposal left open after the date becomes no-show
-  Job   => ['Automatisch am Vortag schließen, wenn keinen Terminbestätigung erfolgt'],
-  # Replaced by the core workflows of zammad/core_workflows.rb
-  CoreWorkflow => ['Show Ergebnis'],
-}.freeze
-
-replaced = []
-REPLACED_RULES.each do |model, names|
-  model.where(name: names, active: true).find_each do |record|
-    replaced << "#{model.name} #{record.name}"
-    record.update!(active: false) if APPLY
-  end
-end
-puts "Ersetzte Regeln #{APPLY ? 'abgeschaltet' : 'würden abgeschaltet'}: #{replaced.join(', ').presence || 'keine'}"
-
-# Press triggers named "Pressemitteilung <medium>" get the name zammad/press.rb looks for, their recipient
-# joins the organization Presse. active stays as it is, the next run of setup.rb takes the text from
-# zammad/texts/press_release.de.html, see docs/adr/0066-pressemitteilung-und-beitraege-aus-vorlagen.adoc.
-press = Organization.find_by(name: 'Presse')
-renamed = Trigger.where('name LIKE ?', 'Pressemitteilung %').map do |trigger|
-  medium = trigger.name.delete_prefix('Pressemitteilung ')
-  users = User.where(id: Array(trigger.perform.dig('notification.email', 'recipient')).filter_map { |r| r[%r{\Auserid_(\d+)\z}, 1] })
-  if APPLY
-    trigger.update!(name: "Press release: #{medium}", updated_by_id: 1)
-    users.each do |user|
-      next if press.nil? || user.all_organization_ids.include?(press.id)
-
-      user.organization_id.nil? ? user.update!(organization_id: press.id) : user.update!(organization_ids: user.organization_ids | [press.id])
-    end
-  end
-  "#{medium} (#{users.size} Empfänger)"
-end
-puts "Pressemitteilungen #{APPLY ? 'übernommen' : 'würden übernommen'}: #{renamed.join(', ').presence || 'keine'}" \
-     "#{press ? '' : ', Organisation Presse fehlt, erst zammad/setup.rb ausführen'}"
-
-# Statistics tickets of earlier dates move to Repairs::Events, without callbacks, so no trigger fires
-events = Group.find_by(name: 'Repairs::Events')
-statistics = Ticket.where(title: %w[Statistik Statistics], group_id: Group.where(name: 'Repairs').select(:id))
-puts "Statistik-Tickets #{APPLY ? 'verschoben' : 'würden verschoben'}: #{statistics.count}#{events ? '' : ', Gruppe Repairs::Events fehlt'}"
-statistics.update_all(group_id: events.id) if APPLY && events # rubocop:disable Rails/SkipsModelValidations
-
-# Tags are English like all names in Zammad. Tag::Item.rename also changes overviews, triggers, jobs and
-# postmaster filters, macros it leaves out. When the new tag exists already, rename merges and changes no
-# rule, so both steps run here for every model.
-RENAMED_TAGS = { 'abgelehnt' => 'obsolete' }.freeze
-
-RENAMED_TAGS.each do |old_name, new_name|
-  item = Tag::Item.find_by(name: old_name)
-  rules = (Tag::Item.all_objects + Macro.all).select do |record|
-    %i[condition perform].any? { |field| record.has_attribute?(field) && record[field].to_json.include?(%("#{old_name}")) }
-  end
-  puts "Tag #{old_name} #{APPLY ? 'heißt jetzt' : 'hieße'} #{new_name}, #{item ? Tag.where(tag_item_id: item.id).count : 0} Tickets, " \
-       "Regeln #{rules.map(&:name).join(', ').presence || 'keine'}"
-  next if !APPLY
-
-  Tag::Item.rename(id: item.id, name: new_name) if item
-  rules.each do |record|
-    changed = %i[condition perform].map { |field| record.has_attribute?(field) && Tag::Item.update_tag_values(record[field], old_name, new_name) }.any?
-    record.save! if changed
-  end
-end
+# Replaced by the core workflows of zammad/core_workflows.rb, switched off, not deleted
+REPLACED_WORKFLOWS = ['Show Ergebnis'].freeze
 
 existing = OLD_FIELDS.keys.select { |name| Ticket.column_names.include?(name) }
 missing_new = OLD_FIELDS.values.map(&:first).reject { |name| Ticket.column_names.include?(name) }
@@ -219,6 +158,10 @@ rules = Hash.new(0)
     record.save! if APPLY
   end
 end
+
+replaced = CoreWorkflow.where(name: REPLACED_WORKFLOWS, active: true).to_a
+replaced.each { |workflow| workflow.update!(active: false) } if APPLY
+puts "Ersetzte Core Workflows #{APPLY ? 'abgeschaltet' : 'würden abgeschaltet'}: #{replaced.map(&:name).join(', ').presence || 'keine'}"
 
 # 3. Deactivate the old fields, their values stay
 active = existing.select { |name| ObjectManager::Attribute.get(object: 'Ticket', name: name)&.active }

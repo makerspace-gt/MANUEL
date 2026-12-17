@@ -29,10 +29,19 @@ def agent_save(record, active)
   record
 end
 
+ALL_PARTS = %w[system groups objects core_workflows macros knowledge_base overviews scheduler inbound press workflows
+               ai agents checklists text_modules templates translations].freeze
+
+# MANUEL_PARTS=objects,core_workflows,translations runs only these, for an existing Zammad that takes over
+# one step after the other, see zammad/README.md. The order is always the one above.
+requested = ENV['MANUEL_PARTS'].to_s.split(',').map(&:strip).compact_blank
+abort "Unbekannte Teile #{(requested - ALL_PARTS).join(', ')}" if (requested - ALL_PARTS).any?
+PARTS = requested.any? ? ALL_PARTS & requested : ALL_PARTS
+
 # Set up the system as the getting started wizard does when the admin is given, else wait for the wizard.
 # Zammad offers it only while there are at most two users (setup_done? in
 # app/controllers/getting_started_controller.rb), and groups.rb adds the guest agent.
-load File.join(__dir__, 'system.rb')
+load File.join(__dir__, 'system.rb') if PARTS.include?('system')
 until Setting.get('system_init_done')
   puts 'Warte auf den Einrichtungsassistenten von Zammad'
   sleep 30
@@ -42,25 +51,12 @@ end
 # Records created on the way, like the items of a checklist, take their author from here
 UserInfo.current_user_id = 1
 
-load File.join(__dir__, 'groups.rb')
-load File.join(__dir__, 'objects.rb')
-# Create the columns right away, Zammad checks conditions of triggers and core workflows against the
-# database. It reloads the columns here and only asks the other processes to restart.
-ObjectManager::Attribute.migration_execute if ObjectManager::Attribute.migrations.any?
-load File.join(__dir__, 'core_workflows.rb')
-load File.join(__dir__, 'macros.rb')
-load File.join(__dir__, 'knowledge_base.rb')
-load File.join(__dir__, 'overviews.rb')
-load File.join(__dir__, 'scheduler.rb')
-load File.join(__dir__, 'inbound.rb')
-load File.join(__dir__, 'press.rb')
-load File.join(__dir__, 'workflows.rb')
-load File.join(__dir__, 'ai.rb')
-load File.join(__dir__, 'agents.rb')
-load File.join(__dir__, 'checklists.rb')
-load File.join(__dir__, 'text_modules.rb')
-load File.join(__dir__, 'templates.rb')
-load File.join(__dir__, 'translations.rb')
+(PARTS - ['system']).each do |part|
+  load File.join(__dir__, "#{part}.rb")
+  # Create the columns right away, Zammad checks conditions of triggers and core workflows against the
+  # database. It reloads the columns here and only asks the other processes to restart.
+  ObjectManager::Attribute.migration_execute if part == 'objects' && ObjectManager::Attribute.migrations.any?
+end
 
 ticket = ObjectLookup.by_name('Ticket')
 puts "Felder: #{ObjectManager::Attribute.where(object_lookup_id: ticket, position: 1100..1299).order(:position).pluck(:name).join(', ')}"

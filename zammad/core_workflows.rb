@@ -2,7 +2,8 @@
 # after objects.rb, see docs/adr/0060-ablaeufe-des-bestehenden-zammad-als-code-uebernehmen.adoc.
 #
 # The first workflow hides all fields of objects.rb, the next ones show them again by group. Zammad runs
-# core workflows by priority, a later one wins (app/models/core_workflow.rb). Requests and Repairs show
+# core workflows by priority, a later one wins (app/models/core_workflow.rb). New workflows get 500 in
+# Zammad, so hiding comes before them and a workflow someone made by hand can still show a field. Requests and Repairs show
 # the same device fields, because a request already holds the device. Events holds the statistics of one
 # Repair Café, so it shows only donations and needs. Workflows of an older Zammad stay as they are.
 
@@ -28,7 +29,7 @@ def core_workflow(name, german, priority:, groups: nil, fields:, operator:)
   record.save! if record.new_record? || record.changed?
 end
 
-core_workflow('Repairs: Hide repair fields', 'Repairs: Reparaturfelder ausblenden', priority: 510,
+core_workflow('Repairs: Hide repair fields', 'Repairs: Reparaturfelder ausblenden', priority: 490,
               fields: DEVICE_FIELDS + EVENT_FIELDS, operator: 'hide')
 core_workflow('Repairs: Show device fields', 'Repairs: Gerätefelder zeigen', priority: 520,
               groups: ['Repairs', 'Repairs::Requests'], fields: DEVICE_FIELDS, operator: 'show')

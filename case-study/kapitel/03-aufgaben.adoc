@@ -95,6 +95,7 @@ Dieses Kapitel steht noch in Stichpunkten.
 * Eine Panne gab es dabei. Das Backup schaltet den Abruf der Mails ab, solange es läuft. Eines startete während des Updates von selbst und brach ab, als die Datenbank neu angelegt wurde. Der Abruf blieb aus und weitere Backups wurden übersprungen, bis es nach gut einer halben Stunde bei der Prüfung auffiel. Nach einem Update gehört deshalb ein Blick auf Mailabruf und Backup dazu, gesunde Container allein reichen nicht.
 * Am selben Tag wurden die Kontakte übernommen, also Telefonnummern vereinheitlicht und Anrufe ihren Gästen zugeordnet <<adr-0058>>.
 * Die Anbindung von MANUEL ist vorbereitet. Ein Container neben Zammad verbindet es über Tailscale mit dem Mini-PC <<adr-0042>> und erreicht dort nur Ollama, Whisper und die Geräteart mit d3 <<adr-0047>>. Die KI in Zammad bleibt dabei noch aus.
+* Als erste Funktion ist die Transkription auf Klick vorbereitet. Ein Makro schickt alle Aufnahmen eines Tickets an Whisper, jede bekommt eine eigene interne Notiz <<adr-0064>>. Der Text von sipgate bleibt daneben stehen, so lassen sich beide vergleichen. Automatisch läuft nichts, auch weil Whisper im Test aus Stille ein „Vielen Dank.“ machte.
 * Noch offen sind die Übernahme der Felder und Tags und das Einschalten der KI.
 
 === Grundsätze

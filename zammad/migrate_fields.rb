@@ -140,13 +140,14 @@ end
 
 rules = Hash.new(0)
 { Trigger => %i[condition perform], Job => %i[condition perform], Macro => %i[perform],
-  Overview => %i[condition order view], CoreWorkflow => %i[condition_selected condition_saved perform] }.each do |model, columns|
+  Overview => %i[condition order view group_by], CoreWorkflow => %i[condition_selected condition_saved perform] }.each do |model, columns|
   model.find_each do |record|
     changed = columns.select do |column|
       before = record.send(column)
       next false if before.blank?
 
-      after = rewrite(before.deep_dup)
+      # group_by is only the name of a field, the other columns are nested
+      after = column == :group_by ? (FIELD_MAP.dig(before, 0) || before) : rewrite(before.deep_dup)
       next false if after == before
 
       record.send(:"#{column}=", after)

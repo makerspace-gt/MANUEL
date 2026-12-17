@@ -34,7 +34,7 @@ Gewählt wird die dritte Option.
 * *Auslöser.* Absender und Betreff der Erinnerung kommen aus `MANUEL_EVENT_REMINDER_FROM` und `MANUEL_EVENT_REMINDER_SUBJECT`. Ohne Absender entsteht nichts.
 * *Vor dem Termin.* Ein weiterer Trigger auf dieselbe Mail schreibt eine interne Notiz mit Texten für Mastodon und Instagram aus {repo}/zammad/texts/social_announcement.de.md[social_announcement.de.md]. Er ist aktiv, weil er nur eine Notiz schreibt. Gepostet wird von Hand.
 * *Nach dem Termin.* {repo}/sharecard/sharecard.py[sharecard.py] schreibt neben Karte und Alternativtext auch `.mastodon.txt` und `.instagram.txt` aus {repo}/sharecard/templates/[Vorlagen], mit denselben Zahlen wie die Karte. Ein Text für Mastodon über 500 Zeichen bricht ab.
-* *Bestand.* {repo}/zammad/migrate_fields.rb[migrate_fields.rb] benennt Trigger „Pressemitteilung <Medium>“ um und nimmt ihre Empfänger in die Organisation auf, `active` bleibt.
+* *Bestand.* {repo}/zammad/migrate_press.rb[migrate_press.rb] benennt Trigger „Pressemitteilung <Medium>“ um und nimmt ihre Empfänger in die Organisation auf, `active` bleibt.
 
 Am 15.11.2026 in der Testinstanz mit example.org geprüft. Ein neuer Trigger war aus, ein umbenannter blieb an, der zweite Lauf legte nichts doppelt an. Eingeschaltet kam die Pressemitteilung in Mailpit an und die Notiz im Ticket.
 

@@ -390,7 +390,9 @@ git push
 - [ ] Zusammenfassung auf die Gruppen des Repair Café beschränken
 - [ ] Zeiten absprechen, in denen andere Projekte auf MANUEL rechnen, damit Zammad nicht warten muss
 - [ ] `MANUEL_CATEGORY_CHECK_URL` im echten Zammad setzen. Nach den ersten Terminen die Tags `category-differs` zählen, siehe [ADR 68](docs/adr/0068-art-des-geraets-mit-d3-pruefen.adoc)
-- [ ] Agenten Ticket Categorizer für die Art des Geräts mit der Liste aus dem Vorabtest und Ticket Text Extractor für die übrigen Felder anlegen
+- [x] Agenten für Art des Geräts und Defekt laut Anmeldung mit Makro und ausgeschaltetem Trigger bauen, am 17.12.2026 lokal geprüft, siehe [ADR 75](docs/adr/0075-geraet-und-defekt-auf-klick-erkennen.adoc)
+- [ ] Makro „Gerät und Defekt erkennen“ im echten Zammad ausrollen und ausprobieren, danach über den Trigger entscheiden
+- [ ] Agenten für Marke, Bezeichnung und die übrigen Felder anlegen
 - [ ] Nach den ersten zwei Terminen den Anteil falscher Kategorien zählen. Ab 5 Prozent oder auf Wunsch des Teams auf n8n mit `d3:9b` und Rückfrage umsteigen, siehe [ADR 40](docs/adr/0040-mit-dem-ticket-categorizer-von-zammad-beginnen.adoc)
 - [x] Custom AI Agent für den Reparaturansatz mit Nachfragen bei zu wenig Angaben, als Code in [agents.rb](zammad/agents.rb), am 15.11.2026 an einer Nähmaschine getestet, siehe [ADR 61](docs/adr/0061-loesungsansatz-eine-woche-vor-dem-termin-schreiben.adoc)
 - [ ] Custom AI Agent für erkannte Kontaktdaten anlegen, er schreibt nur interne Notizen

@@ -107,7 +107,10 @@ Dieses Kapitel steht noch in Stichpunkten.
 ** Wen ein Mensch als Gast zugeordnet hat, den ersetzt MANUEL nicht.
 ** Schon der erste Klick an einer echten Anfrage zeigte einen Fehler. Zammad trägt ohne Namen die E-Mail-Adresse als Namen ein, deshalb blieb der Name aus dem Formular liegen. Mit einem Filter für jede Mail wäre das wohl erst nach mehreren Anfragen aufgefallen.
 ** Eine Zählung vorab zeigte, wo es hilft. Beim Kontaktformular stimmt der Gast fast immer schon, bei Anrufen fehlte er in 16 von 110 Fällen.
-* Noch offen sind die Übernahme der Tags, die neuen Regeln und die eigenen KI-Agenten.
+* Vorbereitet sind die ersten beiden KI-Agenten, einer für die Art des Geräts und einer für den Defekt, wie ihn der Gast beschreibt <<adr-0075>>. Auch hier startet ein Makro beide auf Klick, und ein Trigger für neue Anfragen liegt ausgeschaltet bereit.
+** Zammad lässt Agenten auch ausgefüllte Felder überschreiben. Eine kleine Datei verhindert das, weil Angaben von Menschen Vorrang haben.
+** Im lokalen Test mit fünf erfundenen Anfragen stimmten alle Felder, auch bei einer Voicemail, deren Transkript nur als interne Notiz im Ticket stand. Bei der Frage nach den Terminen blieben sie leer. Die erste Antwort dauerte 90 Sekunden, jede weitere 9 bis 14 Sekunden.
+* Noch offen sind die Übernahme der Tags, die neuen Regeln und der Lösungsansatz.
 
 === Grundsätze
 

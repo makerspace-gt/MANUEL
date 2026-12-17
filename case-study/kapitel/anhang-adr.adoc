@@ -155,5 +155,7 @@ include::../../docs/adr/0073-generalprobe-mit-dem-ganzen-backup.adoc[]
 
 include::../../docs/adr/0074-zammad-7-3-vor-dem-start.adoc[]
 
+include::../../docs/adr/0075-geraet-und-defekt-auf-klick-erkennen.adoc[]
+
 :leveloffset: -2
 :sectnums:

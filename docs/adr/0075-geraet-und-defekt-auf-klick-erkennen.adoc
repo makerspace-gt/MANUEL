@@ -1,0 +1,72 @@
+ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
+:zammad-src: https://github.com/zammad/zammad/blob/3b0c2ed25738922dd1651c81cd9bee815b4cd6e8
+[[adr-0075]]
+= 0075 Gerät und Defekt auf Klick erkennen
+
+[horizontal]
+Status:: angenommen
+Datum:: 2026-12-17
+Beteiligte:: Michael Prange
+
+== Kontext und Problem
+
+Nach xref:0040-mit-dem-ticket-categorizer-von-zammad-beginnen.adoc[ADR 40] füllt der Ticket Categorizer die Art des Geräts jeder neuen Anfrage. Für den Defekt laut Anmeldung nach xref:0050-problem-loesung-und-befund-mit-drei-agenten-erfassen.adoc[ADR 50] gab es einen gemessenen Prompt, aber keinen Agenten. Im echten Zammad trägt das Team den Defekt meist von Hand ein, in Repairs bei 88 von 108 Tickets der letzten 90 Tage. Wie kommen die Agenten ins echte Zammad, ohne dass sie Angaben von Menschen überschreiben oder sofort bei jeder Anfrage laufen?
+
+== Entscheidungskriterien
+
+* Das Team sieht Ergebnisse an einzelnen Tickets, bevor etwas automatisch läuft
+* Was ein Mensch eingetragen hat, bleibt stehen
+* Makro und Automatik verhalten sich gleich
+
+== Betrachtete Optionen
+
+* Trigger für jede neue Anfrage, wie in der Testinstanz
+* Makro auf Klick, der Trigger liegt ausgeschaltet bereit
+* Vorschlag als interne Notiz statt im Feld
+
+== Entscheidung
+
+Gewählt wird das Makro „Gerät und Defekt erkennen“, wie bei den Aufnahmen und den Kontaktdaten.
+
+* {repo}/zammad/ai.rb[ai.rb] legt zwei Agenten an. Die Art des Geräts kommt weiter vom Ticket Categorizer mit den A- und B-Einträgen. Den Defekt schreibt ein Custom AI Agent mit dem Prompt aus {repo}/zammad/prompts/[prompts/].
+* Der Prompt stammt aus xref:0070-aufwertung-des-datensatzes-je-modell-messen.adoc[ADR 70]. Neu ist nur, dass das Transkript einer Voicemail zählt, andere interne Notizen und Ergebnisse vom Termin aber nicht.
+* Der Trigger „Repairs: Gerät und Defekt erkennen“ startet dieselben Agenten bei neuen Anfragen in Repairs und Requests. Er ist aus, bis das Team ihn einschaltet, und ersetzt den bisherigen Trigger nur für die Art.
+* {repo}/zammad/agent_guard.rb[agent_guard.rb] lässt einen Agenten von MANUEL nur laufen, solange sein Feld leer ist. Geprüft wird vor der Frage an das Modell und noch einmal vor dem Schreiben. Zammad bietet dafür nur eine Prüfung je fertigem Typ, nicht je Feld ({zammad-src}/app/services/service/ai/agent/run.rb[run.rb]). Wer ein neues Ergebnis möchte, leert das Feld und startet das Makro noch einmal.
+
+Am 17.12.2026 lief das lokal auf Zammad 7.3.1 mit `qwen4:35b-a3b` auf MANUEL und fünf erfundenen Anfragen.
+
+* Toaster, Staubsauger und Nähmaschine bekamen die richtige Art und einen passenden Defekt, die Nähmaschine aus dem Transkript einer Voicemail.
+* Eine Frage nach dem nächsten Termin ließ beide Felder leer.
+* Von Hand ausgefüllte Felder blieben, auch wenn jemand das Feld ausfüllte, während das Modell noch antwortete.
+* Die erste Anfrage dauerte 90 Sekunden, weil das Modell die lange Liste zum ersten Mal las. Danach waren es 9 bis 14 Sekunden für beide Agenten.
+
+=== Konsequenzen
+
+* Gut, weil das Team die Qualität an echten Tickets prüft, bevor es die Automatik einschaltet.
+* Gut, weil die Agenten die Arbeit von Menschen nicht überschreiben.
+* Schlecht, weil ein Klick auf das Makro bei ausgefüllten Feldern nichts sichtbar ändert.
+* Schlecht, weil der Vorabtest mit 17,5 Prozent falscher Einträge mit `qwen3.6:35b-a3b` lief. Für `qwen4:35b-a3b` gibt es am echten Zammad noch keine Zahl.
+* Schlecht, weil `agent_guard.rb` eine interne Stelle von Zammad ändert und nach Updates geprüft werden muss.
+
+== Vor- und Nachteile der Optionen
+
+=== Trigger für jede neue Anfrage
+
+* Gut, weil niemand klicken muss.
+* Schlecht, weil Fehler sofort viele Tickets treffen.
+
+=== Makro auf Klick
+
+* Gut, weil ein Mensch jedes Ergebnis sieht.
+* Schlecht, weil es ein zusätzlicher Schritt ist.
+
+=== Interne Notiz
+
+* Gut, weil kein Feld verändert wird.
+* Schlecht, weil jemand die Angaben noch einmal von Hand übertragen müsste.
+
+== Quellen
+
+* {zammad-src}/app/models/ai/agent/type/ticket_categorizer.rb[Ticket Categorizer im Quellcode von Zammad]
+* Zählung im echten Zammad am 17.12.2026, nur Summen
+* Festlegung von Michael Prange am 17.12.2026

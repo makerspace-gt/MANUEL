@@ -5,9 +5,9 @@
 # ADR 13, so Zammad showed "21.18.593" instead of "Aktenvernichter" in two places:
 # - placeholders like #{ticket.device_type.value} in triggers (lib/notification_factory/renderer.rb)
 # - the context of AI agents (app/services/service/ai/agent/run/context/entity/object_attributes/options.rb)
-# Where an option has a name of its own, both get that name in the language of Zammad. Trees whose values
-# are names stay as they are. Titles lose surrounding spaces, so the title of the trigger
-# without brand gives "Beamer".
+# Both get the name of the option in the language of Zammad. In trees whose values are paths of names, like
+# "gelungen::hat noch Garantie", they get the last part only. Titles lose surrounding spaces, so the title
+# of the trigger without brand gives "Beamer".
 
 module ManuelTreeSelectLabel
   TREE_TYPES = %w[tree_select multi_tree_select].freeze

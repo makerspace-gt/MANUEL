@@ -98,7 +98,11 @@ Dieses Kapitel steht noch in Stichpunkten.
 * Die erste Funktion ist die Transkription auf Klick. Ein Makro schickt alle Aufnahmen eines Tickets an Whisper, jede bekommt eine eigene interne Notiz <<adr-0064>>. Der Text von sipgate bleibt daneben stehen, so lassen sich beide vergleichen. Automatisch läuft nichts, auch weil Whisper im Test aus Stille ein „Vielen Dank.“ machte.
 * Als zweite Funktion fasst `qwen3.6:35b-a3b` Tickets zusammen, sobald jemand sie öffnet. Der erste Versuch brach nach fünf Minuten ab. Auf dem Mini-PC rechnete gerade ein anderes Projekt mit einem anderen Modell, und beide passten nicht zugleich in den Speicher. Wer sich einen kleinen Rechner teilt, braucht also Absprachen über die Zeiten.
 * Gruppen und Rollen tragen jetzt die neutralen Namen. Regeln und Postfächer liefen ohne Änderung weiter, weil Zammad sie über die Nummer der Gruppe zuordnet. Kein Ticket ging verloren <<adr-0060>>.
-* Noch offen sind die Übernahme der Felder und Tags, die neuen Regeln und die eigenen KI-Agenten.
+* Auch die neuen Felder sind da, und die Werte der alten sind übernommen, darunter 814 Ergebnisse und 750 Beschreibungen des Defekts <<adr-0058>>. Gäste bekamen dabei keine Mail. Zwei Fehler zeigte erst das echte Zammad.
+** Es startet sich nach neuen Feldern selbst neu und brach dabei das Skript ab. Im lokalen Test lief kein Server, der neu starten konnte.
+** 17 Übersichten gruppierten noch nach dem alten Ergebnis, und Zammad ließ das alte Feld deshalb nicht abschalten. Die nachgebauten Übersichten im Test hatten keine Gruppierung.
+** Beide Male ließ sich der Lauf nach der Korrektur wiederholen, ohne Werte doppelt zu schreiben. Skripte, die man gefahrlos noch einmal starten kann, haben sich hier ausgezahlt.
+* Noch offen sind die Übernahme der Tags, die neuen Regeln und die eigenen KI-Agenten.
 
 === Grundsätze
 

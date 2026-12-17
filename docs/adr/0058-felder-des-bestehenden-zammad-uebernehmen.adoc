@@ -55,13 +55,18 @@ Nachtrag vom 17.12.2026, Übernahme in Schritten. Das echte Zammad übernimmt di
 
 Am selben Tag lief der Schritt auf einem leeren Zammad 7.3.1 mit den Felddefinitionen aus dem Export und 28 erfundenen Tickets, eines für jeden Wert des Ergebnisses. Alle Werte kamen an, der zweite Lauf änderte nichts. Im echten Zammad passen alle vorhandenen Werte in die neuen Felder. Dabei fiel auf, dass unser Ausblenden einen eigenen Core Workflow der Community überstimmt hätte. Es hat deshalb jetzt die Priorität 490 und läuft vor den von Hand angelegten.
 
+Am Abend des 17.12.2026 lief die Übernahme im echten Zammad, mit einem Backup direkt davor. Alle Werte kamen an, alte Felder und Regeln sind umgestellt, und dabei ging keine Mail an Gäste. Zwei Fehler hatte der lokale Test nicht gezeigt.
+
+* Nach neuen Spalten startet Zammad seine Container selbst neu und beendet dabei das laufende Skript. Lokal lief kein Server, deshalb fiel das nicht auf. Ansible legt jetzt zuerst nur die Felder an, wartet den Neustart ab und spielt danach Core Workflows und Übersetzungen ein.
+* 17 Übersichten gruppierten nach dem alten Ergebnis. Das steht in `group_by` und nicht in der Bedingung. Zammad verweigerte deshalb, das alte Feld abzuschalten. `migrate_fields.rb` stellt jetzt auch `group_by` um.
+
 === Konsequenzen
 
 * Gut, weil die Tickets seit 2019 mit den neuen Feldern auswertbar bleiben.
 * Gut, weil die Regeln des Teams weiter funktionieren.
 * Schlecht, weil die Werte ohne Callbacks keine Einträge in der Historie der Tickets bekommen.
 * Schlecht, weil die Zuordnung in `OLD_FIELDS` für unser Zammad gilt. Andere Initiativen passen sie an.
-* Schlecht, weil der Lauf im echten Zammad erst nach einem Test mit dem Backup in der Testinstanz erfolgen sollte.
+* Schlecht, weil ein Test mit nachgebauten Regeln nicht jede Einstellung des echten Zammad abdeckt, wie sich am 17.12.2026 zeigte.
 
 == Vor- und Nachteile der Optionen
 

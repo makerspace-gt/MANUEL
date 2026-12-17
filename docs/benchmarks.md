@@ -222,13 +222,17 @@ Gemessen am 15.12.2026 von 22:34 bis 22:43 Uhr mit Ollama 0.40.21, 1 Lauf zum Au
 |---|---|---|---|---|---|---|
 | `qwen3.6:35b-a3b` | 39,7 / 37,3 | 437 / 463 | 1,2 / 8,9 | 6,2 / 14,3 | 22,2 | 55 °C |
 | `qwen4:35b-a3b` | 22,5 / 22,4 | 336 / 364 | 1,5 / 11,3 | 10,4 / 20,2 | 22,8 | 57 °C |
+| Unsloth Qwen4 `UD-Q5_K_M`, 2 Vorhersagen | 29,5 / 28,0 | 312 / 340 | 1,6 / 12,0 | 8,4 / 19,2 | 26,3 | 58 °C |
+| Unsloth Qwen4 `UD-Q5_K_M`, 4 Vorhersagen | 26,3 / 26,3 | 312 / 339 | 1,6 / 12,0 | 9,2 / 19,7 | 26,3 | 58 °C |
 
 - `qwen4:35b-a3b` generiert gut 40 Prozent langsamer und verarbeitet Prompts gut 20 Prozent langsamer. Die Antwort auf einen langen Prompt dauert 20 statt 14 Sekunden.
 - Die Datei ist mit 36 GB deutlich größer als die 22 GB von `qwen3.6:35b-a3b`. Auf der GPU braucht das Modell trotzdem fast gleich viel. Die übrigen 13,1 GiB sind eine Tabelle mit Embeddings je Schicht, die Ollama im Arbeitsspeicher einblendet und nur bei Bedarf liest.
-- Die Vorhersagen von MTP trafen bei `qwen4:35b-a3b` nur zu rund 37 Prozent zu, bei `qwen3.6:35b-a3b` zu rund 80 Prozent. Das erklärt vermutlich einen Teil des Abstands. Ob andere Prompts oder weniger Vorhersagen je Schritt helfen, ist nicht gemessen.
+- Die Vorhersagen von MTP trafen bei `qwen4:35b-a3b` nur zu rund 37 Prozent zu, bei `qwen3.6:35b-a3b` zu rund 80 Prozent. Das erklärt vermutlich einen Teil des Abstands. Eine bessere Vorhersage hilft, siehe den nächsten Punkt.
+- Qwen4 in Q5_K_M von [Unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) lief am 17.12.2026 im selben `llama-server`, den Ollama mitbringt, mit denselben Einstellungen. Ollama selbst kann die geteilte Datei nicht laden. Das Modell generiert trotz feinerer Quantisierung rund 25 bis 30 Prozent schneller als die Datei aus Ollama. Der Grund ist vermutlich nicht Q5, sondern die Vorhersage, die Unsloth am 07.12.2026 erneuert hat. Bei 4 Vorhersagen je Schritt trafen 63 statt 37 Prozent zu, bei 2 sogar 80 Prozent. Skripte und Rohdaten liegen in [eval/results/2026-12-16-qwen4-q5](../eval/results/2026-12-16-qwen4-q5/run.sh).
+- Auch so bleibt `qwen3.6:35b-a3b` rund 25 Prozent schneller.
 - Im Grafikspeicher sind 1,9 GiB Grundlast schon abgezogen.
 
-Der Probelauf zur Qualität vom 16.12.2026 steht in [ADR 70](adr/0070-aufwertung-des-datensatzes-je-modell-messen.adoc). Er zeigt keinen klaren Gewinn, `qwen3.6:35b-a3b` bleibt vorerst das Hauptmodell.
+Der Probelauf zur Qualität vom 16. und 17.12.2026 steht in [ADR 70](adr/0070-aufwertung-des-datensatzes-je-modell-messen.adoc). Er zeigt keinen klaren Gewinn, `qwen3.6:35b-a3b` bleibt vorerst das Hauptmodell.
 
 ## Decision-Modelle im Test
 

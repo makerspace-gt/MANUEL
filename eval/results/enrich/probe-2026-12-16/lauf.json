@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-16T11:05:40+0100",
-  "command": "/usr/local/lib/R/bin/exec/R --no-save --no-restore --no-echo --no-restore --file=eval/enrich/summary.R --args eval/results/enrich/probe-2026-12-16 ~/bench/manuel-enrich/2026-12-16/probe/category/qwen3.6-35b-a3b ~/bench/manuel-enrich/2026-12-16/probe/category/qwen4-35b-a3b ~/bench/manuel-enrich/2026-12-16/probe/device/qwen3.6-35b-a3b ~/bench/manuel-enrich/2026-12-16/probe/device/qwen4-35b-a3b ~/bench/manuel-enrich/2026-12-16/probe/problem/qwen3.6-35b-a3b ~/bench/manuel-enrich/2026-12-16/probe/problem/qwen4-35b-a3b ~/bench/manuel-enrich/2026-12-16/probe/solution/qwen3.6-35b-a3b ~/bench/manuel-enrich/2026-12-16/probe/solution/qwen4-35b-a3b",
-  "commit": "72fdff3429ae832cec6e22036bd70680b5d7b009",
+  "date": "2026-12-17T10:25:58+0100",
+  "command": "/usr/local/lib/R/bin/exec/R --no-save --no-restore --no-echo --no-restore --file=eval/enrich/summary.R --args eval/results/enrich/probe-2026-12-16 ~/bench/manuel-enrich/2026-12-16/probe/category/qwen3.6-35b-a3b ~/bench/manuel-enrich/2026-12-16/probe/category/qwen4-35b-a3b ~/bench/manuel-enrich/2026-12-16/probe/category/qwen4-35b-a3b-ud-q5_k_m ~/bench/manuel-enrich/2026-12-16/probe/device/qwen3.6-35b-a3b ~/bench/manuel-enrich/2026-12-16/probe/device/qwen4-35b-a3b ~/bench/manuel-enrich/2026-12-16/probe/device/qwen4-35b-a3b-ud-q5_k_m ~/bench/manuel-enrich/2026-12-16/probe/problem/qwen3.6-35b-a3b ~/bench/manuel-enrich/2026-12-16/probe/problem/qwen4-35b-a3b ~/bench/manuel-enrich/2026-12-16/probe/problem/qwen4-35b-a3b-ud-q5_k_m ~/bench/manuel-enrich/2026-12-16/probe/solution/qwen3.6-35b-a3b ~/bench/manuel-enrich/2026-12-16/probe/solution/qwen4-35b-a3b ~/bench/manuel-enrich/2026-12-16/probe/solution/qwen4-35b-a3b-ud-q5_k_m",
+  "commit": "bf6ed304e084a9f611dacfc051042a970393d5c6",
   "dirty": true,
   "inputs": [
     {
@@ -13,11 +13,19 @@
       "sha256": "21c37516957857d685c201dc420b3bf23eeedd4a4b31cb32c7571c2672b81099"
     },
     {
+      "path": "~/bench/manuel-enrich/2026-12-16/probe/category/qwen4-35b-a3b-ud-q5_k_m/score/scores.tsv",
+      "sha256": "21c37516957857d685c201dc420b3bf23eeedd4a4b31cb32c7571c2672b81099"
+    },
+    {
       "path": "~/bench/manuel-enrich/2026-12-16/probe/device/qwen3.6-35b-a3b/score/scores.tsv",
       "sha256": "ecaa151c021a82b8025d72ac15eed42645d54910e327b35d6c0f2bd214aa3bdf"
     },
     {
       "path": "~/bench/manuel-enrich/2026-12-16/probe/device/qwen4-35b-a3b/score/scores.tsv",
+      "sha256": "ecaa151c021a82b8025d72ac15eed42645d54910e327b35d6c0f2bd214aa3bdf"
+    },
+    {
+      "path": "~/bench/manuel-enrich/2026-12-16/probe/device/qwen4-35b-a3b-ud-q5_k_m/score/scores.tsv",
       "sha256": "ecaa151c021a82b8025d72ac15eed42645d54910e327b35d6c0f2bd214aa3bdf"
     },
     {
@@ -29,12 +37,20 @@
       "sha256": "a381678340cfac8d400d996cb951ac88561db0caeb7e187d85f4100e725177c3"
     },
     {
+      "path": "~/bench/manuel-enrich/2026-12-16/probe/problem/qwen4-35b-a3b-ud-q5_k_m/score/scores.tsv",
+      "sha256": "0dc0fefc9ed74912a50656373b3e5184b5cb8860a2544c9698eeed0e2fda3de9"
+    },
+    {
       "path": "~/bench/manuel-enrich/2026-12-16/probe/solution/qwen3.6-35b-a3b/score/scores.tsv",
       "sha256": "27fbf0e20b345d5be0af0e3f87702df70ce2e208c54c333684222cdc1b8de281"
     },
     {
       "path": "~/bench/manuel-enrich/2026-12-16/probe/solution/qwen4-35b-a3b/score/scores.tsv",
       "sha256": "1c1273cc3e497296bd20c6ff168c7074f8c77b41f65ca84023fb510464d55ff3"
+    },
+    {
+      "path": "~/bench/manuel-enrich/2026-12-16/probe/solution/qwen4-35b-a3b-ud-q5_k_m/score/scores.tsv",
+      "sha256": "574c17b5ee78b2994cd9e410f7b58c6c4685fbc924e168c221ac9221f748b548"
     },
     {
       "path": "eval/enrich/summary.R",
@@ -44,7 +60,7 @@
   "outputs": [
     {
       "path": "eval/results/enrich/probe-2026-12-16/summary.csv",
-      "sha256": "c99e2d7cd4dc19eec8be33f8ffabcd0c9b2714d21d62e5d5cc46de6106847967"
+      "sha256": "34a17a5d48bc8744b507d03379a7dfc1c6ef90b64e43ae10a19f79b04bba48e0"
     }
   ],
   "r": {

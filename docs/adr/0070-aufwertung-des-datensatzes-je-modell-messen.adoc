@@ -58,22 +58,24 @@ Ein Probelauf mit 8 Tickets je Aufgabe vom 20. und 21.11.2026 verglich beide mit
 
 === Probelauf mit Qwen4
 
-Am 16.12.2026 lief `qwen4:35b-a3b` mit denselben 8 Tickets je Aufgabe gegen `qwen3.6:35b-a3b`. Beide liefen neu, weil sich seit November der Prompt für den Lösungsansatz und die Einstellungen von Ollama geändert haben. Die Zahlen stehen in {repo}/eval/results/enrich/probe-2026-12-16/summary.csv[summary.csv].
+Am 16.12.2026 lief `qwen4:35b-a3b` mit denselben 8 Tickets je Aufgabe gegen `qwen3.6:35b-a3b`, am 17.12.2026 kam Qwen4 in der feineren Quantisierung Q5_K_M von Unsloth dazu. `qwen3.6:35b-a3b` lief neu, weil sich seit November der Prompt für den Lösungsansatz und die Einstellungen von Ollama geändert haben. Die Zahlen stehen in {repo}/eval/results/enrich/probe-2026-12-16/summary.csv[summary.csv].
 
-[cols="3,2,2",options="header"]
+[cols="3,2,2,2",options="header"]
 |===
-|Aufgabe |`qwen3.6:35b-a3b` |`qwen4:35b-a3b`
-|Kategorie, gleicher Eintrag |5 von 6, einmal leer |5 von 7
-|Marke und Bezeichnung, wo gepflegt |5 von 5 |5 von 5
-|Defekt, Ähnlichkeit im Median |0,89 |0,80
-|Lösungsansatz laut Richter |1 von 2 |2 von 2
-|Lösungsansatz, Wörter im Mittel |70 |114
-|Lösungsansatz, Sekunden im Median |9 |21
+|Aufgabe |`qwen3.6:35b-a3b` |`qwen4:35b-a3b`, Q4_K_M |Qwen4, Q5_K_M
+|Kategorie, gleicher Eintrag |5 von 6, einmal leer |5 von 7 |5 von 7
+|Marke und Bezeichnung, wo gepflegt |5 von 5 |5 von 5 |5 von 5
+|Defekt, Ähnlichkeit im Median |0,89 |0,80 |0,75
+|Lösungsansatz laut Richter, 2 Tickets |1 ja, 1 nein |2 ja |1 teilweise, 1 nein
+|Lösungsansatz, Wörter im Mittel |70 |114 |116
+|Schritte und Fragen mit Begründung |11 von 14 |16 von 28 |17 von 28
+|Lösungsansatz, Sekunden im Median |9 |21 |15
 |===
 
-* Bei Kategorie, Marke und Bezeichnung liegen beide gleichauf. Das Ticket, das `qwen3.6:35b-a3b` leer ließ, ordnete `qwen4:35b-a3b` falsch ein, aber in der richtigen ORA-Gruppe.
-* Beim Lösungsansatz schreibt `qwen4:35b-a3b` ausführlicher und nennt in 7 statt 4 von 8 Notizen, was der Gast mitbringen soll. Werkzeug verlangt keines der beiden vom Gast.
-* Beide begründen nicht jeden Schritt, obwohl der Prompt das verlangt. Das ist ein Punkt für den Prompt, nicht für die Wahl des Modells.
+* Bei Kategorie, Marke und Bezeichnung liegen alle gleichauf. Das Ticket, das `qwen3.6:35b-a3b` leer ließ, ordnete Qwen4 in beiden Fassungen falsch ein, aber in der richtigen ORA-Gruppe.
+* Beim Lösungsansatz schreibt Qwen4 ausführlicher und nennt in 7 statt 4 von 8 Notizen, was der Gast mitbringen soll.
+* Q5_K_M bringt in dieser Stichprobe keine bessere Qualität als Q4_K_M. Das schlechtere Urteil des Richters beruht auf 2 Tickets und sagt deshalb auch nicht, dass Q5_K_M schlechter wäre.
+* Der Prompt verlangt für jeden Schritt eine Begründung. `qwen3.6:35b-a3b` hält das deutlich öfter ein. Gezählt sind Listenpunkte mit Wörtern wie weil, damit oder ob, also nur grob.
 
 8 Tickets reichen nicht für ein Urteil, beim Lösungsansatz sind es nur 2 mit gepflegter Lösung. Ein klarer Gewinn, der das langsamere Tempo aus {repo}/docs/benchmarks.md[benchmarks.md] aufwiegt, zeigt sich nicht. `qwen3.6:35b-a3b` bleibt deshalb vorerst das Hauptmodell.
 

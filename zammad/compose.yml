@@ -78,6 +78,7 @@ services:
   zammad-scheduler:
     environment:
       MANUEL_WHISPER_URL: ${MANUEL_WHISPER_URL:-}
+      MANUEL_VOICEMAIL_AUTO: ${MANUEL_VOICEMAIL_AUTO:-}
       MANUEL_CATEGORY_CHECK_URL: ${MANUEL_CATEGORY_CHECK_URL:-}
     volumes:
       - ./zammad/keep_pending_time.rb:/opt/zammad/config/initializers/zz_keep_pending_time.rb:ro

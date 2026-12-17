@@ -20,4 +20,16 @@ MACROS.each do |name, (german, tag)|
   )
 end
 
-puts "Makros: #{Macro.where(name: MACROS.keys).pluck(:name).join(', ')}"
+# Asks zammad/voicemail.rb to transcribe all recordings in the ticket, see
+# docs/adr/0064-voicemails-lokal-transkribieren.adoc
+macro = Macro.find_or_initialize_by(name: tr('Transcribe recordings', 'Aufnahmen transkribieren'))
+macro.update!(
+  perform:         { 'ticket.tags' => { operator: 'add', value: 'transcribe' } },
+  ux_flow_next_up: 'none',
+  note:            'Whisper on MANUEL writes one internal note per recording within about a minute, ADR 64',
+  active:          true,
+  created_by_id:   macro.created_by_id || 1,
+  updated_by_id:   1,
+)
+
+puts "Makros: #{Macro.where(name: MACROS.keys + ['Transcribe recordings']).pluck(:name).join(', ')}"

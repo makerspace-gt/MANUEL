@@ -4,6 +4,7 @@
 SCHEDULES = {
   'ManuelEventTags.run' => ['Keep date tags, next-event and monthly overviews up to date', 1.hour],
   'ManuelVoicemail.run'  => ['Transcribe voicemails locally', 5.minutes],
+  'ManuelVoicemail.run_requested' => ['Transcribe recordings on request', 1.minute],
   'ManuelCategoryCheck.run' => ['Check the device type with d3:9b', 5.minutes],
 }.freeze
 

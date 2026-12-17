@@ -36,7 +36,7 @@ Diese Dateien richten ein Zammad so ein, wie MANUEL es erwartet, so viel wie mö
 | [agent_note.rb](agent_note.rb) | Initializer, damit KI-Agenten interne Notizen anlegen können |
 | [core_workflows.rb](core_workflows.rb) | Blendet die Felder aus `objects.rb` aus und zeigt sie je Gruppe, Gerätefelder in Repairs und Requests, Spenden und Bedarf in Events |
 | [ui_wording.tsv](ui_wording.tsv) | Eigene Begriffe, etwa Termin für Pending till und Kontaktformular für den Typ web |
-| [voicemail.rb](voicemail.rb) | Initializer, schickt neue Voicemails an whisper.cpp unter `MANUEL_WHISPER_URL` und schreibt den Text als interne Notiz, siehe [ADR 64](../docs/adr/0064-voicemails-lokal-transkribieren.adoc) |
+| [voicemail.rb](voicemail.rb) | Initializer, schickt nach dem Makro „Aufnahmen transkribieren“ alle Aufnahmen eines Tickets an whisper.cpp unter `MANUEL_WHISPER_URL` und schreibt je Aufnahme eine interne Notiz, auf Wunsch auch automatisch bei neuen Voicemails, siehe [ADR 64](../docs/adr/0064-voicemails-lokal-transkribieren.adoc) |
 | [keep_pending_time.rb](keep_pending_time.rb) | Initializer, der die Wartezeit behält, wenn ein Ticket den Status warten verlässt, siehe [ADR 53](../docs/adr/0053-termin-in-der-wartezeit-behalten.adoc) |
 
 ## Einstellungen
@@ -55,6 +55,7 @@ Optionale Umgebungsvariablen für `manuel-setup` und den Scheduler in [compose.y
 | `MANUEL_CATEGORIZER_CLASSES` | Liste der Klassen A, B und C, Standard `eval/categorizer/abc.tsv`. Der Categorizer bekommt die A- und B-Einträge, siehe [ADR 40](../docs/adr/0040-mit-dem-ticket-categorizer-von-zammad-beginnen.adoc) |
 | `MANUEL_CATEGORY_CHECK_URL` | Adresse des Dienstes zur Prüfung der Art mit `d3:9b`, siehe [ADR 68](../docs/adr/0068-art-des-geraets-mit-d3-pruefen.adoc) |
 | `MANUEL_WHISPER_URL` | Adresse von whisper.cpp für Voicemails, siehe [ADR 64](../docs/adr/0064-voicemails-lokal-transkribieren.adoc) |
+| `MANUEL_VOICEMAIL_AUTO` | Mit `true` werden neue Voicemails von selbst transkribiert und ohne Text geschlossen, sonst nur auf Klick |
 
 ## Start
 

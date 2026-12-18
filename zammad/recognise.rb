@@ -5,7 +5,7 @@
 #
 # DAY=2026-12-19 takes the repairs of that day, the rules for the title follow as with the macro.
 # ALL=1 takes all tickets in Repairs and Repairs::Requests, newest first, also closed ones. Triggers stay off, so
-# old titles stay, and updated_at gets its old value back, so lists and jobs notice nothing. LIMIT=10 for a probe,
+# old titles stay, and updated_at gets its old value plus one second, so lists and jobs barely notice. LIMIT=10 for a probe,
 # UNTIL=2026-12-19T07:00 starts no ticket after that time. It can stop and run again, filled tickets drop out.
 
 UserInfo.current_user_id = 1
@@ -58,7 +58,11 @@ ids.each do |id|
     errors += 1
     puts "Ticket #{id}, #{agent.name}: #{e.class}"
   end
-  Ticket.where(id: id).update_all(updated_at: updated_at) if all # rubocop:disable Rails/SkipsModelValidations
+  if all
+    # one second later, because the browser takes a ticket only when updated_at grew
+    Ticket.where(id: id).update_all(updated_at: updated_at + 1.second) # rubocop:disable Rails/SkipsModelValidations
+    Ticket.find(id).search_index_update_backend if SearchIndexBackend.enabled?
+  end
   done += 1
   puts "#{Time.current.in_time_zone(zone).strftime('%H:%M')} #{done} von #{ids.size}, Fehler #{errors}" if (done % 10).zero?
 end

@@ -22,6 +22,7 @@ Die Spalten haben nach [ADR 29](../docs/adr/0029-zielgruppe-und-sprache-festlege
 | hazards | Gefahren bei der Reparatur als Vorschlag für das Ticket, `high_voltage` für Hochspannung, `radiation` für Strahlung, `battery` für große Akkus, `gas` für Gas, `hazardous_substance` für Gefahrstoffe wie Quecksilber oder Asbest und `life_critical` für Lebensgefahr bei Fehlfunktion, siehe [ADR 56](../docs/adr/0056-gefahren-am-geraet-festhalten.adoc) |
 | form_ids | IDs der Kategorien im Laufzettel auf reparatur-initiativen.org, die zu diesem Eintrag gehören |
 | status | Entwurf oder bestätigt |
+| title | kurzer Name für den Betreff in Zammad, etwa „elektrische Zahnbürste“ statt „Zahnbürste, elektrisch“, nur bei Namen mit Komma, Schrägstrich oder Klammer, siehe [ADR 67](../docs/adr/0067-betreff-aus-marke-und-art-schreiben.adoc) |
 
 ## Schlüssel
 

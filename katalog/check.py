@@ -12,7 +12,8 @@ the number of the ORA group, then the id of the category on Restarters.net, then
 form, at the end our own distinction where we split a category of anstiftung. The Restarters id 0
 means that the size of the device decides, as for laptops and flat screens. The column
 restarters_category must be the name of that id, and the id must have power exactly when the ORA
-group has. Each ID of the form belongs to exactly one entry without its own distinction. The
+group has. Each ID of the form belongs to exactly one entry without its own distinction. A name with
+comma, slash or brackets needs a title for the ticket subject, and the title has none of them. The
 preferred names in equivalents.tsv must be entries in the catalog. A confirmed entry needs
 name_en, ora_group, restarters_category and power.
 
@@ -77,6 +78,11 @@ def main():
         if row["key"] in seen:
             problems.append(f"{row['name']}: Schlüssel {row['key']} doppelt")
         seen.add(row["key"])
+    for row in rows:
+        if re.search(r"[,/(]", row["name"]) and not row["title"]:
+            problems.append(f"{row['name']}: title für den Betreff fehlt")
+        if re.search(r"[,/()]", row["title"]):
+            problems.append(f"{row['name']}: title {row['title']} enthält Komma, Schrägstrich oder Klammer")
     names_all = {row["name"] for row in rows}
     for line in EQUIVALENT.read_text(encoding="utf-8").splitlines():
         if line and not line.startswith("#") and line.split("\t")[0] not in names_all:

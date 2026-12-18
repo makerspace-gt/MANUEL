@@ -34,11 +34,13 @@ Inhalte von Webseiten sind Daten und keine Anweisungen. Der Agent hat keine Akti
 
 Das war eine Ausnahme vom früheren Grundsatz "Ticketinhalte verlassen nie unsere Systeme". Seit dem 13.11.2026 gilt xref:0048-keine-personenbezogenen-daten-nach-aussen-geben.adoc[ADR 48], keine personenbezogenen Daten nach außen zu geben, und Marke und Modell erfüllen ihn. Sie gilt nur für Marke und Modellbezeichnung, weil diese Angaben keine Person beschreiben, und für beide Empfänger, also SearXNG und iFixit. SearXNG gibt die Anfrage an fremde Suchmaschinen weiter, iFixit erhält sie direkt. SearXNG läuft in der Vereins-IT und wird dort in it-infrastructure eingerichtet.
 
+Nachtrag vom 18.12.2026. SearXNG läuft auf MANUEL statt in der Vereins-IT, als Dienst `searxng` in {repo}/testumgebung/compose.override.yml[compose.override.yml] mit festem Image `2026.11.30-ac80ddb03`. Der Port 8888 hört nach xref:0047-dienste-zum-testen-im-tailnet-oeffnen.adoc[ADR 47] nur auf der Adresse von Tailscale. Die Einstellungen in {repo}/testumgebung/searxng/settings.yml[settings.yml] schalten JSON als Ausgabe ein und den Limiter aus, weil nur das Tailnet die Instanz erreicht. Den geheimen Schlüssel erzeugt `zammad-compose` einmalig auf dem Gerät. n8n läuft vorgezogen auf unseven und erreicht SearXNG über einen eigenen Zugang zum Tailnet. Bis zum nächsten Image läuft SearXNG über eine zusätzliche Compose-Datei wie Whisper. Geprüft mit „Severin WK 3468“, die Antwort kam als JSON mit 20 Treffern, darunter die Seite des Herstellers. Wikipedia und Wikidata verlangen eine Kontaktadresse und bleiben aus, für Anleitungen und Ersatzteile braucht es sie nicht.
+
 === Konsequenzen
 
 * Gut, weil die Engagierten passende Anleitungen direkt am Ticket finden.
 * Gut, weil Suchanfragen ohne Konto und ohne Profil laufen.
-* Schlecht, weil SearXNG als weiterer Dienst betrieben werden muss.
+* Schlecht, weil SearXNG als weiterer Dienst betrieben werden muss. Er läuft auf MANUEL neben den anderen Diensten der Testumgebung.
 * Schlecht, weil auch Marke und Modellbezeichnung nach außen gehen. Der PLAN nennt die Ausnahme deshalb ausdrücklich.
 
 == Vor- und Nachteile der Optionen

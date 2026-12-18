@@ -265,21 +265,23 @@ Die Entscheidung steht in [ADR 43](adr/0043-eine-testumgebung-auf-manuel-betreib
 | Ollama | http://manuel:11434 |
 | Whisper | http://manuel:8081 |
 | Geräteart mit d3 | http://manuel:8090 |
+| SearXNG | http://manuel:8888 |
 
 - Podman bindet die Ports selbst und kann das erst, wenn Tailscale eine Adresse hat. Beim Hochfahren wartet `podman-restart.service` deshalb bis zu 60 Sekunden. Fehlt ein Container danach, ihn mit `sudo podman start <name>` starten, sobald Tailscale läuft.
 - In der Richtlinie des Tailnets bekommen die Mitglieder alles, wer MANUEL nur geteilt bekommt, erreicht nur Open WebUI und Ollama. Entscheidend ist die Regel, die alles erlaubt. Die Quelle `"*"` umfasst laut Tailscale auch Geteilte, also `autogroup:shared`, und Regeln können nur erlauben, siehe https://tailscale.com/kb/1337/policy-syntax und https://tailscale.com/kb/1084/sharing. Solange eine Regel mit `"*"` alles erlaubt, schränkt die Regel für Geteilte nichts ein. Die Quelle muss deshalb `autogroup:member` heißen, das sind nur die Mitglieder des eigenen Tailnets. In einer Richtlinie mit `acls` statt `grants` gilt dasselbe. Geräte mit Tag sind keine Mitglieder und brauchen eigene Regeln.
 - MANUEL steht in der Richtlinie als Alias unter `hosts`, mit der Adresse aus `tailscale ip -4` statt des Platzhalters. Ein Tag ginge auch, nimmt dem Gerät aber seinen Besitzer, und ob sich ein Gerät mit Tag noch teilen lässt, sagt die Doku nicht eindeutig, siehe https://tailscale.com/kb/1068/tags. Danach mit einem geteilten Konto testen, ob Open WebUI antwortet und Zammad nicht.
 
-- Das echte Zammad kommt über einen eigenen Container mit Tailscale ins Tailnet, siehe [ADR 42](adr/0042-tailscale-als-uebergang-bis-netbird-nutzen.adoc). Er trägt den Tag `tag:zammad` und erreicht auf MANUEL nur Ollama, Whisper und die Geräteart. Der Auth-Key dafür wird mit diesem Tag angelegt, einmal verwendbar und nicht als `Ephemeral`.
+- Das echte Zammad kommt über einen eigenen Container mit Tailscale ins Tailnet, siehe [ADR 42](adr/0042-tailscale-als-uebergang-bis-netbird-nutzen.adoc). Er trägt den Tag `tag:zammad` und erreicht auf MANUEL nur Ollama, Whisper und die Geräteart. Der Auth-Key dafür wird mit diesem Tag angelegt, einmal verwendbar und nicht als `Ephemeral`. Der n8n auf unseven kommt genauso mit dem Tag `tag:n8n` ins Tailnet und erreicht nur SearXNG und Ollama.
 
 ```json
 {
   "hosts": { "manuel": "100.x.y.z" },
-  "tagOwners": { "tag:zammad": ["autogroup:admin"] },
+  "tagOwners": { "tag:zammad": ["autogroup:admin"], "tag:n8n": ["autogroup:admin"] },
   "grants": [
     { "src": ["autogroup:member"], "dst": ["*"], "ip": ["*"] },
     { "src": ["autogroup:shared"], "dst": ["manuel"], "ip": ["tcp:3000", "tcp:11434"] },
-    { "src": ["tag:zammad"], "dst": ["manuel"], "ip": ["tcp:11434", "tcp:8081", "tcp:8090"] }
+    { "src": ["tag:zammad"], "dst": ["manuel"], "ip": ["tcp:11434", "tcp:8081", "tcp:8090"] },
+    { "src": ["tag:n8n"], "dst": ["manuel"], "ip": ["tcp:8888", "tcp:11434"] }
   ]
 }
 ```

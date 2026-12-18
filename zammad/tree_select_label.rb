@@ -8,7 +8,9 @@
 # Both get the name of the option in the language of Zammad. In trees whose values are paths of names, like
 # "gelungen::hat noch Garantie", they get the last part only. Titles lose surrounding spaces, so the title
 # of the trigger without brand gives "Beamer". The placeholder of the macro in zammad/title.rb does not replace
-# the title of a ticket without device type, because the trigger would leave it there.
+# the title of a ticket without device type, because the trigger would leave it there. A title that ends with
+# the name of the device type gets the column title of the catalog instead, when there is one, so
+# "Oral-B Zahnbürste, elektrisch" becomes "Oral-B elektrische Zahnbürste".
 
 module ManuelTreeSelectLabel
   TREE_TYPES = %w[tree_select multi_tree_select].freeze
@@ -59,6 +61,19 @@ module ManuelTreeSelectLabel
     def manuel_strip_title
       self.title = title.strip
       self.title = title_in_database if title == PLACEHOLDER && device_type.blank? && title_in_database.present?
+      manuel_short_title
+    end
+
+    def manuel_short_title
+      return if device_type.blank? || !defined?(ManuelCatalogDefaults)
+
+      short = ManuelCatalogDefaults.title(device_type)
+      return if short.blank?
+
+      name = ManuelTreeSelectLabel.name(ObjectManager::Attribute.get(object: 'Ticket', name: 'device_type'), device_type)
+      return if name.blank? || (title != name && !title.end_with?(" #{name}"))
+
+      self.title = "#{title.delete_suffix(name)}#{short}".strip
     end
   end
 

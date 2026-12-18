@@ -42,6 +42,8 @@ Nachtrag vom 18.12.2026. Im echten Zammad blieb bei einer Anfrage, die auf Schli
 
 Ebenfalls am 18.12.2026. 77 Namen aus dem Laufzettel lesen sich im Betreff holprig, etwa „Oral-B Zahnbürste, elektrisch“ oder „Lenovo Laptop / Notebook“. Der Katalog hat dafür die Spalte `title` mit einem kurzen Namen, etwa „elektrische Zahnbürste“ oder „Laptop“. Auswahlliste und Einordnung behalten den Namen aus dem Laufzettel, damit die Zuordnung zur anstiftung und zur ORA gleich bleibt. Endet der Betreff auf den Namen der Art, setzt {repo}/zammad/tree_select_label.rb[tree_select_label.rb] den kurzen Namen ein. {repo}/katalog/check.py[check.py] meldet Namen mit Komma, Schrägstrich oder Klammer ohne kurzen Namen. Lokal geprüft, aus Oral-B und Zahnbürste wurde „Oral-B elektrische Zahnbürste“, ohne Marke „elektrische Zahnbürste“, ein Wechsel ergab „Lenovo Laptop“, und ein von Hand geschriebener Betreff blieb.
 
+Erwogen wurde auch, das Wort des Gastes in den Betreff zu nehmen, etwa „Tefal OptiGrill“ statt „Tefal Kontaktgrill“. Drei Wege standen zur Wahl. Die Bezeichnung ohne Ziffern ersetzt die Art, Art und Bezeichnung stehen beide im Betreff, oder ein neues Feld nimmt das Wort des Gastes auf, das ein Agent füllt. Von 154 Bezeichnungen im echten Zammad enthalten 98 Ziffern, meist Typnummern. Entschieden wurde für den Katalog allein, weil der Betreff so einheitlich bleibt, sich gut sortieren lässt und ohne Modell entsteht. Die Bezeichnung steht weiter im eigenen Feld.
+
 === Konsequenzen
 
 * Gut, weil der Betreff immer zu den Feldern passt und kein Modell rechnet.

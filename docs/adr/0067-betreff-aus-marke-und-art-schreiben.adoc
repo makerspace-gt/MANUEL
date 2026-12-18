@@ -46,12 +46,15 @@ Erwogen wurde auch, das Wort des Gastes in den Betreff zu nehmen, etwa „Tefal 
 
 Ebenfalls am 18.12.2026. Ein von Hand gesetzter Betreff bleibt stehen. Bisher ersetzte der Trigger ihn, sobald sich Art oder Marke änderten. Ändert jemand den Betreff eines bestehenden Tickets so, dass er nicht dem Trigger entspricht, bekommt das Ticket den Tag `manual-title`, und der Trigger lässt den Betreff danach in Ruhe. Nur das Makro setzt ihn neu und entfernt den Tag. Wer den Tag löscht, schaltet den Trigger wieder ein. Das Makro erkennt {repo}/zammad/tree_select_label.rb[tree_select_label.rb] am Platzhalter im alten Betreff, weil der Trigger den Tag `retitle` schon vor dem Speichern entfernt. Der Betreff des Gastes beim Anlegen zählt nicht als von Hand. Lokal geprüft, ein Betreff von Hand blieb nach dem Wechsel von Marke, Art und Termin, das Makro und das Löschen des Tags gaben wieder den Betreff aus Marke und Art.
 
+Noch am 18.12.2026 entfiel der Tag wieder, bevor ein Ticket ihn bekam. Man hätte ihn kennen und löschen müssen, das führt zu Frust. Stattdessen merkt sich {repo}/zammad/tree_select_label.rb[tree_select_label.rb] den zuletzt automatisch geschriebenen Betreff unsichtbar in `preferences['manuel_title']` am Ticket. Ein Trigger oder Job ersetzt einen Betreff nur, wenn er leer ist, der Platzhalter des Makros, gleich dem gemerkten Betreff oder laut Verlauf nie geändert wurde, also der Betreff des Gastes oder „Spontan“. Ob ein Trigger oder Job speichert, erkennt die Regel an `perform_changes`, über das Zammad Trigger, Jobs und Makros ausführt ({zammad-src}/app/models/concerns/can_perform_changes.rb[can_perform_changes.rb]). Tippt ein Mensch selbst Marke und Gerät, gilt das als automatischer Betreff und folgt danach wieder der Marke. {repo}/zammad/title.rb[title.rb] trägt den gemerkten Betreff einmalig still bei allen Tickets nach, deren Betreff schon Marke und Gerät ist, ohne Verlauf und ohne neues Änderungsdatum. Lokal mit sieben Fällen geprüft. Ein Betreff von Hand blieb nach Marke, Art und Termin, das Makro setzte ihn neu, der Betreff des Gastes und „Spontan“ wurden ersetzt, und ein nachgetragener alter Betreff folgte danach der Marke.
+
 === Konsequenzen
 
 * Gut, weil der Betreff immer zu den Feldern passt und kein Modell rechnet.
 * Gut, weil Trigger und Makro in der Verwaltung von Zammad sichtbar und abschaltbar sind.
 * Schlecht, weil der Betreff ohne gesetzte Art bleibt, wie er ist. Ein Gerät nur in der Nachricht erkennt die Regel nicht, dafür sind Categorizer und xref:0068-art-des-geraets-mit-d3-pruefen.adoc[ADR 68] da.
-* Schlecht, weil ein von Hand geänderter Betreff bei der nächsten Änderung von Art oder Marke überschrieben wird.
+* Gut, weil ein von Hand geänderter Betreff stehen bleibt, ohne dass jemand etwas dafür tun muss.
+* Schlecht, weil ein Betreff von Hand nicht mehr der Marke folgt. Wer das will, nutzt das Makro.
 * Die Lücke bei Baum-Feldern gehört ins Issue an die Zammad GmbH, zusammen mit xref:0059-art-des-geraets-als-durchsuchbares-baum-feld.adoc[ADR 59].
 
 == Vor- und Nachteile der Optionen
@@ -74,3 +77,4 @@ Ebenfalls am 18.12.2026. Ein von Hand gesetzter Betreff bleibt stehen. Bisher er
 == Quellen
 
 * Entscheidungen von Michael Prange am 15.11.2026
+* Entscheidungen von Michael Prange am 18.12.2026, Betreff von Hand behalten und unsichtbar merken

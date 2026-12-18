@@ -58,6 +58,7 @@ Dieses Kapitel steht noch in Stichpunkten. Die Prompts und Tests dazu entstehen 
 
 * Marke, Bezeichnung und Datumscode kommen vom Foto des Typenschilds <<adr-0034>>.
 * Anleitungen, Ersatzteile und Explosionszeichnungen findet eine eigene Suche nur mit Marke und Modell <<adr-0035>>, dazu die API von iFixit cite:[ifixit-api].
+** Die Suche läuft seit dem 18.12.2026 als SearXNG auf MANUEL, nur im Tailnet erreichbar. Für „Severin WK 3468“ kamen 20 Treffer, darunter die Seite des Herstellers. Den Ablauf vom Ticket zur Suche übernimmt später n8n.
 * Anleitungen werden verlinkt, nicht kopiert.
 
 === Bewertung

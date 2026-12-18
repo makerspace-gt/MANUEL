@@ -30,7 +30,7 @@ Gewählt wird das Makro „Gerät und Defekt erkennen“, wie bei den Aufnahmen 
 
 * {repo}/zammad/ai.rb[ai.rb] legt die Agenten an. Die Art des Geräts kommt weiter vom Ticket Categorizer mit den A- und B-Einträgen. Den Defekt schreibt ein Custom AI Agent mit dem Prompt aus {repo}/zammad/prompts/[prompts/].
 * Der Prompt stammt aus xref:0070-aufwertung-des-datensatzes-je-modell-messen.adoc[ADR 70]. Neu ist nur, dass das Transkript einer Voicemail zählt, andere interne Notizen und Ergebnisse vom Termin aber nicht.
-* Der Trigger „Repairs: Gerät und Defekt erkennen“ startet dieselben Agenten bei neuen Anfragen in Repairs und Requests. Er ist aus, bis das Team ihn einschaltet, und ersetzt den bisherigen Trigger nur für die Art.
+* Der Trigger „Repairs: Gerät und Defekt erkennen“ startet dieselben Agenten bei neuen Anfragen in Repairs und Requests. Er war aus, bis das Team ihn einschaltet, und ersetzt den bisherigen Trigger nur für die Art. Eingeschaltet im echten Zammad am 18.12.2026, nach den ersten Versuchen mit dem Makro am 17. und 18.12.
 * {repo}/zammad/agent_guard.rb[agent_guard.rb] lässt Agenten von MANUEL nur leere Felder schreiben, jedes Feld zählt für sich. Geprüft wird vor der Frage an das Modell und noch einmal vor dem Schreiben. Zammad bietet dafür nur eine Prüfung je fertigem Typ, nicht je Feld ({zammad-src}/app/services/service/ai/agent/run.rb[run.rb]). Wer ein neues Ergebnis möchte, leert das Feld und startet das Makro noch einmal.
 
 Am 17.12.2026 lief das lokal auf Zammad 7.3.1 mit `qwen4:35b-a3b` auf MANUEL und fünf erfundenen Anfragen.

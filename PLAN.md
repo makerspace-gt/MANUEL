@@ -391,6 +391,7 @@ git push
 - [ ] Zeiten absprechen, in denen andere Projekte auf MANUEL rechnen, damit Zammad nicht warten muss
 - [ ] `MANUEL_CATEGORY_CHECK_URL` im echten Zammad setzen. Nach den ersten Terminen die Tags `category-differs` zählen, siehe [ADR 68](docs/adr/0068-art-des-geraets-mit-d3-pruefen.adoc)
 - [x] Agenten für Art des Geräts und Defekt laut Anmeldung mit Makro und ausgeschaltetem Trigger bauen, am 17.12.2026 lokal geprüft, siehe [ADR 75](docs/adr/0075-geraet-und-defekt-auf-klick-erkennen.adoc)
+- [x] Trigger „Repairs: Gerät und Defekt erkennen“ im echten Zammad einschalten, am 18.12.2026
 - [ ] Makro „Gerät und Defekt erkennen“ im echten Zammad ausrollen und ausprobieren, danach über den Trigger entscheiden
 - [x] Agent für Marke, Bezeichnung, Alter und Stromversorgung und feste Regel für Strom, Gefahren und Prüfung bauen, am 17.12.2026 lokal geprüft, siehe [ADR 76](docs/adr/0076-strom-gefahren-und-pruefung-aus-dem-katalog-vorschlagen.adoc)
 - [ ] Mit dem Team klären, für welche Geräte die Prüfung nach VDE 0701 empfohlen sein soll, bisher bei 230 V
@@ -449,8 +450,8 @@ git push
 - [ ] Problem, Lösung und Befund nach [ADR 50](docs/adr/0050-problem-loesung-und-befund-mit-drei-agenten-erfassen.adoc) erfassen, sobald das Team den Vorschlag annimmt. Stufe 1, das Problem aus der Anmeldung, geht schon ohne n8n
 - [x] Spracherkennung mit whisper.cpp auf MANUEL getestet, `large-v3-turbo` über Vulkan, 18,7 Sekunden Sprache in 1,2 Sekunden, 1,6 GB, siehe [ADR 64](docs/adr/0064-voicemails-lokal-transkribieren.adoc)
 - [x] Makro „Aufnahmen transkribieren“ im echten Zammad ausrollen und an einer Voicemail ausprobieren, am 17.12.2026
-- [ ] Makro „Kontaktdaten übernehmen“ im echten Zammad ausrollen und an einem Anruf und einer Anfrage über das Kontaktformular ausprobieren, siehe [ADR 63](docs/adr/0063-kontaktdaten-und-eingangswege-uebernehmen.adoc)
-- [ ] Trigger „Kontaktdaten beim Eingang übernehmen“ einschalten, wenn das Makro sich bewährt hat
+- [x] Makro „Kontaktdaten übernehmen“ im echten Zammad ausrollen und an einem Anruf und einer Anfrage über das Kontaktformular ausprobieren, am 17.12.2026, siehe [ADR 63](docs/adr/0063-kontaktdaten-und-eingangswege-uebernehmen.adoc)
+- [x] Trigger „Kontaktdaten beim Eingang übernehmen“ einschalten, wenn das Makro sich bewährt hat, am 18.12.2026
 - [ ] Voicemails nur lokal mit dem Transkript von sipgate vergleichen, danach entscheidet das Team, ob sipgate nicht mehr transkribiert und der Trigger „Voicemail ohne Nachricht ignorieren“ aus geht
 - [ ] Workflow bauen, der eine Sprachnachricht der Engagierten in Text umwandelt und daraus die Lösung als Vorschlag schreibt, danach den Befund mit Einordnung der Schilderung und, wo es eine Liste gibt, der Fehlerart aus den Quests der Open Repair Data
 - [ ] Workflow für den Newsletter bauen, der nur Gäste anmeldet, für die Engagierte den Wunsch im Feld zur Einwilligung vermerkt haben. Die KI-Agenten dürfen dieses Feld nie setzen. Übermittelt wird nur die E-Mail-Adresse, der Endpunkt löst die Bestätigungsmail aus, jede Übermittlung erscheint einmalig als interne Notiz im Ticket und Fehler werden gemeldet

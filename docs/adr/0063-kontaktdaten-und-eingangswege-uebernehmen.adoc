@@ -42,7 +42,7 @@ Nachtrag vom 23.11.2026. Zammad selbst ändert eingetragene Nummern nicht, `Cti:
 Nachtrag vom 17.12.2026, Makro und Trigger statt Filter. Im echten Zammad beginnt die Übernahme auf Klick, so festgelegt von Michael Prange. Ein Filter hätte sofort jede eingehende Mail verändert, bevor jemand das Ergebnis gesehen hat.
 
 * Das Makro „Kontaktdaten übernehmen“ setzt den Tag `contact-data`. Der Scheduler schaut jede Minute nach, liest die erste Nachricht und entfernt den Tag.
-* Der Trigger „Kontaktdaten beim Eingang übernehmen“ setzt denselben Tag bei neuen Mails von sipgate und vom Kontaktformular. Er ist vorbereitet und aus. Beide Wege nutzen denselben Code, also zeigt das Makro genau, was der Trigger später macht.
+* Der Trigger „Kontaktdaten beim Eingang übernehmen“ setzt denselben Tag bei neuen Mails von sipgate und vom Kontaktformular. Er war vorbereitet und aus und ist im echten Zammad seit dem 18.12.2026 eingeschaltet, nachdem das Makro sich bewährt hatte. Beide Wege nutzen denselben Code, also zeigt das Makro genau, was der Trigger später macht.
 * Eine interne Notiz sagt, was sich geändert hat, ohne Namen und Nummern zu wiederholen.
 * Einen Gast, den ein Mensch zugeordnet hat, ersetzt MANUEL nicht. Es füllt nur leere Felder, Abweichungen bekommen wie bisher den Tag `contact-check`.
 * Die Änderungen lösen keine Trigger aus, also auch keine Mail an Gäste.

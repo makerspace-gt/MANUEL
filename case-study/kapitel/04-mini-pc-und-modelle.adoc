@@ -12,6 +12,7 @@ _Teilfrage T3. Reicht ein Mini-PC für den Betrieb und welche Modelle passen?_
 * Ein Mini-PC mit 64 GB gemeinsamem Speicher hält Sprachmodell, Decision-Modell und Embedding-Modell gleichzeitig geladen.
 * Ein Reparaturansatz ist in knapp 30 Sekunden fertig, eine Einordnung in Sekundenbruchteilen.
 * Im Echtbetrieb laufen auf dem Mini-PC nur die Modelle und Open WebUI, Zammad und n8n laufen auf der Helpdesk-VM. Vorher läuft eine Testumgebung auf MANUEL <<adr-0043>>.
+** Bis zum Umzug auf die Helpdesk-VM laufen Zammad und seit dem 18.12.2026 auch n8n auf der alten VM des Vereins. n8n ist öffentlich erreichbar, damit Zammad Webhooks schicken kann <<adr-0019>>. Die eigene Suchmaschine SearXNG läuft dagegen auf MANUEL <<adr-0035>>.
 * Das Sprachmodell läuft mit llama.cpp, `d3:9b` und `bge-m3` mit Ollama <<adr-0025>>.
 
 *Wichtigste Befehle.*

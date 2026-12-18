@@ -7,7 +7,7 @@ ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
 Status:: angenommen
 Datum:: 2026-11-15
 Beteiligte:: Michael Prange
-Überarbeitet:: 2026-11-15, Trigger mit Ergänzung statt KI-Agent, dazu ein Makro, 2026-12-17, eigene Datei und Anfragen mit Termin, und 2026-12-18, Makro in jeder Gruppe
+Überarbeitet:: 2026-11-15, Trigger mit Ergänzung statt KI-Agent, dazu ein Makro, 2026-12-17, eigene Datei und Anfragen mit Termin, und 2026-12-18, Makro in jeder Gruppe und kurze Namen aus dem Katalog
 
 == Kontext und Problem
 
@@ -39,6 +39,8 @@ Am 15.11.2026 in der Testinstanz geprüft, mit der Ergänzung von Hand geladen. 
 Nachtrag vom 17.12.2026. Trigger laufen in der Reihenfolge ihrer Namen. Im echten Zammad verschiebt ein Trigger mit V am Anfang die bestätigten Anfragen nach Repairs, also erst nach dem Betreff. Eine Anfrage mit Termin zählt deshalb schon wie ein Ticket in Repairs. Lokal geprüft mit einem Trigger in derselben Reihenfolge.
 
 Nachtrag vom 18.12.2026. Im echten Zammad blieb bei einer Anfrage, die auf Schließen wartete, nach dem Makro nur „Betreff wird gesetzt“ stehen, weil der Trigger damals nur in Repairs und bei Anfragen mit Termin griff. Seitdem gilt das Makro überall. Lokal geprüft mit fünf Fällen. Die Anfrage bekam „Severin Mikrowelle“, eine Anfrage ohne Art behielt ihren Betreff, bis die Art gesetzt war, und eine offene Anfrage behielt ihren Betreff, bis der Termin bestätigt war.
+
+Ebenfalls am 18.12.2026. 77 Namen aus dem Laufzettel lesen sich im Betreff holprig, etwa „Oral-B Zahnbürste, elektrisch“ oder „Lenovo Laptop / Notebook“. Der Katalog hat dafür die Spalte `title` mit einem kurzen Namen, etwa „elektrische Zahnbürste“ oder „Laptop“. Auswahlliste und Einordnung behalten den Namen aus dem Laufzettel, damit die Zuordnung zur anstiftung und zur ORA gleich bleibt. Endet der Betreff auf den Namen der Art, setzt {repo}/zammad/tree_select_label.rb[tree_select_label.rb] den kurzen Namen ein. {repo}/katalog/check.py[check.py] meldet Namen mit Komma, Schrägstrich oder Klammer ohne kurzen Namen. Lokal geprüft, aus Oral-B und Zahnbürste wurde „Oral-B elektrische Zahnbürste“, ohne Marke „elektrische Zahnbürste“, ein Wechsel ergab „Lenovo Laptop“, und ein von Hand geschriebener Betreff blieb.
 
 === Konsequenzen
 

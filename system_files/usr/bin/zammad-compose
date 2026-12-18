@@ -14,6 +14,13 @@ if [[ -z "$bind_ip" ]]; then
     echo "Tailscale hat keine Adresse, die Ports der Testumgebung hören deshalb nur auf 127.0.0.1." >&2
     bind_ip=127.0.0.1
 fi
+# The secret of SearXNG is made once on this computer and never shown
+if ! sudo grep -qs '^SEARXNG_SECRET=' /etc/manuel/zammad.env; then
+    sudo install -d -m 700 /etc/manuel
+    secret=$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')
+    echo "SEARXNG_SECRET=$secret" | sudo tee -a /etc/manuel/zammad.env >/dev/null
+    sudo chmod 600 /etc/manuel/zammad.env
+fi
 # Private settings like the password of the first admin, only on this computer, see zammad/system.rb
 private_env=()
 if sudo test -f /etc/manuel/zammad.env; then

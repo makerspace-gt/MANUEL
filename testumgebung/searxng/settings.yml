@@ -1,0 +1,23 @@
+# SearXNG on MANUEL, searches manuals and spare parts for brand and model, see
+# docs/adr/0035-anleitungen-ueber-eine-eigene-suche-finden.adoc. Private, only on the Tailscale address,
+# so without limiter. The secret comes from SEARXNG_SECRET, which zammad-compose creates once in
+# /etc/manuel/zammad.env.
+use_default_settings: true
+
+general:
+  instance_name: MANUEL
+
+search:
+  safe_search: 0
+  default_lang: de
+  formats:
+    - html
+    - json
+
+server:
+  limiter: false
+  public_instance: false
+  image_proxy: false
+
+ui:
+  default_locale: de

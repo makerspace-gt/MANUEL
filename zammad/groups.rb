@@ -32,6 +32,18 @@ GROUPS.each do |name|
   group.update!(active: true, shared_drafts: SHARED_DRAFTS.include?(name) || group.shared_drafts, created_by_id: group.created_by_id || 1, updated_by_id: 1)
 end
 
+# Without a sender address Zammad offers no email in a group, so subgroups without one take address and
+# signature of Repairs. Set values stay.
+parent = Group.find_by(name: 'Repairs')
+(SHARED_DRAFTS - ['Repairs']).each do |name|
+  group = Group.find_by(name: name)
+  next if group.nil? || parent.nil?
+
+  changes = { email_address_id: group.email_address_id || parent.email_address_id,
+              signature_id:     group.signature_id || parent.signature_id }
+  group.update!(**changes, updated_by_id: 1) if changes.any? { |key, value| group[key] != value }
+end
+
 ROLES.each do |name, spec|
   role = Role.find_or_initialize_by(name: name)
   role.update!(note: spec[:note], active: true, default_at_signup: false,

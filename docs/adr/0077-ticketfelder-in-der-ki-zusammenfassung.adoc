@@ -1,0 +1,59 @@
+ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
+ifndef::zammad-src[:zammad-src: https://github.com/zammad/zammad/blob/3b0c2ed25738922dd1651c81cd9bee815b4cd6e8]
+[[adr-0077]]
+= 0077 Ticketfelder in der KI-Zusammenfassung zeigen
+
+[horizontal]
+Status:: angenommen
+Datum:: 2026-12-19
+Beteiligte:: Michael Prange
+
+== Kontext und Problem
+
+Die KI-Zusammenfassung von Zammad liest nur den Betreff und die Nachrichten ({zammad-src}/app/services/service/ai/feature/prompts/user/ticket_summarize.txt.erb[ticket_summarize.txt.erb]). Gerät, festgestellter Defekt, Lösung und Ergebnis stehen aber oft nur in den Feldern, die das Team am Tresen und am Tisch füllt. Eine Einstellung dafür gibt es nicht. Wie kommen die Felder in die Zusammenfassung?
+
+== Entscheidungskriterien
+
+* Die Zusammenfassung nennt, was das Team eingetragen hat
+* Keine Änderung an den Dateien von Zammad selbst
+* Die Zusammenfassung erneuert sich, wenn sich Felder ändern
+
+== Betrachtete Optionen
+
+* Ergänzung als Initializer, der die gefüllten Felder an die Eingabe hängt
+* Eine interne Notiz mit den Feldern, die die Zusammenfassung als Nachricht mitliest
+* Nichts ändern
+
+== Entscheidung
+
+Gewählt wird die Ergänzung als Initializer. {repo}/zammad/summary_fields.rb[summary_fields.rb] hängt nach den Nachrichten einen Block `<ticket_fields>` mit allen gefüllten Feldern zur Reparatur an, mit den deutschen Namen der Felder und bei Auswahlfeldern dem Namen statt des Schlüssels. Der Systemprompt bekommt eine Regel, dass diese Felder vom Team stammen, verlässlicher als die Nachrichten sind und in Anliegen und Verlauf einfließen. Zammad nutzt dafür die vorgesehene Stelle `transform_user_prompt`. Eine gespeicherte Zusammenfassung gilt bei Zammad, solange keine Nachricht dazukommt. Die Ergänzung nimmt deshalb die Felder in die Version auf, nach einer Änderung entsteht eine neue Zusammenfassung.
+
+Lokal mit einem erfundenen Ticket geprüft. Der Block stand in der Eingabe, mit „Wasserkocher“ statt des Schlüssels und „230 V“ statt `mains`, die Regel stand im Systemprompt, und die Version änderte sich mit der Lösung.
+
+=== Konsequenzen
+
+* Gut, weil die Zusammenfassung Befund, Lösung und Ergebnis nennt, auch wenn sie in keiner Nachricht stehen.
+* Gut, weil keine zusätzlichen Notizen das Ticket füllen.
+* Schlecht, weil die Ergänzung an inneren Methoden von Zammad hängt und nach einem Update geprüft werden muss.
+* Schlecht, weil jede Änderung eines Felds beim nächsten Öffnen eine neue Anfrage an das Modell auslöst.
+
+== Vor- und Nachteile der Optionen
+
+=== Ergänzung als Initializer
+
+* Gut, weil die Felder als Felder erkennbar bleiben und das Modell sie gewichten kann.
+* Schlecht, weil sie Code von Zammad überlagert.
+
+=== Interne Notiz mit den Feldern
+
+* Gut, weil sie ohne Code auskommt.
+* Schlecht, weil die Notiz veraltet, sobald sich ein Feld ändert, und den Verlauf füllt.
+
+=== Nichts ändern
+
+* Gut, weil nichts zu pflegen ist.
+* Schlecht, weil die Zusammenfassung bei Reparaturen das Wichtigste weglässt.
+
+== Quellen
+
+* Hinweis von Michael Prange am 19.12.2026, die Zusammenfassung greife nur auf die Nachrichten zu

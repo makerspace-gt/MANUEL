@@ -159,5 +159,7 @@ include::../../docs/adr/0075-geraet-und-defekt-auf-klick-erkennen.adoc[]
 
 include::../../docs/adr/0076-strom-gefahren-und-pruefung-aus-dem-katalog-vorschlagen.adoc[]
 
+include::../../docs/adr/0077-ticketfelder-in-der-ki-zusammenfassung.adoc[]
+
 :leveloffset: -2
 :sectnums:

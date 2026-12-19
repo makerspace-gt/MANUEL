@@ -113,6 +113,7 @@ Dieses Kapitel steht noch in Stichpunkten.
 ** Im lokalen Test mit fünf erfundenen Anfragen stimmten alle Felder, auch bei einer Voicemail, deren Transkript nur als interne Notiz im Ticket stand. Bei der Frage nach den Terminen blieben sie leer. Die erste Antwort dauerte 90 Sekunden, jede weitere 9 bis 14 Sekunden.
 ** Nicht alles braucht ein Modell. Stromversorgung, Gefahren und die Empfehlung zur Prüfung schlägt eine feste Regel aus dem Katalog vor, sobald die Art gesetzt ist <<adr-0076>>. Der Betreff entsteht ebenso ohne KI aus Marke und Art <<adr-0067>>.
 ** Die Checkliste bekommt für jedes dieser Felder einen Punkt. So bestätigt ein Mensch jede Angabe einzeln.
+** Die KI-Zusammenfassung von Zammad las nur die Nachrichten. Gerät, Befund, Lösung und Ergebnis stehen aber meist in den Feldern. Eine kleine Ergänzung gibt ihr seit dem 19.12.2026 die gefüllten Felder mit, und nach jeder Änderung entsteht eine neue Zusammenfassung <<adr-0077>>.
 ** Auch die etwa 900 alten Tickets seit 2023 sollen die Felder bekommen, ohne dass jemand eine Benachrichtigung erhält, der Betreff sich ändert oder ein Ticket in den Listen nach oben rutscht. Ein Skript ruft dafür dieselben Agenten auf, schaltet die Trigger ab und setzt das Datum der letzten Änderung zurück. Die Probe mit den 10 neuesten Tickets im echten Zammad brauchte 3 Minuten, 7 bekamen Art und Defekt, und es gab keine Benachrichtigung.
 * Noch offen sind die Übernahme der Tags, die neuen Regeln und der Lösungsansatz.
 

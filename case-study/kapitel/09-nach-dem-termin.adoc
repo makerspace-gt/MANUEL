@@ -44,6 +44,7 @@ Dieser Abschnitt wird noch ausformuliert.
 * Das Ergebnis wird je Ticket eingetragen, also gelungen, teilweise gelungen, vertagt, nicht erfolgt mit Grund, abgebrochen oder No-Show.
 * Code zählt daraus die Statistik des Termins, das Modell fasst nur Freitexte zusammen, etwa zu fehlendem Werkzeug.
 * Jeder Termin hat in Zammad ein Statistik-Ticket. Dort trägt das Team auch die Spenden ein und was im Repair Café gebraucht wird, etwa Werkzeug oder Verbrauchsmaterial.
+* Seit dem 21.12.2026 zählt n8n auf Klick. Das Makro „Termin nachbereiten“ im Statistik-Ticket setzt einen Tag, n8n findet ihn innerhalb einer Minute, zählt die Tickets des Termins wie das Blatt Eingabe und schreibt das Ergebnis als interne Notiz ins Statistik-Ticket, mit den Tickets ohne Ergebnis. Die Tabelle füllt das Team weiter selbst, die Zahlen stehen nur in Zammad und dort <<adr-0079>>.
 * Wer repariert hat, steht ebenfalls in Zammad, als Owner der Reparatur. Hat der Gast selbst repariert, ist der Agent Gast Owner <<adr-0032>>.
 
 [[sharecard]]

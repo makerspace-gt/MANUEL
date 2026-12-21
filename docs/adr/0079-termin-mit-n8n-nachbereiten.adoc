@@ -1,0 +1,75 @@
+ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
+ifndef::zammad-src[:zammad-src: https://github.com/zammad/zammad/blob/3b0c2ed25738922dd1651c81cd9bee815b4cd6e8]
+[[adr-0079]]
+= 0079 Einen Termin mit n8n nachbereiten
+
+[horizontal]
+Status:: angenommen
+Datum:: 2026-12-21
+Beteiligte:: Michael Prange
+
+== Kontext und Problem
+
+Nach jedem Repair Café zählt das Team von Hand, wie viele Geräte angemeldet waren, wie viele bearbeitet wurden und mit welchem Ergebnis, und trägt das ins Blatt Eingabe der Statistik ein. Die Ergebnisse stehen seit Dezember 2026 als Feld in jedem Ticket, die Spenden im Statistik-Ticket des Termins in `Repairs::Events` <<adr-0060>>. Seit dem 21.12.2026 läuft n8n auf unseven <<adr-0019>>. Wer stößt das Zählen an, wo läuft es, und wohin geht das Ergebnis?
+
+== Entscheidungskriterien
+
+* Ein Klick im Statistik-Ticket genügt, ohne Wissen über n8n
+* Die Zahlen stimmen mit den Spalten im Blatt Eingabe überein, damit das Team sie nur übertragen muss
+* Keine Daten von Gästen verlassen Zammad und n8n <<adr-0048>>
+* Zugangsdaten werden auf dem Server erzeugt und nie angezeigt
+* Weitere Abläufe nach dem Termin wie Nuudel, Sharecard und Meldung an Restarters können denselben Weg nutzen
+
+== Betrachtete Optionen
+
+* Makro setzt einen Tag, n8n fragt jede Minute nach Tickets mit diesem Tag
+* Makro setzt einen Tag, ein Trigger ruft n8n per Webhook
+* Zählen in Ruby direkt in Zammad
+* n8n trägt die Zahlen selbst in die Tabelle ein
+
+== Entscheidung
+
+Gewählt wird das Makro „Termin nachbereiten“ mit Abfrage durch n8n. Das Makro gibt es nur in `Repairs::Events`, es setzt den Tag `follow-up` wie die Makros für Aufnahmen und Kontaktdaten. Der Workflow {repo}/n8n/workflows/follow_up.json[follow_up.json] sucht jede Minute nach Tickets in `Repairs::Events` mit diesem Tag und entfernt ihn zuerst, damit ein Fehler nicht jede Minute wiederkehrt. Aus dem Tag mit dem Datum des Termins, etwa `2026-12-19`, sucht er die Tickets in `Repairs` und `Repairs::Requests` mit diesem Tag oder einem Termin an diesem Tag. Er zählt sie wie das Blatt Eingabe, also angemeldet, bearbeitet als angemeldet ohne No-Show, gelungen, teilweise gelungen, vertagt, nicht erfolgt, abgebrochen, keine Information und No-Show, dazu die spontanen Gäste und die Spenden aus dem Statistik-Ticket. Das Ergebnis schreibt er als interne Notiz ins Statistik-Ticket, mit den Nummern der Tickets ohne Ergebnis und ohne Tag des Termins, damit das Team nachtragen kann. Die Tabelle ändert n8n nicht, das Team überträgt die Zahlen selbst.
+
+n8n spricht Zammad mit einem eigenen Agenten `n8n` an, der nur die drei Gruppen des Repair Cafés sieht. {repo}/zammad/n8n.rb[n8n.rb] legt Agent und Makro an, {repo}/n8n/provision.sh[provision.sh] erzeugt den Token im Container von Zammad und reicht ihn per Pipe in den Container von n8n weiter, ohne dass er angezeigt wird.
+
+Ursprünglich war ein Trigger mit Webhook geplant. Die klassische Oberfläche setzt den Tag eines Makros aber in einer eigenen Anfrage, nach der kein Trigger läuft ({zammad-src}/app/assets/javascripts/app/controllers/ticket_zoom.coffee[ticket_zoom.coffee]). Deshalb fragt n8n nach.
+
+Vorab nur lesend im echten Zammad geprüft. Die Suche nach dem Tag `2026-12-19` fand 25 Tickets in `Repairs`, die Suche nach Terminen an diesem Tag 24 in `Repairs` und `Repairs::Requests` und weitere in anderen Gruppen, die der Workflow aussortiert. Das Zählen wurde mit erfundenen Tickets geprüft, doppelte Treffer zählen einmal.
+
+=== Konsequenzen
+
+* Gut, weil das Team nach dem Termin nur noch übertragen und die genannten Tickets nachtragen muss.
+* Gut, weil die Notiz im Ticket zeigt, was gezählt wurde, und das Zählen bei Bedarf wiederholt werden kann.
+* Gut, weil Zammad und die Tabelle die einzigen Orte der Zahlen bleiben.
+* Schlecht, weil n8n jede Minute eine Suche an Zammad schickt. Erfolgreiche Läufe speichert n8n deshalb nicht, nur Fehler.
+* Schlecht, weil die Notiz bis zu einer Minute nach dem Klick erscheint.
+
+== Vor- und Nachteile der Optionen
+
+=== Makro mit Abfrage durch n8n
+
+* Gut, weil es mit jeder Oberfläche von Zammad funktioniert.
+* Gut, weil kein Webhook und kein zweites Geheimnis nötig sind.
+* Schlecht, weil n8n laufend fragt.
+
+=== Makro mit Trigger und Webhook
+
+* Gut, weil n8n sofort und nur bei Bedarf läuft.
+* Schlecht, weil der Trigger den Tag aus der klassischen Oberfläche nicht sicher sieht.
+
+=== Zählen in Ruby in Zammad
+
+* Gut, weil kein weiterer Dienst beteiligt ist.
+* Schlecht, weil Nuudel, Sharecard und Restarters ohnehin Abläufe außerhalb von Zammad brauchen und dann zwei Wege gepflegt würden.
+
+=== n8n trägt in die Tabelle ein
+
+* Gut, weil auch das Übertragen entfällt.
+* Schlecht, weil die Tabelle mit Zeilengruppen je Jahr aufgebaut ist und ein Fehler darin alle Auswertungen trifft.
+
+== Quellen
+
+* Entscheidung von Michael Prange am 21.12.2026, die Nachbereitung über n8n zu machen, angestoßen per Makro im Statistik-Ticket, mit Zahlen nur in Zammad
+* {zammad-src}/app/models/tag.rb[tag.rb], ein neuer Tag berührt das Ticket nur, ohne Trigger
+* https://docs.n8n.io/hosting/cli-commands/[n8n CLI commands], Import von Zugangsdaten und Workflows

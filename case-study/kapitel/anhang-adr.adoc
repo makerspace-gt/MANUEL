@@ -161,5 +161,7 @@ include::../../docs/adr/0076-strom-gefahren-und-pruefung-aus-dem-katalog-vorschl
 
 include::../../docs/adr/0077-ticketfelder-in-der-ki-zusammenfassung.adoc[]
 
+include::../../docs/adr/0079-termin-mit-n8n-nachbereiten.adoc[]
+
 :leveloffset: -2
 :sectnums:

@@ -1,0 +1,422 @@
+{
+  "id": "manuelFollowUp01",
+  "name": "Repair Café: Termin nachbereiten",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "name": "Every minute",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Address of Zammad, the only setting another repair group changes\nreturn [{ json: { zammad: 'https://helpdesk.makerspace-gt.de' } }];"
+      },
+      "name": "Settings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Settings').first().json.zammad }}/api/v1/tickets/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {},
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "tags:\"follow-up\""
+            },
+            {
+              "name": "expand",
+              "value": "true"
+            },
+            {
+              "name": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "name": "Tickets with follow-up",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        440,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "manuelZammadApi0",
+          "name": "Zammad API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// One statistics ticket per run, a second one follows a minute later\nconst ticket = $input.all().map(item => item.json)\n  .find(ticket => ticket.id && ticket.group === 'Repairs::Events');\nif (!ticket) return [];\nreturn [{ json: { ticket_id: ticket.id, number: ticket.number, donations: ticket.donations ?? null } }];"
+      },
+      "name": "Pick",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "method": "DELETE",
+        "url": "={{ $('Settings').first().json.zammad }}/api/v1/tags/remove",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {},
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "object",
+              "value": "Ticket"
+            },
+            {
+              "name": "o_id",
+              "value": "={{ $('Pick').first().json.ticket_id }}"
+            },
+            {
+              "name": "item",
+              "value": "follow-up"
+            }
+          ]
+        }
+      },
+      "name": "Remove tag follow-up",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        880,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "manuelZammadApi0",
+          "name": "Zammad API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Settings').first().json.zammad }}/api/v1/tags",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {},
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "object",
+              "value": "Ticket"
+            },
+            {
+              "name": "o_id",
+              "value": "={{ $('Pick').first().json.ticket_id }}"
+            }
+          ]
+        }
+      },
+      "name": "Tags",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1100,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "manuelZammadApi0",
+          "name": "Zammad API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// The statistics ticket carries the date of its event as tag, like 2026-12-19\nconst tags = $json.tags ?? [];\nconst date = tags.find(tag => /^\\d{4}-\\d{2}-\\d{2}$/.test(tag)) ?? null;\nconst next = date ? DateTime.fromISO(date).plus({ days: 1 }).toISODate() : null;\nreturn [{ json: {\n  date,\n  query_tag: date ? `tags:\"${date}\"` : 'tags:\"no-date-tag\"',\n  // appointments lie between 11 and 14 o'clock, so the day in UTC is the day in Gütersloh\n  query_time: date ? `pending_time:[${date} TO ${next}}` : 'tags:\"no-date-tag\"',\n} }];"
+      },
+      "name": "Date",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        0
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Settings').first().json.zammad }}/api/v1/tickets/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {},
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "={{ $('Date').first().json.query_tag }}"
+            },
+            {
+              "name": "expand",
+              "value": "true"
+            },
+            {
+              "name": "limit",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      "name": "Search by tag",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1540,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "manuelZammadApi0",
+          "name": "Zammad API"
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Settings').first().json.zammad }}/api/v1/tickets/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {},
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "={{ $('Date').first().json.query_time }}"
+            },
+            {
+              "name": "expand",
+              "value": "true"
+            },
+            {
+              "name": "limit",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      "name": "Search by appointment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1760,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "manuelZammadApi0",
+          "name": "Zammad API"
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Counts as the sheet Eingabe of the statistics: registered is processed plus no-show\nconst { date } = $('Date').first().json;\nconst { donations } = $('Pick').first().json;\nconst groups = ['Repairs', 'Repairs::Requests'];\nconst tagged = new Set();\nconst tickets = new Map();\nfor (const item of $('Search by tag').all()) {\n  if (item.json?.id) { tagged.add(item.json.id); tickets.set(item.json.id, item.json); }\n}\nfor (const item of $('Search by appointment').all()) {\n  if (item.json?.id) tickets.set(item.json.id, item.json);\n}\nconst list = [...tickets.values()].filter(ticket => groups.includes(ticket.group));\nconst columns = { 'Fixed': 'gelungen', 'Partly fixed': 'teilweise gelungen', 'Postponed': 'vertagt',\n                  'Not repaired': 'nicht erfolgt', 'Aborted': 'abgebrochen', 'No-show': 'no-show' };\nconst counts = { 'gelungen': 0, 'teilweise gelungen': 0, 'vertagt': 0, 'nicht erfolgt': 0, 'abgebrochen': 0,\n                 'keine Information': 0, 'no-show': 0 };\nconst withoutResult = [];\nconst withoutTag = [];\nlet walkIn = 0;\nfor (const ticket of list) {\n  const top = (ticket.repair_result || '').split('::')[0];\n  counts[columns[top] ?? 'keine Information'] += 1;\n  if (!ticket.repair_result) withoutResult.push(ticket.number);\n  if (!tagged.has(ticket.id)) withoutTag.push(ticket.number);\n  if (ticket.create_article_type === 'walk-in') walkIn += 1;\n}\nconst registered = list.length;\nconst processed = registered - counts['no-show'];\nconst day = date ? DateTime.fromISO(date).toFormat('dd.MM.yyyy') : null;\nconst rows = [['angemeldet', registered], ['bearbeitet', processed], ...Object.entries(counts),\n              ['davon spontan', walkIn], ['Spenden', donations ?? 'nicht eingetragen']];\nconst escape = text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;');\nlet body = date\n  ? `<p>Nachbereitung für den ${day}, gezählt von n8n aus den Tickets mit dem Tag ${date} oder einem Termin an diesem Tag.</p>`\n    + '<table>' + rows.map(([label, value]) => `<tr><td>${escape(label)}</td><td>${escape(value)}</td></tr>`).join('') + '</table>'\n  : '<p>Dieses Ticket hat keinen Tag mit Datum wie 2026-12-19, n8n konnte nichts zählen.</p>';\nif (withoutResult.length) body += `<p>Ohne Ergebnis, gezählt als keine Information: ${withoutResult.join(', ')}</p>`;\nif (withoutTag.length) body += `<p>Ohne Tag ${date}: ${withoutTag.join(', ')}</p>`;\nreturn [{ json: { body, registered, processed, ...counts, walk_in: walkIn } }];"
+      },
+      "name": "Count",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        0
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Settings').first().json.zammad }}/api/v1/ticket_articles",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ ticket_id: $('Pick').first().json.ticket_id, subject: 'Nachbereitung', body: $json.body, content_type: 'text/html', type: 'note', internal: true }) }}"
+      },
+      "name": "Write note",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2200,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "manuelZammadApi0",
+          "name": "Zammad API"
+        }
+      },
+      "executeOnce": true
+    }
+  ],
+  "connections": {
+    "Every minute": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Tickets with follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tickets with follow-up": {
+      "main": [
+        [
+          {
+            "node": "Pick",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick": {
+      "main": [
+        [
+          {
+            "node": "Remove tag follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove tag follow-up": {
+      "main": [
+        [
+          {
+            "node": "Tags",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tags": {
+      "main": [
+        [
+          {
+            "node": "Date",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Date": {
+      "main": [
+        [
+          {
+            "node": "Search by tag",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search by tag": {
+      "main": [
+        [
+          {
+            "node": "Search by appointment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search by appointment": {
+      "main": [
+        [
+          {
+            "node": "Count",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Count": {
+      "main": [
+        [
+          {
+            "node": "Write note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all"
+  },
+  "active": false,
+  "meta": {
+    "note": "Counts the results of one Repair Café, see docs/adr/0079-termin-mit-n8n-nachbereiten.adoc"
+  }
+}

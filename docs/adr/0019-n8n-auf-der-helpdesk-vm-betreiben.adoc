@@ -30,6 +30,8 @@ n8n läuft selbst gehostet auf der Helpdesk-VM neben Zammad. Dort liegen die Zug
 
 Nachtrag vom 18.12.2026. n8n läuft vorgezogen auf der alten VM unseven neben Zammad, damit Websuche, iFixit und Weiterverweis nicht bis zur Helpdesk-VM warten. Gemessen waren dort 5,8 GB freier Speicher und 12 GB freie Platte, n8n bekommt ein festes Limit von 1 GB. Die Rolle `roles/n8n` in docker-compose-server nutzt SQLite im Volume statt einer eigenen Datenbank und sichert das Volume mit resticker. n8n ist als eigener Dienst unter n8n.makerspace-gt.de über Traefik öffentlich erreichbar, damit Zammad Webhooks schicken kann. Anmelden kann man sich vorerst nur über die Benutzerverwaltung von n8n, das Konto des Besitzers wird gleich beim ersten Aufruf angelegt. MANUEL erreicht n8n über einen eigenen Container mit Tailscale und dem Tag `tag:n8n`, der nur SearXNG und Ollama erreicht. Beim Umzug von Zammad auf die Helpdesk-VM zieht n8n mit. Entschieden von Michael Prange.
 
+n8n läuft seit dem 21.12.2026 in Version 3.6.8 auf unseven. Nach dem Start brauchte es 639 MB von 1 GB. Über den Container mit Tailscale erreichte n8n Ollama und SearXNG auf MANUEL, SearXNG antwortete mit JSON.
+
 === Konsequenzen
 
 * Gut, weil auf dem Mini-PC nur die Modelle laufen.

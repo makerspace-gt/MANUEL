@@ -253,6 +253,25 @@ Der Probelauf zur Qualität vom 16. und 17.12.2026 steht in [ADR 70](adr/0070-au
 - Gufo startet Qwen4 mit eingeschaltetem Nachdenken, Temperatur 1. `ollama-bench` schickte Temperatur 0 und Seed 42. Ob Zammad über den Anbieter Custom das Nachdenken abschalten kann, ist offen. Die Qualität der Antworten haben wir in Gufo nicht gemessen.
 - Ein erster Start mit DFlash2 scheiterte sofort, weil Gufo mit einem eigenen Ordner für Modelle den Pfad zum Hilfsmodell mit `--dflash-model` braucht. Die Warteschleife des Skripts erkannte das nicht und hielt Ollama 19 statt 5 Minuten an. Beides ist im Skript behoben, das Log liegt in `server-dflash2-without-drafter.log`.
 
+## Alle Kandidaten am 23.12.2026
+
+Am 23.12.2026 von 09:48 bis 10:14 Uhr liefen alle Kandidaten für das Sprachmodell noch einmal am selben Tag und unter denselben Bedingungen wie oben, 1 Lauf zum Aufwärmen und 5 gemessene Läufe. Ollama 0.40.21 blieb für seine drei Modelle in Betrieb wie am 15.12. und war nur für Gufo von 10:09 bis 10:14 Uhr angehalten. Skript und Rohdaten liegen in [eval/results/2026-12-23-alle](../eval/results/2026-12-23-alle/run.sh), die Werte rechnet [eval/bench_summary.R](../eval/bench_summary.R) aus, die Grafik [eval/engines_chart.R](../eval/engines_chart.R).
+
+| Modell und Engine | Generierung in Token/s | Prompt in Token/s | Erstes Token in s | Gesamtzeit in s | Grafikspeicher in GiB | Höchste Temperatur |
+|---|---|---|---|---|---|---|
+| `qwen3.6:35b-a3b` in Ollama | 39,5 / 36,2 | 432 / 463 | 1,2 / 8,9 | 6,3 / 14,4 | 22,2 | 55 °C |
+| `qwen3.8:27b` in Ollama | 14,9 / 13,9 | 108 / 113 | 4,8 / 36,5 | 18,2 / 50,8 | 19,2 | 60 °C |
+| `qwen4:35b-a3b` in Ollama | 22,6 / 21,3 | 335 / 363 | 1,5 / 11,3 | 10,4 / 20,8 | 22,8 | 58 °C |
+| Qwen4 Q4 in Gufo ohne Vorhersage | 22,2 / 22,2 | 927 / 1.301 | 0,6 / 3,2 | 9,6 / 12,2 | 29,2 | 64 °C |
+| Qwen4 Q4 in Gufo mit DFlash2 | 50,5 / 44,9 | 917 / 1.204 | 0,6 / 3,4 | 4,5 / 8,0 | 30,1 | 63 °C |
+
+![Generierung und Gesamtzeit bei einem Prompt mit 4096 Tokens](grafiken/engines-vergleich.svg)
+
+- Die Werte bestätigen die Messungen vom 15.12. und vom Morgen des 23.12. bis auf wenige Prozent.
+- Qwen4 in Gufo mit DFlash2 ist am schnellsten. Eine Antwort auf einen langen Prompt dauert 8 statt 14 Sekunden mit `qwen3.6:35b-a3b` in Ollama.
+- `qwen3.8:27b` generiert mit 14 Token/s schneller als am 06.11. mit 10,5 Token/s, braucht für einen langen Prompt aber weiter fast eine Minute. Es bleibt ein Modell für die Arbeit im Hintergrund.
+- Die Qualität der Antworten zeigen diese Werte nicht.
+
 ## Decision-Modelle im Test
 
 Gemessen am 06.11.2026 mit Ollama 0.40.15 an 83 frei erfundenen deutschen Tickets aus [eval/decision/tickets.tsv](../eval/decision/tickets.tsv). Die Etiketten haben wir selbst vergeben, die Schwelle stammt aus demselben Testsatz. Die Werte eignen sich deshalb für den Vergleich, nicht als endgültige Schwelle. Von den Tickets sind 49 sicherheitsrelevant und 34 harmlos. Die Spalte Fehlalarme ohne Übersehen nennt die Fehlalarme bei der niedrigsten Schwelle, die keinen Fall übersieht. Sprachmodelle liefern nur Ja oder Nein und liefen nur mit deutschen Anweisungen.

@@ -1,0 +1,27 @@
+NAME,STEP,COUNT,NS_PER_COUNT,TOKEN_PER_SEC,CACHED_PROMPT_COUNT
+# Model: qwen4:35b-a3b | Params: 56.4B | Quant: Q4_K_M | Family: qwen4exp | Size: 22327727225 | VRAM: 22327727225 | NumCtx: 32768
+qwen4:35b-a3b,prefill,4096,2743591.06,364.49,0
+qwen4:35b-a3b,generate,200,48364725.00,20.68,
+qwen4:35b-a3b,ttft,1,11287224182,0,
+qwen4:35b-a3b,load,1,685705,0,
+qwen4:35b-a3b,total,1,20959426076,0,
+qwen4:35b-a3b,prefill,4096,2740896.48,364.84,0
+qwen4:35b-a3b,generate,200,41154120.00,24.30,
+qwen4:35b-a3b,ttft,1,11268435364,0,
+qwen4:35b-a3b,load,1,714990,0,
+qwen4:35b-a3b,total,1,19497697430,0,
+qwen4:35b-a3b,prefill,4096,2745148.68,364.28,0
+qwen4:35b-a3b,generate,200,46199885.00,21.65,
+qwen4:35b-a3b,ttft,1,11285760760,0,
+qwen4:35b-a3b,load,1,891831,0,
+qwen4:35b-a3b,total,1,20524544972,0,
+qwen4:35b-a3b,prefill,4096,2755672.12,362.89,0
+qwen4:35b-a3b,generate,200,48915725.00,20.44,
+qwen4:35b-a3b,ttft,1,11328810535,0,
+qwen4:35b-a3b,load,1,1049166,0,
+qwen4:35b-a3b,total,1,21111099751,0,
+qwen4:35b-a3b,prefill,4096,2775347.17,360.32,0
+qwen4:35b-a3b,generate,200,51839590.00,19.29,
+qwen4:35b-a3b,ttft,1,11411008125,0,
+qwen4:35b-a3b,load,1,1391297,0,
+qwen4:35b-a3b,total,1,21777885956,0,

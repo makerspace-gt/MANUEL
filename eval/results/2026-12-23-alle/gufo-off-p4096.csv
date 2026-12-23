@@ -1,0 +1,27 @@
+NAME,STEP,COUNT,NS_PER_COUNT,TOKEN_PER_SEC,CACHED_PROMPT_COUNT
+# Model: qwen4-gufo | Params: unknown | Quant: unknown | Family: unknown
+qwen4-gufo,generate,200,45022651.46,22.21,
+qwen4-gufo,prefill,4096,768878.40,1300.60,0
+qwen4-gufo,generate_server,200,44990952.56,22.23,
+qwen4-gufo,ttft,1,3158784065,0,
+qwen4-gufo,total,1,12163314357,0,
+qwen4-gufo,generate,200,45034936.02,22.20,
+qwen4-gufo,prefill,4096,768264.82,1301.63,0
+qwen4-gufo,generate_server,200,45001608.70,22.22,
+qwen4-gufo,ttft,1,3153465499,0,
+qwen4-gufo,total,1,12160452704,0,
+qwen4-gufo,generate,200,45038049.81,22.20,
+qwen4-gufo,prefill,4096,769807.57,1299.03,0
+qwen4-gufo,generate_server,200,45000031.45,22.22,
+qwen4-gufo,ttft,1,3159927177,0,
+qwen4-gufo,total,1,12167537140,0,
+qwen4-gufo,generate,200,45030618.24,22.21,
+qwen4-gufo,prefill,4096,768378.92,1301.44,0
+qwen4-gufo,generate_server,200,44998701.85,22.22,
+qwen4-gufo,ttft,1,3153938445,0,
+qwen4-gufo,total,1,12160062093,0,
+qwen4-gufo,generate,200,45015027.83,22.21,
+qwen4-gufo,prefill,4096,766468.11,1304.69,0
+qwen4-gufo,generate_server,200,44982046.52,22.23,
+qwen4-gufo,ttft,1,3145870007,0,
+qwen4-gufo,total,1,12148875572,0,

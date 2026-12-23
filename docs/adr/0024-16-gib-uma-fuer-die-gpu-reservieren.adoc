@@ -7,7 +7,7 @@ Status:: angenommen
 Datum:: 2026-11-06
 Nachgetragen:: 2026-11-08
 Beteiligte:: Michael Prange
-Überarbeitet:: 2026-11-09, Klarstellung bei der Durchsicht, und 2026-11-23, vorerst 48 GiB UMA für Tests
+Überarbeitet:: 2026-11-09, Klarstellung bei der Durchsicht, 2026-11-23, vorerst 48 GiB UMA für Tests, und 2026-12-23, 32 GiB UMA spätestens seit dem 02.12.2026
 
 == Kontext und Problem
 
@@ -47,6 +47,10 @@ Der Mini-PC läuft mit 16 GiB UMA. Damit stehen der GPU 39,3 statt 32,2 GiB zur 
 Für Tests mit großen Modellen steht UMA vorerst auf 48 GiB, dem größten Wert im BIOS. Nach dem Neustart sieht die GPU 48 GiB VRAM und 7 GiB GTT, dem System bleiben 15 GiB. Zammad mit Elasticsearch, Open WebUI, n8n, Etherpad und die Testinstanz liefen damit an, frei waren beim Start 8 GiB.
 
 Zugleich lädt Ollama seit dem 22.11.2026 nur noch ein Modell (`OLLAMA_MAX_LOADED_MODELS=1`). Das widerspricht dem Ziel dieser Entscheidung, Sprachmodell, `d3:9b` und `bge-m3` gemeinsam geladen zu halten. Welcher Wert für den Echtbetrieb gilt, klären wir mit dem Team, bevor MANUEL ans echte Zammad geht. Bis dahin gilt diese Entscheidung mit 16 GiB als Ziel.
+
+=== Nachtrag vom 23.12.2026
+
+Am 17.12. und 23.12.2026 meldete MANUEL 32 GiB VRAM und 15,5 GiB GTT, dem System blieben 30,9 GiB. Wann UMA im BIOS von 48 auf 32 GiB gestellt wurde, ist nicht festgehalten. Am 17.12. lief MANUEL seit knapp 15 Tagen, der Wert gilt also spätestens seit dem Neustart am 02.12.2026. Am 23.12.2026 haben wir bestätigt, dass 32 GiB gelten, auch für den Echtbetrieb seit dem 17.12.2026. Ollama hält inzwischen bis zu zwei Modelle geladen (`OLLAMA_MAX_LOADED_MODELS=2`) und entlädt sie nach 30 Minuten ohne Anfrage (`OLLAMA_KEEP_ALIVE=30m`).
 
 == Vor- und Nachteile der Optionen
 

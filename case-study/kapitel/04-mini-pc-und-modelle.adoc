@@ -135,7 +135,7 @@ sudo podman run -d --name llamacpp-vulkan --security-opt label=disable \
 === Speicher
 
 * 16 GiB UMA geben der GPU 39,3 statt 32,2 GiB, alle drei Modelle passen zusammen auf die GPU <<adr-0024>>.
-* Für Tests mit großen Modellen steht UMA seit dem 23.11.2026 vorerst auf 48 GiB. Dem System bleiben dann 15 GiB. Zugleich lädt Ollama seit dem 22.11.2026 nur ein Modell auf einmal. Welche Werte im Echtbetrieb gelten, klärt das Team vor dem Start <<adr-0024>>.
+* Für Tests mit großen Modellen stand UMA ab dem 23.11.2026 vorerst auf 48 GiB. Spätestens seit dem 02.12.2026 sind es 32 GiB. Dem System bleiben 30,9 GiB, davon kann die GPU bis zu 15,5 GiB als GTT mitnutzen. Mit diesen Werten läuft der Echtbetrieb, und Ollama hält bis zu zwei Modelle geladen <<adr-0024>>.
 * Nach einem Wechsel des Modells dauert die erste Antwort 26 statt 0,27 Sekunden.
 
 === Decision-Modelle

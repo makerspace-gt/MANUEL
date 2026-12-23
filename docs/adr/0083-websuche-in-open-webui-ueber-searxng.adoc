@@ -37,7 +37,7 @@ Gewählt wird die Websuche immer an. Entschieden am 23.12.2026.
 * Weiter gilt ADR 47. In Open WebUI gehören keine echten Ticketdaten und keine Angaben von Gästen.
 * Die Einstellungen stehen in der Datenbank von Open WebUI und sind dort per API gesetzt, siehe {repo}/docs/inbetriebnahme.md[Inbetriebnahme], Schritt 7.3.
 
-Geprüft am 23.12.2026 mit „Severin WK 3468“. Open WebUI bekam über SearXNG 5 Treffer mit Kurztext.
+Geprüft am 23.12.2026 mit „Severin WK 3468“. Open WebUI bekam über SearXNG 5 Treffer mit Kurztext. In der Weboberfläche war die Websuche erst nach dem Neuladen der Seite in neuen Chats an, weil die Oberfläche die Vorgabe beim Laden holt. Danach funktionierte sie.
 
 === Konsequenzen
 

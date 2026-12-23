@@ -357,7 +357,7 @@ git push
 - [x] Geschwindigkeit messen und mit qwen3.6:35b-a3b-mtp-q4_K_M, qwen3.6:35b-a3b-q8_0 und qwen3.6:27b vergleichen, Ergebnisse in docs/benchmarks.md festhalten
 - [x] Sprachmodell auf Gufo mit Qwen4 umstellen, zwei Sitzungen mit je 32768 Tokens, Ollama maskiert und bereit, Zammad mit der Verbindung „MANUEL Gufo“, siehe [ADR 81](docs/adr/0081-sprachmodell-mit-gufo-und-qwen4-betreiben.adoc)
 - [ ] Image mit `gufo.container` bereitstellen und danach die Kopie unter `/etc/containers/systemd/gufo.container` auf MANUEL löschen, weil sie die Datei aus dem Image verdeckt
-- [ ] Open WebUI auf Gufo unter `http://manuel:8080/v1` umstellen
+- [x] Open WebUI auf Gufo unter `http://manuel:8080/v1` umstellen, am 23.12.2026 mit der Adresse im Tailnet, Ollama dort ausgeschaltet, siehe [Inbetriebnahme, Schritt 7.3](docs/inbetriebnahme.md)
 - [ ] Prüfen, ob UMA mit 512 MiB und mehr GTT für Gufo besser passt, wie es die Doku von Gufo empfiehlt
 - [ ] Optional die NPU mit [AMD Lemonade](https://github.com/lemonade-sdk/lemonade) ausprobieren
 

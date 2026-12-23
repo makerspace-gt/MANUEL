@@ -406,6 +406,8 @@ sudo podman run -d --name open-webui --restart=always --network manuel -p "$(tai
   ghcr.io/open-webui/open-webui:v0.13.3
 ```
 
+Seit dem 23.12.2026 fragt Open WebUI Gufo statt Ollama, siehe [ADR 81](adr/0081-sprachmodell-mit-gufo-und-qwen4-betreiben.adoc). In den Admin-Einstellungen unter Verbindungen steht als OpenAI-API `http://100.124.129.122:8080/v1` mit einem beliebigen Schlüssel, denn Gufo verlangt keinen. Die Verbindung zu Ollama ist ausgeschaltet. Open WebUI speichert diese Einstellungen in seiner Datenbank im Volume `open-webui`, sie gelten vor `OLLAMA_BASE_URL` und überstehen einen Neustart. Die Adresse im Tailnet ist nötig, weil Gufo nur dort hört und nicht im Netz `manuel`. Danach zeigt die Liste der Modelle nur `qwen4`.
+
 In der Verwaltung des Tailnets MANUEL mit den Testenden teilen. Die Richtlinie lässt sie nur auf die Ports 3000 und 11434, siehe Beispiel am Anfang von Schritt 7. Keine echten Ticketdaten und keine Angaben von Gästen in Open WebUI, zum Vorführen dienen die anonymisierten Tickets nach [ADR 39](adr/0039-nur-tickets-von-2025-und-2026-anonymisieren.adoc). Die Websuche bleibt aus, bis SearXNG nach [ADR 35](adr/0035-anleitungen-ueber-eine-eigene-suche-finden.adoc) läuft.
 
 n8n gehört zum Stapel und startet mit `zammad-compose`. `podman-compose` taugt dafür nicht, Version 1.6.0 scheitert an verschachtelten Variablen in der Compose-Datei von Zammad. `zammad-compose` nutzt deshalb `docker-compose` über den Socket von Podman.

@@ -34,6 +34,7 @@ Gewählt wird Qwen4 in Gufo mit DFlash2, Ollama ist aus. Umgestellt am 23.12.202
 * Zwei Sitzungen mit je 32768 Tokens Kontext. Mit 65536 Tokens blieb auf der GPU kein Speicher frei, und zwei gleichzeitige Anfragen scheiterten mit Fehler 500. Mit 32768 Tokens liefen zwei Anfragen in je 1,6 Sekunden.
 * Im echten Zammad ersetzt die Verbindung „MANUEL Gufo“ mit dem Anbieter Custom OpenAI die Verbindungen „MANUEL qwen3.6“ und „MANUEL qwen4“. Sie ist Standard für Chat, für Embeddings gibt es keinen Standard. Das Skript liegt in docker-compose-server unter `roles/zammad/scripts/setup_providers.rb`. Codeblöcke um das JSON entfernt Zammad selbst.
 * Ollama ist gestoppt und maskiert, Modelle und Volume bleiben. Zurück geht es mit `systemctl unmask ollama.service`, `systemctl start ollama.service` und dem alten Skript für die Anbieter.
+* Open WebUI nutzt seit dem 23.12.2026 Gufo als OpenAI-Verbindung unter `http://100.124.129.122:8080/v1`. Die Verbindung zu Ollama ist ausgeschaltet, ihre Adresse bleibt für den Rückweg stehen. Die Vorgabe `https://api.openai.com/v1` ist entfernt. Beides steht in der Datenbank von Open WebUI und gilt vor den Umgebungsvariablen des Containers.
 
 === Konsequenzen
 
@@ -42,7 +43,7 @@ Gewählt wird Qwen4 in Gufo mit DFlash2, Ollama ist aus. Umgestellt am 23.12.202
 * Schlecht, weil die Erprobung zwei Engines hat. Der 19.12.2026 lief mit `qwen3.6:35b-a3b` in Ollama, ab dem 16.01.2027 läuft Qwen4 in Gufo. Das steht als Grenze in xref:0032-kennzahlen-der-erprobung-erheben.adoc[ADR 32].
 * Schlecht, weil die Qualität von Qwen4 nur aus dem Probelauf in Ollama nach xref:0070-aufwertung-des-datensatzes-je-modell-messen.adoc[ADR 70] bekannt ist, nicht aus Gufo.
 * Schlecht, weil `d3:9b` und `bge-m3` fehlen. Die Prüfung der Art nach xref:0068-art-des-geraets-mit-d3-pruefen.adoc[ADR 68] und Embeddings für die Wissensdatenbank gehen so nicht.
-* Schlecht, weil Open WebUI und opencode bisher Ollama nutzen und umgestellt werden müssen.
+* Schlecht, weil opencode bisher Ollama nutzt und umgestellt werden muss. Open WebUI ist seit dem 23.12.2026 umgestellt.
 * Offen ist, ob UMA kleiner werden sollte. `gufo diagnose` empfiehlt 512 MiB, damit Gufo den Speicher über GTT nutzt, siehe xref:0024-16-gib-uma-fuer-die-gpu-reservieren.adoc[ADR 24].
 * Gufo ist jung, gemessen haben wir Version 0.44.0. Seine eigenen Zahlen stammen von Strix Halo.
 

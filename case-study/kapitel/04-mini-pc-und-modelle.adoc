@@ -45,7 +45,7 @@ Dieses Kapitel steht noch in Stichpunkten, nur das Ergebnis am Ende ist ausformu
 * Ins Internet geht MANUEL über das WLAN `owe.KreisGT.freifunk.net` von Freifunk, weil der Anschluss des Makerspace langsam ist. Das LAN bleibt für Geräte vor Ort und als Rückfall, und aus dem Freifunk-Netz ist nichts erreichbar <<adr-0080>>.
 * Zammad nutzt KI-Agenten und füllt die Felder selbst <<adr-0018>>, die Wissensdatenbank sammelt Anleitungen <<adr-0022>>
 * n8n übernimmt nur, was außerhalb von Zammad liegt <<adr-0019>>
-* Open WebUI für Tests und später den Chat. Bis NetBird läuft, steht es im Tailnet ohne Anmeldung bereit, und Engagierte können das Sprachmodell auch mit eigenen Werkzeugen wie opencode ansprechen, seit dem 23.12.2026 in Gufo <<adr-0047>> <<adr-0081>>. Später kommt die Anmeldung über authentik.
+* Open WebUI für Tests und später den Chat, seit dem 23.12.2026 mit Qwen4 in Gufo <<adr-0081>>. Bis NetBird läuft, steht es im Tailnet ohne Anmeldung bereit, und Engagierte können das Sprachmodell auch mit eigenen Werkzeugen wie opencode ansprechen <<adr-0047>>. Später kommt die Anmeldung über authentik.
 
 [[schichten]]
 === Die Schichten von MANUEL

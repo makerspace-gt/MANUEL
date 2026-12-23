@@ -6,7 +6,7 @@ ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
 Status:: angenommen
 Datum:: 2026-11-10
 Beteiligte:: Michael Prange
-Überarbeitet:: 2026-11-11, Compose im Image, ohne Elasticsearch und TLS, erst ein frisches Zammad, Ports für Tailscale offen, 2026-11-13, Zugang zu den Diensten nach ADR 47, und 2026-11-15, Elasticsearch für die Wissensdatenbank
+Überarbeitet:: 2026-11-11, Compose im Image, ohne Elasticsearch und TLS, erst ein frisches Zammad, Ports für Tailscale offen, 2026-11-13, Zugang zu den Diensten nach ADR 47, 2026-11-15, Elasticsearch für die Wissensdatenbank, und 2026-12-23, Testinstanz angehalten
 
 == Kontext und Problem
 
@@ -38,6 +38,7 @@ Auf MANUEL läuft eine Testumgebung mit Zammad aus `zammad-docker-compose`, n8n,
 * Zammad, Mailpit, n8n, Open WebUI und Ollama hören nur auf der Adresse von Tailscale. Wer welchen Dienst erreicht, regelt xref:0047-dienste-zum-testen-im-tailnet-oeffnen.adoc[ADR 47]. Admins öffnen Zammad etwa unter http://manuel:8080, Testende sehen nur Open WebUI und Ollama und keine echten Daten.
 * Open WebUI erreicht Ollama über das Podman-Netz `manuel`, Zammad und n8n über das Netz des Stapels.
 * Die Befehle `ollama`, `zammad` und `n8n` funktionieren im Terminal, obwohl die Dienste im Container laufen.
+* Seit dem 23.12.2026 ist die Testinstanz mit Zammad, Mailpit und n8n angehalten, weil MANUEL mit dem echten Zammad verbunden ist und n8n auf unseven läuft. Container und Volumes bleiben für spätere Tests. Ihre Neustart-Regel steht auf `no`, damit sie nach einem Neustart von MANUEL nicht wiederkommen. Whisper, die Prüfung der Geräteart und SearXNG aus demselben Stapel laufen weiter, weil das echte Zammad und n8n sie nutzen. `zammad-compose up -d` startet die Testinstanz wieder und setzt die Regel zurück auf `always`. Angehalten wird sie nur Dienst für Dienst, nie mit `zammad-compose down`, weil das auch die drei gebrauchten Dienste beendet.
 
 Echte Tickets auf MANUEL sind nach xref:0002-echte-ticketdaten-nur-lokal-auswerten.adoc[ADR 2] erlaubt. Vor dem Umzug in den Makerspace braucht die SSD aber die Verschlüsselung nach xref:0016-eigenes-image-auf-basis-von-ucore-bauen.adoc[ADR 16]. Die Testinstanz kommt ins Verzeichnis von Verarbeitungstätigkeiten.
 

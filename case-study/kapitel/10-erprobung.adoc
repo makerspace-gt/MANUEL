@@ -9,10 +9,10 @@ _Teilfrage T8. Was bewirkt MANUEL im Repair Café?_
 
 *Ergebnis.*
 
-* Steht aus. Die Erprobung läuft vom 05.12.2026 bis Februar 2027 mit fünf Terminen.
+* Steht aus. Die Erprobung läuft vom 19.12.2026 bis Februar 2027 mit vier Terminen.
 * Gemessen wird an den vier Kennzahlen aus dem Antrag bei der DSEE <<adr-0032>>.
 * Die Vergleichswerte stammen aus der Zeit vor MANUEL.
-* Drei Monate mit rund zwei Terminen im Monat ergeben kleine Zahlen. Jede Quote bekommt deshalb ein Intervall nach Wilson cite:[wiki-wilson].
+* Vier Termine ergeben kleine Zahlen. Jede Quote bekommt deshalb ein Intervall nach Wilson cite:[wiki-wilson].
 
 *Wichtigste Befehle.* Keine, dieses Kapitel hat noch keine eigenen Aufrufe.
 ====
@@ -20,12 +20,13 @@ _Teilfrage T8. Was bewirkt MANUEL im Repair Café?_
 [NOTE]
 .Entwurf in Stichpunkten, Stand 2026-11-08
 ====
-Dieses Kapitel entsteht während der Erprobung von Dezember 2026 bis Februar 2027.
+Dieses Kapitel entsteht während der Erprobung vom 19.12.2026 bis Februar 2027.
 ====
 
 === Zeitraum und Termine
 
-* Echtbetrieb ab dem 05.12.2026 mit den Terminen am 05.12., 19.12., 16.01., 06.02. und 20.02. Der 02.01. fällt in die Winterpause.
+* Erprobung ab dem 19.12.2026 mit den Terminen am 19.12., 16.01., 06.02. und 20.02. Der 02.01. fällt in die Winterpause.
+* Geplant war der Start am 05.12.2026. MANUEL ist aber erst seit dem 17.12.2026 mit dem echten Zammad verbunden, der 05.12. lief also noch ohne MANUEL <<adr-0032>>.
 * Steigt MANUEL nach <<adr-0040>> von Zammad auf n8n um, weist die Fallstudie die Zeit davor und danach getrennt aus.
 * Was in dieser Zeit läuft und was noch nicht
 
@@ -47,7 +48,7 @@ Dieses Kapitel entsteht während der Erprobung von Dezember 2026 bis Februar 202
 
 ==== Stand vor MANUEL
 
-Festgelegt am 22.11.2026 für drei Zeiträume bis zum 07.11.2026, den letzten Termin vor dem Start. Die Quote zählt gelungen und teilweise gelungen unter allen Geräten mit Ergebnis, also ohne nicht erschienene Gäste und ohne „keine Information“. Teilweise gelungen zählt wie in den Open Repair Data als gelungen.
+Festgelegt am 22.11.2026 für drei Zeiträume bis zum 07.11.2026. Die Termine am 21.11. und 05.12.2026 liefen ebenfalls ohne MANUEL, sind darin aber nicht enthalten. Die Quote zählt gelungen und teilweise gelungen unter allen Geräten mit Ergebnis, also ohne nicht erschienene Gäste und ohne „keine Information“. Teilweise gelungen zählt wie in den Open Repair Data als gelungen.
 
 [cols="2,1,1,1",options="header"]
 |===

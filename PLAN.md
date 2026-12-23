@@ -519,6 +519,8 @@ Beide Dienste würden denselben Ollama-Server über NetBird nutzen. Weitere Dien
 
 Stand der Planung mit fünf Engagierten am 09.11.2026. Der Echtbetrieb und damit die Erprobung beginnen am 05.12.2026. Die Termine stammen aus der Statistik-Tabelle.
 
+Tatsächlich ist MANUEL erst seit dem 17.12.2026 mit dem echten Zammad verbunden. Die Erprobung zählt deshalb ab dem 19.12.2026 mit vier Terminen, der 05.12. lief noch ohne MANUEL. Entschieden am 23.12.2026, siehe [ADR 32](docs/adr/0032-kennzahlen-der-erprobung-erheben.adoc).
+
 | Datum | Ziel |
 |---|---|
 | bis 21.11.2026 | Helpdesk-VM mit Zammad und NetBird aus Stufe 1 des IT-Plans steht, die Version von Zammad ist geprüft. Stand 21.11.: in Arbeit |

@@ -39,7 +39,8 @@ Gewählt wird die zweite Option. Das Image bringt `NetworkManager-wifi` und `wpa
 * Gut, weil aus dem Freifunk-Netz nichts erreichbar ist.
 * Gut, weil das LAN als Rückfall bleibt und keine Hand am Gerät nötig ist, wenn das WLAN ausfällt.
 * Schlecht, weil der Verkehr ins Internet über die Gateways von Freifunk läuft, die sich viele teilen. Große Downloads belasten das Netz der Gemeinschaft.
-* Schlecht, weil das WLAN schwanken kann. Offen ist, ob Tailscale über Freifunk direkt verbindet oder über ein Relay geht, was die Antworten an Zammad verlangsamen würde.
+* Schlecht, weil das WLAN schwanken kann.
+* Am 23.12.2026 lud Gufo über das WLAN mit 104 Mb/s, über das LAN vorher mit 56 Mb/s. Tailscale verbindet über Freifunk direkt, etwa mit dem Laptop eines Admins. Das echte Zammad erreicht MANUEL nur über das Relay in Nürnberg mit 170 bis 450 ms, weil sein Knoten im Tailnet keine eigenen Endpunkte meldet. Bei Antworten des Modells von 15 bis 30 Sekunden fällt das kaum ins Gewicht.
 
 == Vor- und Nachteile der Optionen
 

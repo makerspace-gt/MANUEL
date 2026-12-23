@@ -9,11 +9,11 @@ _Teilfrage T3. Reicht ein Mini-PC für den Betrieb und welche Modelle passen?_
 
 *Ergebnis.*
 
-* Ein Mini-PC mit 64 GB gemeinsamem Speicher hält Sprachmodell, Decision-Modell und Embedding-Modell gleichzeitig geladen.
+* Ein Mini-PC mit 64 GB gemeinsamem Speicher reicht für Sprachmodell, Decision-Modell und Embedding-Modell. Ollama hält davon derzeit bis zu zwei gleichzeitig geladen.
 * Ein Reparaturansatz ist in knapp 30 Sekunden fertig, eine Einordnung in Sekundenbruchteilen.
 * Im Echtbetrieb laufen auf dem Mini-PC nur die Modelle und Open WebUI, Zammad und n8n laufen auf der Helpdesk-VM. Vorher läuft eine Testumgebung auf MANUEL <<adr-0043>>. Seit dem 23.12.2026 ist sie angehalten, nur Whisper, die Prüfung der Geräteart und SearXNG laufen daraus weiter.
 ** Bis zum Umzug auf die Helpdesk-VM laufen Zammad und seit dem 21.12.2026 auch n8n auf der alten VM des Vereins. n8n ist öffentlich erreichbar, damit Zammad Webhooks schicken kann <<adr-0019>>. Die eigene Suchmaschine SearXNG läuft dagegen auf MANUEL <<adr-0035>>.
-* Das Sprachmodell läuft mit llama.cpp, `d3:9b` und `bge-m3` mit Ollama <<adr-0025>>.
+* Geplant war das Sprachmodell mit llama.cpp. Im Echtbetrieb laufen seit dem 17.12.2026 vorerst alle Modelle mit Ollama <<adr-0025>>. In der Engine Gufo generiert Qwen4 schneller, belegt aber fast den ganzen Grafikspeicher.
 
 *Wichtigste Befehle.*
 
@@ -28,9 +28,9 @@ ollama run qwen3.6:35b-a3b "Meine Kaffeemaschine zieht kein Wasser mehr und mach
 ====
 
 [NOTE]
-.Entwurf in Stichpunkten, Stand 2026-11-08
+.Entwurf in Stichpunkten, Stand 2026-12-23
 ====
-Dieses Kapitel steht noch in Stichpunkten.
+Dieses Kapitel steht noch in Stichpunkten, nur das Ergebnis am Ende ist ausformuliert.
 ====
 
 .Beispiel k04, die Kaffeemaschine
@@ -124,6 +124,8 @@ sudo podman run -d --name llamacpp-vulkan --security-opt label=disable \
 
 * llama.cpp mit Vulkan, `-ub 1024` und MTP ist bei fast allen Modellen etwas schneller.
 * `d3:9b` läuft nur über die Decision-Funktion von Ollama, deshalb laufen beide Engines nebeneinander <<adr-0025>>.
+* Im Echtbetrieb läuft seit dem 17.12.2026 vorerst auch das Sprachmodell mit Ollama. Ein Server reicht, und Ollama wechselt die Modelle selbst <<adr-0025>>.
+* Gufo ist eine Engine eigens für AMD Ryzen AI mit gemeinsamem Speicher cite:[repo-gufo-org-gufo]. Am 23.12.2026 lief darin Qwen4 in Q4 mit dem Hilfsmodell DFlash2, das mehrere Tokens vorschlägt. Es generierte 43 bis 49 Token pro Sekunde und las Prompts drei- bis viermal so schnell wie Ollama. Damit war es schneller als `qwen3.6:35b-a3b` in Ollama. Dafür belegte es 30 der 32 GiB Grafikspeicher, und `d3:9b` läuft in Gufo nicht. Die Qualität der Antworten ist dort nicht gemessen.
 
 === Modelle im Vergleich
 
@@ -144,7 +146,12 @@ sudo podman run -d --name llamacpp-vulkan --security-opt label=disable \
 * Das Ergebnis ist immer ein gültiger Wert, und die Sicherheit lässt sich über eine Schwelle einstellen.
 * Als Embedding-Modell dient `bge-m3`, mehrsprachig und von Zammad unterstützt <<adr-0021>>. Es unterstützt über 100 Sprachen cite:[chen-2024].
 
-// Ergebnis folgt in Stufe 3, Antwort auf T3.
+[[architektur-ergebnis]]
+=== Ergebnis
+
+Ein Mini-PC reicht für den Betrieb im Repair Café. Seit dem 17.12.2026 bedient MANUEL das echte Zammad mit `qwen3.6:35b-a3b` als Hauptmodell sowie `d3:9b` und `bge-m3`, vorerst alle in Ollama <<adr-0025>>. Das Hauptmodell generiert 37 bis 40 Token pro Sekunde, ein Reparaturansatz ist in knapp 30 Sekunden fertig, und eine Einordnung dauert Sekundenbruchteile, solange das Modell geladen ist. Die Grenze setzt der Speicher. Von 64 GB gehen 32 GiB an die GPU, Ollama hält bis zu zwei Modelle zugleich, und nach einem Wechsel dauert die erste Antwort 26 Sekunden <<adr-0024>>.
+
+Ein neueres Modell ist nicht von selbst besser. `qwen4:35b-a3b` war in Ollama gut 40 Prozent langsamer und im Probelauf nicht besser <<adr-0070>>, in Gufo mit DFlash2 aber schneller als das Hauptmodell. Auch die Engine entscheidet also mit. Offen sind die Qualität an einem größeren Testsatz, die Ladezeit nach einem Neustart und die Messung für k04.
 
 .Zum Nachvollziehen
 ****
@@ -158,7 +165,8 @@ sudo podman run -d --name llamacpp-vulkan --security-opt label=disable \
 [NOTE]
 .Quellen und offene Punkte für dieses Kapitel
 ====
-* cite:[chen-2024]
+* cite:[chen-2024], cite:[repo-gufo-org-gufo]
+* Offen ist die Qualität der Antworten von Qwen4 in Gufo, siehe {repo}/docs/benchmarks.md[Benchmarks], Abschnitt Gufo.
 * Noch zu suchen sind Angaben des Herstellers zum Ryzen AI 9 HX 370, die Doku von Ollama und llama.cpp, die Modellkarten von qwen3.6 und d3 und die Doku von uCore.
 * Offen sind die Messung für k04 und die Ladezeit nach einem Neustart.
 * Alle paar Monate wiederholen wir die Läufe mit neuen Modellen, damit MANUEL laufend besser wird. Eingeordnet werden sie mit den Messungen von https://artificialanalysis.ai/[Artificial Analysis].

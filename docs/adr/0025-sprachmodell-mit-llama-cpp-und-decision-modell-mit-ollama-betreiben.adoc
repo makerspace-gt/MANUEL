@@ -7,7 +7,7 @@ Status:: angenommen
 Datum:: 2026-11-08
 Nachgetragen:: 2026-11-08
 Beteiligte:: Michael Prange
-Überarbeitet:: 2026-11-09, Klarstellung bei der Durchsicht
+Überarbeitet:: 2026-11-09, Klarstellung bei der Durchsicht, und 2026-12-23, im Echtbetrieb vorerst alles mit Ollama
 
 == Kontext und Problem
 
@@ -36,6 +36,10 @@ Das Sprachmodell läuft mit llama.cpp über Vulkan mit `-ub 1024` und MTP. `d3:9
 * Schlecht, weil bei llama.cpp die Flags für MTP pro Modell selbst gesetzt werden müssen.
 * Offen ist, ob Zammad Sprachmodell und Embeddings von zwei verschiedenen Anbietern beziehen kann. Wenn nicht, liefert Ollama die Embeddings für die Wissensdatenbank über einen eigenen Workflow.
 
+=== Nachtrag vom 23.12.2026
+
+Umgesetzt ist diese Entscheidung bisher nicht. Seit dem 17.12.2026 bezieht das echte Zammad auch das Sprachmodell von Ollama, über den Anbieter „MANUEL Ollama“ aus {repo}/zammad/ai.rb[zammad/ai.rb]. Ein Server mit llama.cpp läuft auf MANUEL nicht. Vorerst gilt damit die Option „Ollama für alle Modelle“. Ein Server reicht, Ollama wechselt die Modelle selbst, und Zammad hat einen eigenen Anbieter für Ollama. Der kleine Vorsprung von llama.cpp wiegt das nicht auf. Am 23.12.2026 lief zum Vergleich Qwen4 in der Engine Gufo. Mit ihrem Hilfsmodell DFlash2 generierte es schneller als `qwen3.6:35b-a3b` in Ollama, belegte aber fast den ganzen Grafikspeicher, siehe {repo}/docs/benchmarks.md[Benchmarks], Abschnitt Gufo. Ob eine zweite Engine dazukommt, entscheiden wir erst nach einem Vergleich der Qualität.
+
 == Vor- und Nachteile der Optionen
 
 === Ollama für alle Modelle
@@ -56,4 +60,4 @@ Das Sprachmodell läuft mit llama.cpp über Vulkan mit `-ub 1024` und MTP. `d3:9
 
 == Quellen
 
-* {repo}/docs/benchmarks.md[Benchmarks], Fairer Vergleich der Engines und Empfehlung
+* {repo}/docs/benchmarks.md[Benchmarks], Fairer Vergleich der Engines, Empfehlung und Gufo

@@ -9,7 +9,7 @@ Beteiligte:: Michael Prange
 
 == Kontext und Problem
 
-Seit dem 17.12.2026 bedient MANUEL das echte Zammad mit `qwen3.6:35b-a3b` in Ollama, entgegen xref:0025-sprachmodell-mit-llama-cpp-und-decision-modell-mit-ollama-betreiben.adoc[ADR 25]. Am 23.12.2026 lief Qwen4 35B-A3B in der Engine Gufo cite:[repo-gufo-org-gufo]. Mit dem Hilfsmodell DFlash2 generierte es 45 bis 50 Token pro Sekunde und las Prompts drei- bis viermal so schnell wie Ollama. Eine Antwort auf einen Prompt mit 4096 Tokens dauerte 8 statt 14 Sekunden. Ollama war bisher auch wegen `d3:9b` gesetzt. Im echten Zammad nutzen wir `d3:9b` aber nicht, die Art des Geräts legt der Ticket Categorizer mit dem Sprachmodell fest, siehe xref:0040-mit-dem-ticket-categorizer-von-zammad-beginnen.adoc[ADR 40]. Welche Engine und welches Modell sollen Zammad bedienen?
+Seit dem 17.12.2026 bedient MANUEL das echte Zammad mit `qwen3.6:35b-a3b` in Ollama, entgegen xref:0025-sprachmodell-mit-llama-cpp-und-decision-modell-mit-ollama-betreiben.adoc[ADR 25]. Auf Gufo aufmerksam wurden wir durch das Video „Build Your Own Local AI Server“ von Christian Lempa. Am 23.12.2026 lief Qwen4 35B-A3B in der Engine Gufo cite:[repo-gufo-org-gufo]. Mit dem Hilfsmodell DFlash2 generierte es 45 bis 50 Token pro Sekunde und las Prompts drei- bis viermal so schnell wie Ollama. Eine Antwort auf einen Prompt mit 4096 Tokens dauerte 8 statt 14 Sekunden. Ollama war bisher auch wegen `d3:9b` gesetzt. Im echten Zammad nutzen wir `d3:9b` aber nicht, die Art des Geräts legt der Ticket Categorizer mit dem Sprachmodell fest, siehe xref:0040-mit-dem-ticket-categorizer-von-zammad-beginnen.adoc[ADR 40]. Welche Engine und welches Modell sollen Zammad bedienen?
 
 == Entscheidungskriterien
 
@@ -69,3 +69,4 @@ Gewählt wird Qwen4 in Gufo mit DFlash2, Ollama ist aus. Umgestellt am 23.12.202
 * {repo}/docs/benchmarks.md[Benchmarks], Abschnitte Gufo und Alle Kandidaten am 23.12.2026
 * Test der Einstellungen für den Betrieb vom 23.12.2026 in {repo}/eval/results/2026-12-23-gufo-betrieb[eval/results/2026-12-23-gufo-betrieb]
 * Anbieter Custom OpenAI im {repo}/quellen/zammad/lib/ai/provider/custom_open_ai.rb[Quellcode von Zammad]
+* Hinweis auf Gufo aus https://www.youtube.com/watch?v=CU21lLOkGDU[Build Your Own Local AI Server] von Christian Lempa auf YouTube, nur als Anstoß, die Zahlen oben stammen aus eigenen Messungen

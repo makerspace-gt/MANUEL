@@ -485,7 +485,7 @@ Das Journal von systemd ist auf 1 GB begrenzt, siehe [ADR 72](adr/0072-firmware-
       Backlog VoltageCal 1611; PowerCal 12367
       ```
 
-      Ändert sich die Adresse, `NOUS_URL` in `/etc/manuel/metrics.env` anpassen.
+      Ändert sich die Adresse, `NOUS_URL` in `/etc/manuel/metrics.env` anpassen. Nach dem Zurücksetzen am 02.12.2026 bekam die Steckdose vom Router eine neue Adresse, `NOUS_URL` zeigte aber bis zum 23.12.2026 auf die alte. Vom 02.12. bis 23.12.2026 um 15:22 Uhr fehlen deshalb die Stromwerte im Log. Gefunden wurde sie mit einer Abfrage von `/cm?cmnd=Status` an jede Adresse im lokalen Netz, sie meldet sich mit dem Namen „MANUEL A1T“. Damit das nicht wieder passiert, die Adresse im Router fest an die MAC der Steckdose vergeben.
 2. Adresse und Passwort der Steckdose auf MANUEL eintragen. Die Datei liegt nur auf dem Gerät und ist nur für root lesbar. Ohne `NOUS_URL` bleiben die Spalten für Strom leer.
 
 ```bash

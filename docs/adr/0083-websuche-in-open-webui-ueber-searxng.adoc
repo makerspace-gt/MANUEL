@@ -6,6 +6,7 @@ ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
 Status:: angenommen
 Datum:: 2026-12-23
 Beteiligte:: Michael Prange
+Überarbeitet:: 2026-12-23 abends, Qwen darf Seiten mit `fetch_url` selbst abrufen, gekürzt auf 20.000 Zeichen
 
 == Kontext und Problem
 
@@ -29,9 +30,10 @@ Seit dem 23.12.2026 fragt Open WebUI das Sprachmodell Qwen4 in Gufo, siehe xref:
 Gewählt wird die Websuche immer an. Entschieden am 23.12.2026.
 
 * Open WebUI fragt die eigene Instanz von SearXNG unter `http://100.124.129.122:8888/search?q=<query>`, also nur über das Tailnet. SearXNG gibt die Anfrage ohne Konto und ohne Cookies an fremde Suchmaschinen weiter, wie in ADR 35.
-* Für das Modell `qwen4` ist die Websuche als Standard gesetzt. Jeder neue Chat sucht also, wer sie nicht will, schaltet sie im Chat ab.
-* Die Anfrage formuliert Qwen aus dem Chat. Nach außen geht damit, was in der Anfrage steht, und nicht der ganze Chat.
-* Open WebUI ruft die gefundenen Seiten nicht selbst ab (`BYPASS_WEB_SEARCH_WEB_LOADER`). Qwen bekommt nur Titel, Link und Kurztext von 5 Treffern, ohne Embedding (`BYPASS_WEB_SEARCH_EMBEDDING_AND_RETRIEVAL`). So geht von MANUEL kein weiterer Abruf nach außen, die Prompts bleiben kurz, und Anleitungen werden verlinkt, nicht kopiert.
+* Für das Modell `qwen4` ist die Websuche als Standard gesetzt. Jeder neue Chat hat sie also eingeschaltet, wer sie nicht will, schaltet sie im Chat ab. Ein Chat von vor dem 23.12.2026 hat sie nicht.
+* Open WebUI sucht nicht selbst. Ist die Websuche im Chat an, gibt es Qwen die Werkzeuge `search_web` und `fetch_url`, und Qwen entscheidet, ob es sie aufruft. Gufo und Qwen4 beherrschen das, auf „schaue dir die Seite an https://makerspace-gt.de/“ rief Qwen `fetch_url` auf. Beide Werkzeuge gibt es nur zusammen und nur in Chats der Weboberfläche, nicht über die API.
+* Mit `search_web` formuliert Qwen eine Anfrage aus dem Chat. Nach außen geht, was in der Anfrage steht, und nicht der ganze Chat. Qwen bekommt Titel, Link und Kurztext von 5 Treffern, ohne Embedding (`BYPASS_WEB_SEARCH_WEB_LOADER`, `BYPASS_WEB_SEARCH_EMBEDDING_AND_RETRIEVAL`).
+* Mit `fetch_url` ruft Open WebUI eine Seite direkt von MANUEL ab, über das WLAN von Freifunk nach xref:0080-ueber-freifunk-ins-internet.adoc[ADR 80]. Die Seite sieht dabei die Adresse von Freifunk und die URL, sonst nichts. Der Text wird auf 20.000 Zeichen gekürzt (`WEB_FETCH_MAX_CONTENT_LENGTH`), etwa 6.000 Tokens, damit der Kontext von 32768 Tokens reicht.
 * Weiter gilt ADR 47. In Open WebUI gehören keine echten Ticketdaten und keine Angaben von Gästen.
 * Die Einstellungen stehen in der Datenbank von Open WebUI und sind dort per API gesetzt, siehe {repo}/docs/inbetriebnahme.md[Inbetriebnahme], Schritt 7.3.
 
@@ -43,7 +45,9 @@ Geprüft am 23.12.2026 mit „Severin WK 3468“. Open WebUI bekam über SearXNG
 * Gut, weil Suchanfragen wie in ADR 35 ohne Konto und ohne Profil laufen.
 * Schlecht, weil jede Nachricht eine Anfrage nach außen auslösen kann. Was jemand in den Chat schreibt, kann so in einer Suchanfrage landen. Die Regel aus ADR 47 ist damit wichtiger als bisher.
 * Schlecht, weil Open WebUI für die Anfrage das Sprachmodell zusätzlich fragt. Bei einer Sitzung warten Anfragen aus Zammad dann länger.
-* Schlecht, weil nur Kurztexte ankommen. Steht die Antwort erst auf der Seite selbst, findet Qwen sie nicht.
+* Schlecht, weil Seiten direkt von MANUEL abgerufen werden und nicht über SearXNG. Die Seite erfährt die URL und die Adresse von Freifunk.
+* Schlecht, weil lange Seiten nach 20.000 Zeichen abgeschnitten werden.
+* Schlecht, weil eine abgerufene Seite Text enthalten kann, der wie eine Anweisung wirkt. Qwen könnte dann `fetch_url` mit einer fremden URL aufrufen, in der Inhalte aus dem Chat stecken. Anders als in xref:0035-anleitungen-ueber-eine-eigene-suche-finden.adoc[ADR 35] hat das Modell hier ein Werkzeug nach außen. Der Schaden bleibt klein, solange im Chat keine persönlichen Daten stehen.
 * Die Ausnahme in ADR 35 für Marke und Modell gilt für n8n und Zammad weiter. Für Open WebUI gilt dieses ADR.
 
 == Vor- und Nachteile der Optionen

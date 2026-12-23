@@ -55,7 +55,7 @@ Dieses Kapitel steht noch in Stichpunkten. Es gibt einen Überblick und ist kein
 * Gäste schreiben frei, ein Text kann wie eine Anweisung an das Modell aussehen. Diese Prompt Injection steht an erster Stelle der Risiken für Anwendungen mit Sprachmodellen cite:[owasp-llm-2025]. Der Testsatz enthält dafür eigene erfundene Tickets der Gruppe „angriff“.
 * Agenten in Zammad bekommen nie die Aktion zum Versand von E-Mails oder SMS.
 * Bei der Websuche gehen nur Marke und Modell über eine eigene Instanz von SearXNG nach außen cite:[searxng], Inhalte von Webseiten steuern das Modell nicht <<adr-0035>>
-* In Open WebUI ist die Websuche seit dem 23.12.2026 immer an. Dort formuliert das Modell die Anfrage aus dem Chat, und sie geht ebenfalls über SearXNG. Das Modell bekommt nur Titel, Link und Kurztext der Treffer. Schutz vor persönlichen Daten ist hier nur die Regel, keine Angaben von Gästen in Open WebUI einzugeben <<adr-0083>> <<adr-0047>>.
+* In Open WebUI ist die Websuche seit dem 23.12.2026 immer an. Dort formuliert das Modell die Anfrage aus dem Chat, und sie geht ebenfalls über SearXNG. Eine Seite darf das Modell auch selbst abrufen, dann geht die URL direkt von MANUEL an die Seite. Schutz vor persönlichen Daten ist hier nur die Regel, keine Angaben von Gästen in Open WebUI einzugeben <<adr-0083>> <<adr-0047>>.
 * Zugang zu Ollama nur über NetBird <<adr-0020>>, bis dahin nur im Tailnet <<adr-0047>>. Open WebUI läuft dort ohne Anmeldung, deshalb kommen keine Angaben von Gästen hinein.
 
 === Haftung und Urheberrecht

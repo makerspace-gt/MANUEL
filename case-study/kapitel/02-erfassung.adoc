@@ -12,6 +12,7 @@ _Teilfrage T1. Wie wird eine Reparatur erfasst und wie machen das andere Initiat
 * In den Tickets von 2024 bis 2026 steht die Marke bei rund 25 Prozent, das Baujahr bei keinem.
 * Den 941 bearbeiteten Geräten stehen 791 Tickets gegenüber. Ein vertagtes Gerät zählt in der Statistik an jedem Termin, hat aber nur ein Ticket.
 * Bei der Open Repair Alliance kamen 30 von 1.485 Geräten an, rund 2 Prozent.
+* Andere Initiativen erfassen mit einer festen Liste oder mit Freitext. Nur Restarters.net nimmt Reparaturen über eine API an.
 
 *Wichtigste Befehle.*
 
@@ -230,7 +231,12 @@ Der Datensatz der Alliance zeigt nur, was gemeldet wird. Beim Repair Café Güte
 
 Bei anderen Initiativen dürfte es ähnlich sein. Die Alliance schätzt selbst, dass ihr Datensatz nur rund 20 Prozent der Reparaturen an Elektrogeräten bei Reparaturveranstaltungen erfasst cite:[ora-report-2024-data]. Für die Auswertungen der Alliance heißt das, dass die Zahlen die Vielfalt der Geräte zeigen, aber nicht den Umfang der Reparaturen. Für MANUEL ist es der wichtigste Grund, die Übertragung zu automatisieren. Dabei zeigt sich, dass MANUEL viel größer ist als zu Beginn gedacht, wenn die Alliance mit unseren Daten später gut arbeiten soll, denn Kategorie, Marke, Alter und Problem müssen so erfasst werden, wie der Standard sie meint. <<weitergabe>> zeigt, wie sich die Lücke für die Jahre ab 2024 schließen lässt.
 
-// Ergebnis folgt in Stufe 3, Antwort auf T1.
+[[erfassung-ergebnis]]
+=== Ergebnis
+
+Erfasst wird eine Reparatur während oder nach dem Termin, auf einem Laufzettel aus Papier, in einem Online-Formular oder in einer Tabelle. Im Repair Café Gütersloh kommt seit November 2022 jede Anfrage als Ticket an. Darin sind Ergebnis und Defekt meist gefüllt, die Marke nur bei rund einem Viertel und das Baujahr fast nie. Andere Initiativen erfassen mit dem Werkzeug ihres Partners in der Open Repair Alliance, entweder mit einer festen Liste wie anstiftung, Restarters und Repair Café International oder mit Freitext wie Denmark, Toronto und Fixit Clinic. Eine feste Liste ordnet die Alliance einmal zu, Freitext macht bei jedem neuen Wert Arbeit. Von unseren 1.485 bearbeiteten Geräten kamen nur 30 bei der Alliance an, weil jeder Laufzettel von Hand abgetippt werden muss.
+
+MANUEL setzt deshalb an zwei Stellen an. Es schlägt fehlende Felder aus der Anfrage vor, und es soll über Restarters.net melden, das als einziges Werkzeug Reparaturen über eine API annimmt <<adr-0014>>. Wie andere Initiativen am Tisch genau erfassen, stützt sich hier nur auf die Seiten der Alliance und auf Szpak und Mather cite:[szpak-mather]. Beschreibungen von Fixometer und Repair Monitor fehlen noch.
 
 .Zum Nachvollziehen
 ****

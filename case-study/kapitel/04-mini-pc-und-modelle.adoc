@@ -144,7 +144,11 @@ sudo podman run -d --name llamacpp-vulkan --security-opt label=disable \
 
 * `d3:9b` trennt an erfundenen Tickets sicherheitsrelevante Fälle fast perfekt <<adr-0003>>.
 * Das Ergebnis ist immer ein gültiger Wert, und die Sicherheit lässt sich über eine Schwelle einstellen.
-* Als Embedding-Modell dient `bge-m3`, mehrsprachig und von Zammad unterstützt <<adr-0021>>. Es unterstützt über 100 Sprachen cite:[chen-2024].
+
+[[embedding-modelle]]
+=== Embedding-Modelle
+
+Ein Embedding-Modell schreibt keinen Text. Es übersetzt einen Text in eine feste Folge von Zahlen, einen Vektor, der seine Bedeutung abbildet. Bei `bge-m3` sind das 1024 Zahlen, ob der Text nun ein Wort oder eine ganze Seite lang ist <<adr-0021>>. Texte mit ähnlicher Bedeutung bekommen ähnliche Vektoren, auch wenn sie andere Wörter benutzen. „Wasserkocher schaltet sofort ab“ liegt deshalb näher bei „Kettle turns off right away“ als bei „Bildschirm bleibt schwarz“. Mit einem einfachen Vergleich der Vektoren findet MANUEL so die ähnlichsten Einträge im Katalog der Gerätearten <<adr-0068>> oder passende Artikel in der Wissensdatenbank, ohne das große Sprachmodell zu fragen. Ein Aufruf dauert geladen 0,04 Sekunden <<adr-0021>>. MANUEL nutzt dafür `bge-m3`, das über 100 Sprachen versteht und Texte bis 8192 Token verarbeitet cite:[chen-2024]. Zammad empfiehlt es selbst <<adr-0021>>. Seit dem Wechsel auf Gufo am 23.12.2026 läuft es nicht, weil Ollama aus ist. Bevor die Wissensdatenbank oder die Prüfung der Art in Betrieb gehen, muss es wieder laufen <<adr-0081>>.
 
 [[architektur-ergebnis]]
 === Ergebnis

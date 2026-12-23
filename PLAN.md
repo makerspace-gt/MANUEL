@@ -332,6 +332,7 @@ git push
 - [ ] Beszel-Agenten ausrollen und Alarme für Plattenplatz, Arbeitsspeicher und Temperatur anlegen
 - [ ] NetBird-Client auf dem Mini-PC einrichten, auf uCore per rpm-ostree oder als Container mit Host-Netzwerk
 - [ ] Startreihenfolge in systemd festlegen, sodass NetBird vor Docker läuft
+- [ ] Image mit WLAN über Freifunk bereitstellen und MANUEL neu starten. Danach prüfen, dass `ip route` die Standardroute über `wlp194s0` zeigt, `tailscale status` MANUEL direkt statt über ein Relay verbindet und SSH und Cockpit aus dem Freifunk-Netz nicht erreichbar sind, siehe [ADR 80](docs/adr/0080-ueber-freifunk-ins-internet.adoc)
 - [ ] Zugriffsregeln in NetBird anlegen, sodass die Helpdesk-VM nur den Port von Ollama und Admins nur SSH erreichen
 - [ ] Toolbox `manuel-r` für die Auswertung mit R auch auf MANUEL anlegen, wie im Kopf von [eval/r/Containerfile](eval/r/Containerfile), siehe [ADR 49](docs/adr/0049-daten-mit-r-auswerten.adoc). Auf dem Laptop läuft sie seit 14.11.2026
 - [x] Image vom 14.11.2026 bereitgestellt und MANUEL neu gestartet, der Start nach Tailscale greift

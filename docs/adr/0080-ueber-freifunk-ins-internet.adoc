@@ -1,0 +1,65 @@
+ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
+[[adr-0080]]
+= 0080 Über das WLAN von Freifunk ins Internet gehen
+
+[horizontal]
+Status:: angenommen
+Datum:: 2026-12-23
+Beteiligte:: Michael Prange
+
+== Kontext und Problem
+
+MANUEL hängt am LAN des Makerspace. Am 23.12.2026 lief die Verbindung nur mit 100 Mb/s, weil die Gegenstelle höchstens 100 Mb/s anbietet. Die Netzwerkkarte kann 2,5 Gb/s. Der Anschluss des Makerspace ins Internet bliebe aber auch mit einem Gigabit-Port langsam. Modelle von 20 bis 40 GB, Images und Container brauchen so lange. Im Makerspace ist auch das WLAN `owe.KreisGT.freifunk.net` von Freifunk Kreis Gütersloh mit schnellerem Anschluss zu empfangen. Das Funkmodul MT7925 läuft seit xref:0072-firmware-fuer-das-funkmodul-ins-image.adoc[ADR 72], NetworkManager kann es aber noch nicht nutzen. Über welches Netz soll MANUEL ins Internet gehen?
+
+== Entscheidungskriterien
+
+* Große Downloads dauern nicht stundenlang
+* Aus dem Freifunk-Netz und dem Internet ist auf MANUEL nichts erreichbar
+* Geräte vor Ort wie die Steckdose mit Strommessung bleiben erreichbar
+* Die Einstellung steht im Repo und überlebt jedes Image
+
+== Betrachtete Optionen
+
+* Nur LAN, an einem Gigabit-Port
+* WLAN von Freifunk als Standardroute, LAN bleibt
+* Nur WLAN von Freifunk
+
+== Entscheidung
+
+Gewählt wird die zweite Option. Das Image bringt `NetworkManager-wifi` und `wpa_supplicant` mit und ein festes Profil unter `/usr/lib/NetworkManager/system-connections/freifunk-kreisgt.nmconnection`.
+
+* *OWE ohne Passwort.* OWE verschlüsselt die Funkstrecke ohne Passwort, im Profil steht also nichts Geheimes. Gluon versteckt die OWE-SSID im Übergangsmodus, deshalb nennt das Profil sie mit `hidden=true`. Ohne diese Angabe findet NetworkManager versteckte OWE-Netze nur unzuverlässig.
+* *Zone drop.* Das WLAN liegt in der Zone `drop` von firewalld. Antworten auf eigene Verbindungen kommen an, neue Verbindungen von außen nicht, auch nicht über die öffentlichen IPv6-Adressen von Freifunk. SSH und Cockpit bleiben nur im LAN und über Tailscale erreichbar. Router-Advertisements für IPv6 lässt firewalld vor den Zonen durch.
+* *Routen.* Das WLAN hat die Metrik 50, das LAN behält 100. Ins Internet geht MANUEL also über Freifunk, ins lokale Netz weiter über das LAN. Fällt das WLAN aus, übernimmt das LAN von selbst.
+* *Tailscale.* Tailscale baut seine Verbindungen von innen auf und läuft deshalb auch hinter der Zone `drop`. Die Dienste hören weiter nur auf der Adresse im Tailnet nach xref:0047-dienste-zum-testen-im-tailnet-oeffnen.adoc[ADR 47], und xref:0048-keine-personenbezogenen-daten-nach-aussen-geben.adoc[ADR 48] gilt unverändert, weil Tailscale verschlüsselt.
+
+=== Konsequenzen
+
+* Gut, weil Downloads und Updates den schnelleren Anschluss von Freifunk nutzen.
+* Gut, weil aus dem Freifunk-Netz nichts erreichbar ist.
+* Gut, weil das LAN als Rückfall bleibt und keine Hand am Gerät nötig ist, wenn das WLAN ausfällt.
+* Schlecht, weil der Verkehr ins Internet über die Gateways von Freifunk läuft, die sich viele teilen. Große Downloads belasten das Netz der Gemeinschaft.
+* Schlecht, weil das WLAN schwanken kann. Offen ist, ob Tailscale über Freifunk direkt verbindet oder über ein Relay geht, was die Antworten an Zammad verlangsamen würde.
+
+== Vor- und Nachteile der Optionen
+
+=== Nur LAN
+
+* Gut, weil nichts zu ändern ist.
+* Schlecht, weil der Anschluss des Makerspace auch mit Gigabit langsam bleibt.
+
+=== WLAN als Standardroute, LAN bleibt
+
+* Gut, weil schneller Anschluss und Rückfall zusammenkommen.
+* Schlecht, weil zwei Netze und ihre Routen zu verstehen sind.
+
+=== Nur WLAN
+
+* Gut, weil nur ein Netz zu pflegen ist.
+* Schlecht, weil Geräte im LAN wie die Steckdose nicht mehr direkt erreichbar wären und ohne WLAN nichts mehr geht.
+
+== Quellen
+
+* `ethtool enp195s0`, `nmcli device`, `firewall-cmd --list-all` und `nft list ruleset` auf MANUEL am 23.12.2026
+* https://gluon.readthedocs.io/en/main/package/gluon-wireless-encryption-wpa3.html[Gluon, OWE im Übergangsmodus]
+* https://issues.redhat.com/browse/RHEL-23213[RHEL-23213, versteckte OWE-SSID in NetworkManager]

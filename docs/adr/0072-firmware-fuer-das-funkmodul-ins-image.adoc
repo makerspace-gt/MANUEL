@@ -6,6 +6,7 @@ ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
 Status:: angenommen
 Datum:: 2026-11-21
 Beteiligte:: Michael Prange
+Überarbeitet:: 2026-12-23, WLAN wird für den Weg ins Internet gebraucht, siehe xref:0080-ueber-freifunk-ins-internet.adoc[ADR 80]
 
 == Kontext und Problem
 

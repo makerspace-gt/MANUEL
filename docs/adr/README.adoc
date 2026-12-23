@@ -95,6 +95,7 @@ Hier halten wir jede wichtige Entscheidung zu MANUEL als Architecture Decision R
 |76 |xref:0076-strom-gefahren-und-pruefung-aus-dem-katalog-vorschlagen.adoc[Strom, Gefahren und Prüfung aus dem Katalog vorschlagen] |angenommen |2026-12-17
 |77 |xref:0077-ticketfelder-in-der-ki-zusammenfassung.adoc[Ticketfelder in der KI-Zusammenfassung zeigen] |angenommen |2026-12-19
 |79 |xref:0079-termin-mit-n8n-nachbereiten.adoc[Einen Termin mit n8n nachbereiten] |angenommen |2026-12-21
+|80 |xref:0080-ueber-freifunk-ins-internet.adoc[Über das WLAN von Freifunk ins Internet gehen] |angenommen |2026-12-23
 |===
 
 Die ADRs 16 bis 26 halten Entscheidungen fest, die vorher im PLAN standen. Sie wurden am 08.11.2026 nachgetragen und tragen das Datum, an dem die Entscheidung ins Repo kam.

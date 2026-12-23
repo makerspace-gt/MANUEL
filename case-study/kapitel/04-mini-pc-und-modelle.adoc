@@ -42,6 +42,7 @@ Dieses Kapitel steht noch in Stichpunkten.
 
 * Diagramm aus dem PLAN, Mini-PC im Makerspace hinter NAT, Helpdesk-VM im Rechenzentrum
 * Verbindung über NetBird, im Makerspace werden keine Ports geöffnet <<adr-0020>>. Bis NetBird läuft, verbindet Tailscale, und alle Dienste von MANUEL hören nur auf seiner Adresse im Tailnet <<adr-0042>>, <<adr-0047>>.
+* Ins Internet geht MANUEL über das WLAN `owe.KreisGT.freifunk.net` von Freifunk, weil der Anschluss des Makerspace langsam ist. Das LAN bleibt für Geräte vor Ort und als Rückfall, und aus dem Freifunk-Netz ist nichts erreichbar <<adr-0080>>.
 * Zammad nutzt KI-Agenten und füllt die Felder selbst <<adr-0018>>, die Wissensdatenbank sammelt Anleitungen <<adr-0022>>
 * n8n übernimmt nur, was außerhalb von Zammad liegt <<adr-0019>>
 * Open WebUI für Tests und später den Chat. Bis NetBird läuft, steht es im Tailnet ohne Anmeldung bereit, und Engagierte können Ollama auch mit eigenen Werkzeugen wie opencode ansprechen <<adr-0047>>. Später kommt die Anmeldung über authentik.

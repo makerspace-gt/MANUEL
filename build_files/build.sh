@@ -17,6 +17,11 @@ dnf5 install -y tmux
 # Firmware of the MediaTek MT7925 for Bluetooth and WLAN. ucore-minimal on Fedora 45 lacks it, and btusb
 # then resets the device several times a second, see docs/adr/0072-firmware-fuer-das-funkmodul-ins-image.adoc
 dnf5 install -y mt7xxx-firmware
+# WLAN for the uplink over Freifunk, see docs/adr/0080-ueber-freifunk-ins-internet.adoc. ucore-minimal ships
+# NetworkManager without its Wi-Fi plugin and without wpa_supplicant, which also handles OWE
+dnf5 install -y NetworkManager-wifi wpa_supplicant
+# NetworkManager ignores profiles that others can read, and git only knows 644
+chmod 600 /usr/lib/NetworkManager/system-connections/freifunk-kreisgt.nmconnection
 
 # Use a COPR Example:
 #

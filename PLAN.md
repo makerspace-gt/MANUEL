@@ -396,7 +396,7 @@ git push
 - [ ] Makro „Gerät und Defekt erkennen“ im echten Zammad ausrollen und ausprobieren, danach über den Trigger entscheiden
 - [x] Agent für Marke, Bezeichnung, Alter und Stromversorgung und feste Regel für Strom, Gefahren und Prüfung bauen, am 17.12.2026 lokal geprüft, siehe [ADR 76](docs/adr/0076-strom-gefahren-und-pruefung-aus-dem-katalog-vorschlagen.adoc)
 - [ ] Mit dem Team klären, für welche Geräte die Prüfung nach VDE 0701 empfohlen sein soll, bisher bei 230 V
-- [ ] Nach den ersten zwei Terminen den Anteil falscher Kategorien zählen. Ab 5 Prozent oder auf Wunsch des Teams auf n8n mit `d3:9b` und Rückfrage umsteigen, siehe [ADR 40](docs/adr/0040-mit-dem-ticket-categorizer-von-zammad-beginnen.adoc)
+- [ ] Nach den ersten zwei Terminen mit MANUEL, am 19.12.2026 und 16.01.2027, den Anteil falscher Kategorien zählen. Ab 5 Prozent oder auf Wunsch des Teams auf n8n mit `d3:9b` und Rückfrage umsteigen, siehe [ADR 40](docs/adr/0040-mit-dem-ticket-categorizer-von-zammad-beginnen.adoc)
 - [x] Custom AI Agent für den Reparaturansatz mit Nachfragen bei zu wenig Angaben, als Code in [agents.rb](zammad/agents.rb), am 15.11.2026 an einer Nähmaschine getestet, siehe [ADR 61](docs/adr/0061-loesungsansatz-eine-woche-vor-dem-termin-schreiben.adoc)
 - [ ] Custom AI Agent für erkannte Kontaktdaten anlegen, er schreibt nur interne Notizen
 - [ ] Trigger anlegen, die die Einordnung bei neuen Tickets auslösen und den Reparaturansatz, sobald ein Ticket `next-event` bekommt, ohne `spam`, `no-info`, `delete`, `obsolete` und `EUReCA`, siehe [ADR 61](docs/adr/0061-loesungsansatz-eine-woche-vor-dem-termin-schreiben.adoc)
@@ -526,10 +526,11 @@ Tatsächlich ist MANUEL erst seit dem 17.12.2026 mit dem echten Zammad verbunden
 | bis 21.11.2026 | Helpdesk-VM mit Zammad und NetBird aus Stufe 1 des IT-Plans steht, die Version von Zammad ist geprüft. Stand 21.11.: in Arbeit |
 | 21.11.2026 | Repair Café, Vorschläge in Open WebUI unter http://manuel:3000 im Tailnet zeigen, mit anonymisierten Tickets |
 | bis 28.11.2026 | Felder in Zammad, Entscheidung über den Umstieg nach dem Vorabtest, Datenschutzhinweis, Löschfristen und SSD-Verschlüsselung |
-| 05.12.2026 | Start des Echtbetriebs und der Erprobung |
-| 19.12.2026 | zweiter Termin, danach Entscheidung über den Umstieg auf n8n nach [ADR 40](docs/adr/0040-mit-dem-ticket-categorizer-von-zammad-beginnen.adoc) |
+| 05.12.2026 | geplanter Start des Echtbetriebs und der Erprobung, lief noch ohne MANUEL |
+| 19.12.2026 | erster Termin mit MANUEL und Start der Erprobung |
 | 31.12.2026 | Ende des Projektzeitraums, alle Ausgaben sind bezahlt |
-| 16.01., 06.02. und 20.02.2027 | weitere Termine der Erprobung, der 02.01. fällt in die Winterpause |
+| 16.01.2027 | zweiter Termin mit MANUEL, danach Entscheidung über den Umstieg auf n8n nach [ADR 40](docs/adr/0040-mit-dem-ticket-categorizer-von-zammad-beginnen.adoc) |
+| 06.02. und 20.02.2027 | weitere Termine der Erprobung, der 02.01. fällt in die Winterpause |
 | Januar bis März 2027 | n8n nach Stufe 2 des IT-Plans, Phase 5 und 6 |
 | bis 31.03.2027 | Auswertung der Kennzahlen und Verwendungsnachweis |
 

@@ -1,0 +1,8 @@
+7.3.9-300.fc45.x86_64
+BootedDeployment:
+● ostree-image-signed:docker://ghcr.io/makerspace-gt/manuel:latest
+                   Digest: sha256:b98c5bd98fefff8855de56b0fa031fb02b0a1d02377128ddffa9cd2bc6a08c7f
+image ghcr.io/gufo-org/toolboxes/gufo-runtime:latest sha256:c8700c98daa1d75c2b3a719f08ef2a56f827a84e43d633d6c8288b3e6d9ea7d1
+34359738368
+16613126144
+8192

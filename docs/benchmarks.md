@@ -234,6 +234,25 @@ Gemessen am 15.12.2026 von 22:34 bis 22:43 Uhr mit Ollama 0.40.21, 1 Lauf zum Au
 
 Der Probelauf zur Qualität vom 16. und 17.12.2026 steht in [ADR 70](adr/0070-aufwertung-des-datensatzes-je-modell-messen.adoc). Er zeigt keinen klaren Gewinn, `qwen3.6:35b-a3b` bleibt vorerst das Hauptmodell.
 
+## Gufo
+
+[Gufo](https://github.com/gufo-org/gufo) ist eine Engine eigens für AMD Ryzen AI mit gemeinsamem Speicher, auch für Strix Point wie die Radeon 890M. Ihre eigenen Messungen stammen nur von Strix Halo. Gemessen am 23.12.2026 von 09:19 bis 09:30 Uhr mit Gufo 0.44.0 (Commit `6162ae2`) im Container `gufo-runtime`, Modell `qwen4-35b-a3b-q4` mit der Datei `UD-Q4_K_XL` von Unsloth, 32768 Tokens Kontext und einer Sitzung. Wie bei Qwen4 lief 1 Lauf zum Aufwärmen und 5 gemessene Läufe in 1 Durchgang. Ollama war dafür angehalten. Skript und Rohdaten liegen in [eval/results/2026-12-23-gufo-qwen4](../eval/results/2026-12-23-gufo-qwen4/run.sh), die Werte rechnet [eval/bench_summary.R](../eval/bench_summary.R) aus. Alle Werte stehen für Prompts mit 512 und 4096 Tokens, die Zeilen aus Ollama stammen vom 15.12.2026.
+
+| Modell und Engine | Generierung in Token/s | Prompt in Token/s | Erstes Token in s | Gesamtzeit in s | Grafikspeicher in GiB | Höchste Temperatur |
+|---|---|---|---|---|---|---|
+| Qwen4 Q4 in Gufo mit DFlash2 | 49,0 / 43,1 | 920 / 1.208 | 0,6 / 3,4 | 4,7 / 8,1 | 30 | 59 °C |
+| Qwen4 Q4 in Gufo ohne Vorhersage | 22,1 / 22,2 | 931 / 1.302 | 0,6 / 3,2 | 9,6 / 12,2 | 29 | 60 °C |
+| `qwen4:35b-a3b` in Ollama | 22,5 / 22,4 | 336 / 364 | 1,5 / 11,3 | 10,4 / 20,2 | 22,8 | 57 °C |
+| `qwen3.6:35b-a3b` in Ollama | 39,7 / 37,3 | 437 / 463 | 1,2 / 8,9 | 6,2 / 14,3 | 22,2 | 55 °C |
+
+- DFlash2 ist ein kleines Hilfsmodell, das mehrere Tokens vorschlägt. Das große Modell prüft jeden Vorschlag, die Antwort bleibt laut Gufo dieselbe. Von 2.273 Vorschlägen wurden 1.641 angenommen, rund 72 Prozent. Damit generiert Qwen4 gut doppelt so schnell wie ohne Vorhersage und schneller als `qwen3.6:35b-a3b` in Ollama.
+- Ohne Vorhersage generiert Gufo so schnell wie Ollama. Prompts liest es aber drei- bis viermal so schnell. Bei 4096 Tokens kommt das erste Token nach 3,2 statt 11,3 Sekunden.
+- Gufo legt das ganze Modell samt Bildverständnis in den Grafikspeicher. Mit 29 bis 30 GiB bleiben von den 32 GiB UMA kaum 2 GiB frei. Neben Gufo passen `d3:9b` und `bge-m3` dann nur noch in GTT, das ist nicht geprüft. Eine Tabelle mit 11,5 GB liest Gufo bei Bedarf von der SSD.
+- `gufo diagnose` warnt, dass das BIOS 32 GiB als Grafikspeicher reserviert, und empfiehlt UMA auf das Minimum von 512 MiB. Gufo nutzt dann GTT. Für Ollama hatten wir uns bewusst für UMA entschieden, siehe [ADR 24](adr/0024-16-gib-uma-fuer-die-gpu-reservieren.adoc).
+- Ein Decision-Modell wie `d3:9b` bietet Gufo noch nicht an. Ollama bliebe also ohnehin nötig.
+- Gufo startet Qwen4 mit eingeschaltetem Nachdenken, Temperatur 1. `ollama-bench` schickte Temperatur 0 und Seed 42. Ob Zammad über den Anbieter Custom das Nachdenken abschalten kann, ist offen. Die Qualität der Antworten haben wir in Gufo nicht gemessen.
+- Ein erster Start mit DFlash2 scheiterte sofort, weil Gufo mit einem eigenen Ordner für Modelle den Pfad zum Hilfsmodell mit `--dflash-model` braucht. Die Warteschleife des Skripts erkannte das nicht und hielt Ollama 19 statt 5 Minuten an. Beides ist im Skript behoben, das Log liegt in `server-dflash2-without-drafter.log`.
+
 ## Decision-Modelle im Test
 
 Gemessen am 06.11.2026 mit Ollama 0.40.15 an 83 frei erfundenen deutschen Tickets aus [eval/decision/tickets.tsv](../eval/decision/tickets.tsv). Die Etiketten haben wir selbst vergeben, die Schwelle stammt aus demselben Testsatz. Die Werte eignen sich deshalb für den Vergleich, nicht als endgültige Schwelle. Von den Tickets sind 49 sicherheitsrelevant und 34 harmlos. Die Spalte Fehlalarme ohne Übersehen nennt die Fehlalarme bei der niedrigsten Schwelle, die keinen Fall übersieht. Sprachmodelle liefern nur Ja oder Nein und liefen nur mit deutschen Anweisungen.

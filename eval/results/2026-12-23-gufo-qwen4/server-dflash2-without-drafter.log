@@ -1,0 +1,4 @@
+2026-12-23 08:03:22 [INFO] [gpu] event=queue_budget kind=llm observed=0 budget=8 expected_max=3 cap=2
+2026-12-23 08:03:22 [INFO] [loader] event=load_started kind=text artifact=/models/qwen4-35b-a3b-q4/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf rss_mib=128 host_available_mib=28528
+Error loading model '/models/qwen4-35b-a3b-q4/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf': Qwen4-35B-A3B DFlash2 decoding requires --dflash-model
+2026-12-23 08:03:22 [ERROR] [loader] event=load_failed kind=text rss_mib=134 host_available_mib=28508 gpu_device_free_mib=32612 gpu_device_total_mib=32768 gtt_used_mib=20 gtt_total_mib=15843

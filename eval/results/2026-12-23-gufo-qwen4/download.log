@@ -1,0 +1,395 @@
+Trying to pull ghcr.io/gufo-org/toolboxes/gufo-runtime:latest...
+Getting image source signatures
+Copying blob sha256:d2e2bc629a2430afa0005615b4e14f6a0e1908248f1545ccb71305fdee40edaa
+Copying blob sha256:d36fa29b2c338bd8cc70e45ce1d4a3b2a49cd09eed86e4339ea2b0515605c8a8
+Copying blob sha256:f76acf89c49473e12984088f223531e76e77ea359bb89b72f6e69f493248b23c
+Copying blob sha256:29d0ae24e43edfa0e5143e4aec660afe1dea721c391251cf86c70882da89deb2
+Copying blob sha256:08ededcca86bd5032fcaf59cb3c13aa1deabe80036060fb37fb431ea0609ec4a
+Copying blob sha256:f6de8438c9fef126e262507ed5d6c62fcfc01ba1365c193231dc01b7de1adb0a
+Copying blob sha256:612913526a839a40e53906ab8b22ad5018f1f2e87b374af228dd17edd40c37d4
+Copying blob sha256:ae77a41ad2341d7fbc47b9ac9df2db00a00aa2e670f201f10380ab89e6f466e0
+Copying blob sha256:8b12632ac0d21a4ea7b100781536d6e1b47a0f16c4d1a4efefeeab6df0828d31
+Copying blob sha256:757a8751222a6cdb8491f307f0873ed0d5737a991f7e9b49498a9f44f6a8e2fe
+Copying blob sha256:b1303f7256c4951d2351c49fff34f811ef5eca289aa5f9d794d0ecb81972e866
+Copying blob sha256:800aac3643bd70e6adbf87cf51a2d740d4a2b12c1e541a23ebfccaeb9eec3acd
+Copying blob sha256:67f37b27ff67bd8859645e3e953c83524abc054bfb78949829b4cf3e0a3c54e4
+Copying blob sha256:d9642340f5a762cfd2e7678fd1f86042dd747b7ac9c9124d8adc69a172d9fbe1
+Copying blob sha256:fc167cb52dcb6a9fa09b8ea6041dacde655ffce8f47846aaf2707b5a910143e5
+Copying blob sha256:73e89d0ecfaacb8a08745c8e9b92479b378e37af6cb0e70b1e68d7b66cdd5674
+Copying blob sha256:c9c461fec5418fe3d9debe1c099bbe3c6ba25490101ca746287e24e301a1a03c
+Copying blob sha256:23a16f7be62126a89395ab95e60a01580b83d7acc2190279f85a1ebc03a475df
+Copying blob sha256:06bfce1da58cfa4a0ae93c93c5f3fe02a664b92e3453f3d9b18a9d8b0b13fc35
+Copying blob sha256:29453c32db293d1d60ef7188ab119c0de363baba8e700087fbec93eff2761787
+Copying blob sha256:fa181af0eb43c3dd47a94fb4ecc94436fa2c9a601d06bdd8bc896b7bd44f77e1
+Copying blob sha256:38d4f40d7a4bd375b8b39e490b97918727ec6e3025670cff2109dea635bb6657
+Copying blob sha256:8d4a7d1f5f437e0ecf21ca9b6bb4b5d222aaf9f82a4094f774c284879def6250
+Copying blob sha256:e2a878717598ab5ed84b83d2ea19a244ad6ce2f404aaf2629759e3ef3149e921
+Copying blob sha256:1f58c0826a0f2678a859021c3e836979e59d7006df22beab37b22f0fa47998ba
+Copying blob sha256:a3d28c17e3d15a69086b0594ab38d0e1b69dc65d702e28f59a6dbe0d1da1d3ab
+Copying blob sha256:ab055df6a08734fbde6b0f4e3e184405f8009696bb74f040a2f9ca210d241935
+Copying blob sha256:050921f705a0d758f05b9cef42e8858e0578f67bb08ef6e0f60b0c85a9058972
+Copying blob sha256:44f187c34d5e3ed8923f15975a45cb1943400910bdc715694f2f43e3ab95e87f
+Copying blob sha256:6b4fc01cd1c823d4b6d4a197dc7e840b9210e6268c52e05105074f75ee9d38d2
+Copying blob sha256:6425c56a3c5a699efb0e965b0b4ab2e048841fed4dff1d0fc50c6babf5f9beb0
+Copying blob sha256:0d704b01c29e649d5d762a703f3c9623b668a96a76d87ff8fc9f396667f21840
+Copying blob sha256:4e296b4068b4a6a13ac7714da10e6f283af9342252361b822558f68bc3a99208
+Copying blob sha256:7c6b5a1aca6df2b8efe3f6b3482a913e4116692d0b324e0151d26ff4f068233c
+Copying blob sha256:6ff24e9eaf973faa36ed90654d159a5c781bd3d297cad5974a5043bcf6d5dd79
+Copying blob sha256:ca5b19be725c841b2d0004004a3757e99ba8f0a7d4c5699ca2fca9498fca1494
+Copying blob sha256:9ac584460ccf5f01dd1932b8a2d85c920381ea2adea223c2ce2e2c90f23c0e5c
+Copying blob sha256:21fae65275acff6a554002170705a500d5eb1e2a13b2932a2374c2fd90a25e65
+Copying blob sha256:fec26fb641070ce9b00ebccd49589c0ba734a22ab35bdb2a1b0fcf217845e91d
+Copying blob sha256:ea3a595034ef0309651765291216f5d0dd4ecbd13ecc4f165ec4a24636e1c011
+Copying blob sha256:1ec2a067de17b08489d9f2ac1c077a1f95c11069377382cc237549decb882b43
+Copying blob sha256:3370b3dfe86b88d98dca94c9b3331e4c4126659fb159c1d8942448c26adf9389
+Copying blob sha256:38b3c71693ca28cf1afd6aa3fdaa5698524b388e8fd64d2236692026030dffda
+Copying blob sha256:7b34b5efd0a722609a37d3d600e71cd7da0a2a44f21270ba47f84e5bf0ba196d
+Copying blob sha256:40b91b0b466f8d4f757000dcf12352a74b0b9e8d88afc86870afc76c069f9d1f
+Copying blob sha256:99f6b01a65da055eb4f2f12f3a5184c13251c3f922b7c8792903243a5298e67a
+Copying blob sha256:f45737be0142dec7a64fed8310e77e72d65e3ed04cfb977dbbb55d524d127b65
+Copying blob sha256:b6bf6e13cb477545ca3583b2d99cd39cfe2244ca4e2a10efaa10fc93c4be33c5
+Copying blob sha256:9a20bac5326ca01496219dbdc0f35b7164bf6cc2bf722a27372c9ca350517b36
+Copying blob sha256:a5baf52eb62fd56656ef74b9c0366a9b5ec312ab59fb39ce60a393d68bc0409a
+Copying blob sha256:b926b93e75750de96f3584d09c1dda69f91098845562fae2523ba7f7616dd080
+Copying blob sha256:3daeaf6d90d115719a806da035a8dcd3105d82e239e473a2eb8bf23986fabaf9
+Copying blob sha256:8e201474e8648b7bd74c798e9dbb8af096f415c621f4d50d781b4bb905058f52
+Copying blob sha256:71e46db8472b5e08a2ce8559344cb0d5c3b1c3a9ed7dd5c0f5da4d43f40f6f6e
+Copying blob sha256:e80a1c8b881290a08966534b1397eaf3de3d3835e70a9a31cb04044952e9a7d5
+Copying blob sha256:d3b7c4d403ae0d5e9ef80f7397fc24b3363b66bc5c3bea4693223e1461d9db9e
+Copying blob sha256:5be6d1dd655b2af3b4c1e9f16c2db941891e5098bb07babf5b439addebcec3e1
+Copying blob sha256:e9cc85bac256bd6a5cb75bc76a15a67617be76a0bcd9474d8171a4e177e6f153
+Copying blob sha256:04abaddeae937374135f3619b2880540d5a8a4035c60f4c294ba5a3f12d5e102
+Copying blob sha256:ddbba2f0e077524711f28bf4300e119a5058dd7a585eb1624811bf235d9be490
+Copying blob sha256:2317cae411e063da07f632add266455f1bfbbe649c10ab5762e994ef0fd9f8d5
+Copying blob sha256:04aff1fc5b5e9def46565600a7cd539d7296558ac21446fd31ecde0f03707ccf
+Copying blob sha256:637856654c54b4232d70ff131284f1e923f3f6532f665019a6acf8be7f367fdf
+Copying blob sha256:15f4fa280ffe8683051e46964ab055ffa55262152bd373c64d28df9784258416
+Copying blob sha256:0d1e0b6c6930689422e86e7a4e91e44f2a09436c579efbe8d58380902040db46
+Copying blob sha256:1ea765a9fb7b5fd2d3ffd8ed398ea18d4f1380267f7e82f134909d3c2799756b
+Copying blob sha256:f5bd380f718e32495d2e423f61bd0882beb37723e2dfef13964fae27e0a4db71
+Copying blob sha256:0010c5f6677406cb2d77c3fea9074498682795f03d89111653128aa66905b36f
+Copying blob sha256:284c81d7c3efd977863add7499586b19c757cfbfc77afe547a715c370092ab41
+Copying blob sha256:14ffe99769e92989d3f345d8bb1a03166420bd39e9c9e9804af9355e9970975e
+Copying blob sha256:4e1988bbd75da2d5d477529d4a492c4747165bd0ca36066c4dfe6539f0a20a9b
+Copying blob sha256:f5482af399464fe95a72241d1dc412cc08e34d0358adabf6e982a75b6933ce0c
+Copying blob sha256:d9e2ac66a8762ef15adcd8b02ada5a9ef0b81e9b7fa9bfc75c2cc17d390e8ed1
+Copying blob sha256:8723d982a5e5bdfdcfbc8036a1726f46ef765f808a654e6136a01950342ddd1e
+Copying blob sha256:49c1826aa0029856f3aed8b92c43e15f7f592230afdcdab81855f36637d30513
+Copying blob sha256:bdfb563c6feae7b2ac7e9fc20e4580b17d96197472c0abfe8ad58ffb6aef05dc
+Copying blob sha256:914a119de1aa3d3f7b72ffce9304f7f4f1e6e7ace714f355ae6b90262f043373
+Copying blob sha256:a8201c7087b565006c8489128f36cc6f33cda99749ec3f4d1e66d2eaadfd764a
+Copying blob sha256:a198577044ed9bef3407ede6503795bd98f8c9fd01f95b4c9d736c0cb33c76ae
+Copying blob sha256:e2aa5188a0045104b205bff4e8e2b30eec4ce9830e428204c2d4dd43ba4e90fb
+Copying blob sha256:395b3cb75119b1b39fc151a4ab4170aec43df67bb472a785b30bf4ef8102beaa
+Copying blob sha256:ffe832bb69a93a313143f1fcaa211cea17d23e5d9cf77d9d46fcd4c80ba1c77f
+Copying blob sha256:f6b373014ffd4618227aa588068b4c978dbb5ad623b500cdac6c77336c6aeac3
+Copying blob sha256:b4ec9ea6e5fd7dc4d4da2010ba76ddcdf3b17f2e9cdb822c1ef22b3a0c531dae
+Copying blob sha256:eedb197486f7e1c09872de7669a66765b8338c67f474198d823b4ea6d9e2c812
+Copying blob sha256:9e12d3333d85fe6d2a399da4a849829c74dbd4a82ca6dbae092a2ae5bb3a5f08
+Copying blob sha256:0d082e0d667c6cdcae8f0b2412b6fb3798222aa89b8dad2874a5e7674c3bb02e
+Copying blob sha256:dee3bc9fa54281d69d362b8fe2ce794f3f6175848f272a0e23b89e11be12b107
+Copying blob sha256:cb71ec4f764ef3d76eac25833d189ba0829ac0769e51b1c68a3d19e70579d2d1
+Copying blob sha256:354a24005679c69d656629e2cb731a4d0ad20b2745432049abbb64013b488e4f
+Copying blob sha256:64649bfd9aed9e342655fab4eafeaa0ce788872d3f1ecffca8bd753684acc2d6
+Copying blob sha256:00f96bec974d1f67f7c0f393cefe6019b45160678a6546df9c40db7b5cb5097b
+Copying blob sha256:45fcdd2d6beed347ebdf98a36364083b4c2933740352585d75013e47a3266a9d
+Copying blob sha256:c074a591f4ce2506899e806bc9f2eb9e9cf4b436cd48ec0007ccd6fa0ba5d03e
+Copying blob sha256:4e4a41e66cd85aecc89739b7b25c90654e4a7f5465cba9e0e67933e336c038b4
+Copying blob sha256:6d8ebb99858b75584e27a0d69370992b8ef66d2d34218dd05655069334123621
+Copying blob sha256:a1ecfedd658795370dc031c8a6a6b52c65c7329122bf7dc574eaab4bbc1ccb90
+Copying blob sha256:58a9e88f8436343dd442bdf92a48f3d17f3674f0073dc6b1427831d23725fa41
+Copying blob sha256:a41894873d57268cb485f355d2f5901c8dd9ce4278cee9da82ad4e51ad6df9b8
+Copying config sha256:6dec3d07e0f27ead0769b04920b49023412b2d15822d1fb657e0a39cf665ed92
+Writing manifest to image destination
+6dec3d07e0f27ead0769b04920b49023412b2d15822d1fb657e0a39cf665ed92
+Installing qwen4-35b-a3b-q4 from qwen4_35b_a3b 0.1.0, license apache-2.0: weights, dflash2, mmproj (37.4 GB)
+Downloading 37.38 GB over 16 connections
+0.0 MB / 37.38 GB  0 MB/s
+134.6 MB / 37.38 GB  4 MB/s  138m42s left
+268.9 MB / 37.38 GB  6 MB/s  103m44s left
+310.9 MB / 37.38 GB  5 MB/s  119m26s left
+403.2 MB / 37.38 GB  5 MB/s  114m49s left
+537.6 MB / 37.38 GB  6 MB/s  102m56s left
+672.0 MB / 37.38 GB  6 MB/s  95m43s left
+705.6 MB / 37.38 GB  6 MB/s  104m5s left
+806.4 MB / 37.38 GB  6 MB/s  102m10s left
+940.9 MB / 37.38 GB  6 MB/s  96m56s left
+1.07 GB / 37.38 GB  6 MB/s  93m6s left
+1.11 GB / 37.38 GB  6 MB/s  98m25s left
+1.21 GB / 37.38 GB  6 MB/s  97m28s left
+1.34 GB / 37.38 GB  6 MB/s  94m7s left
+1.48 GB / 37.38 GB  7 MB/s  91m20s left
+1.54 GB / 37.38 GB  6 MB/s  93m1s left
+1.61 GB / 37.38 GB  6 MB/s  94m32s left
+1.75 GB / 37.38 GB  6 MB/s  92m2s left
+1.88 GB / 37.38 GB  7 MB/s  89m51s left
+1.94 GB / 37.38 GB  6 MB/s  91m34s left
+2.01 GB / 37.38 GB  6 MB/s  92m20s left
+2.15 GB / 37.38 GB  6 MB/s  90m24s left
+2.28 GB / 37.38 GB  7 MB/s  88m36s left
+2.38 GB / 37.38 GB  7 MB/s  88m18s left
+2.42 GB / 37.38 GB  6 MB/s  90m17s left
+2.55 GB / 37.38 GB  7 MB/s  88m56s left
+2.69 GB / 37.38 GB  7 MB/s  87m24s left
+2.81 GB / 37.38 GB  7 MB/s  86m16s left
+2.84 GB / 37.38 GB  7 MB/s  88m29s left
+2.95 GB / 37.38 GB  7 MB/s  87m36s left
+3.09 GB / 37.38 GB  7 MB/s  86m15s left
+3.22 GB / 37.38 GB  7 MB/s  85m3s left
+3.26 GB / 37.38 GB  7 MB/s  86m28s left
+3.36 GB / 37.38 GB  7 MB/s  86m23s left
+3.48 GB / 37.38 GB  7 MB/s  85m23s left
+3.62 GB / 37.38 GB  7 MB/s  84m14s left
+3.65 GB / 37.38 GB  7 MB/s  85m41s left
+3.76 GB / 37.38 GB  7 MB/s  85m10s left
+3.88 GB / 37.38 GB  7 MB/s  84m16s left
+4.00 GB / 37.38 GB  7 MB/s  83m35s left
+4.04 GB / 37.38 GB  7 MB/s  84m41s left
+4.16 GB / 37.38 GB  7 MB/s  84m0s left
+4.29 GB / 37.38 GB  7 MB/s  83m11s left
+4.37 GB / 37.38 GB  7 MB/s  83m16s left
+4.44 GB / 37.38 GB  7 MB/s  83m42s left
+4.56 GB / 37.38 GB  7 MB/s  83m3s left
+--- Neustart über WLAN 08:04:22
+Installing qwen4-35b-a3b-q4 from qwen4_35b_a3b 0.1.0, license apache-2.0: weights, dflash2, mmproj (37.4 GB)
+Resuming UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf
+Resuming UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf
+Downloading 33.09 GB over 16 connections
+134.6 MB / 33.09 GB  9 MB/s  61m29s left
+269.0 MB / 33.09 GB  9 MB/s  61m9s left
+529.7 MB / 33.09 GB  12 MB/s  46m11s left
+672.8 MB / 33.09 GB  11 MB/s  48m15s left
+815.5 MB / 33.09 GB  11 MB/s  49m32s left
+1.07 GB / 33.09 GB  12 MB/s  44m47s left
+1.21 GB / 33.09 GB  11 MB/s  46m13s left
+1.38 GB / 33.09 GB  11 MB/s  46m6s left
+1.61 GB / 33.09 GB  12 MB/s  43m57s left
+1.75 GB / 33.09 GB  12 MB/s  44m52s left
+1.92 GB / 33.09 GB  12 MB/s  44m34s left
+2.15 GB / 33.09 GB  12 MB/s  43m16s left
+2.28 GB / 33.09 GB  12 MB/s  43m55s left
+2.45 GB / 33.09 GB  12 MB/s  43m48s left
+2.67 GB / 33.09 GB  12 MB/s  42m46s left
+2.82 GB / 33.09 GB  12 MB/s  42m57s left
+2.99 GB / 33.09 GB  12 MB/s  42m49s left
+3.21 GB / 33.09 GB  12 MB/s  41m53s left
+3.36 GB / 33.09 GB  12 MB/s  42m8s left
+3.51 GB / 33.09 GB  12 MB/s  42m13s left
+3.71 GB / 33.09 GB  12 MB/s  41m37s left
+3.89 GB / 33.09 GB  12 MB/s  41m22s left
+4.03 GB / 33.09 GB  12 MB/s  41m31s left
+4.20 GB / 33.09 GB  12 MB/s  41m21s left
+4.35 GB / 33.09 GB  12 MB/s  41m23s left
+4.54 GB / 33.09 GB  12 MB/s  40m56s left
+4.70 GB / 33.09 GB  12 MB/s  40m49s left
+4.85 GB / 33.09 GB  12 MB/s  40m48s left
+4.98 GB / 33.09 GB  11 MB/s  41m0s left
+5.14 GB / 33.09 GB  11 MB/s  40m51s left
+5.29 GB / 33.09 GB  11 MB/s  40m48s left
+5.43 GB / 33.09 GB  11 MB/s  40m49s left
+5.58 GB / 33.09 GB  11 MB/s  40m43s left
+5.67 GB / 33.09 GB  11 MB/s  41m8s left
+5.78 GB / 33.09 GB  11 MB/s  41m23s left
+5.97 GB / 33.09 GB  11 MB/s  40m53s left
+6.14 GB / 33.09 GB  11 MB/s  40m37s left
+6.29 GB / 33.09 GB  11 MB/s  40m29s left
+6.43 GB / 33.09 GB  11 MB/s  40m26s left
+6.57 GB / 33.09 GB  11 MB/s  40m25s left
+6.71 GB / 33.09 GB  11 MB/s  40m20s left
+6.85 GB / 33.09 GB  11 MB/s  40m18s left
+6.96 GB / 33.09 GB  11 MB/s  40m23s left
+7.11 GB / 33.09 GB  11 MB/s  40m12s left
+7.27 GB / 33.09 GB  11 MB/s  39m58s left
+7.43 GB / 33.09 GB  11 MB/s  39m48s left
+7.59 GB / 33.09 GB  11 MB/s  39m30s left
+7.73 GB / 33.09 GB  11 MB/s  39m26s left
+7.89 GB / 33.09 GB  11 MB/s  39m9s left
+8.04 GB / 33.09 GB  11 MB/s  39m0s left
+8.18 GB / 33.09 GB  11 MB/s  38m52s left
+8.34 GB / 33.09 GB  11 MB/s  38m37s left
+8.48 GB / 33.09 GB  11 MB/s  38m29s left
+8.63 GB / 33.09 GB  11 MB/s  38m18s left
+8.78 GB / 33.09 GB  11 MB/s  38m9s left
+8.92 GB / 33.09 GB  11 MB/s  38m0s left
+9.05 GB / 33.09 GB  11 MB/s  37m53s left
+9.20 GB / 33.09 GB  11 MB/s  37m41s left
+9.34 GB / 33.09 GB  11 MB/s  37m34s left
+9.49 GB / 33.09 GB  11 MB/s  37m21s left
+9.61 GB / 33.09 GB  10 MB/s  37m17s left
+9.76 GB / 33.09 GB  10 MB/s  37m7s left
+9.91 GB / 33.09 GB  10 MB/s  36m54s left
+10.05 GB / 33.09 GB  10 MB/s  36m44s left
+10.18 GB / 33.09 GB  10 MB/s  36m36s left
+10.32 GB / 33.09 GB  10 MB/s  36m27s left
+10.46 GB / 33.09 GB  10 MB/s  36m16s left
+10.61 GB / 33.09 GB  10 MB/s  36m6s left
+10.76 GB / 33.09 GB  10 MB/s  35m52s left
+10.90 GB / 33.09 GB  10 MB/s  35m41s left
+11.03 GB / 33.09 GB  10 MB/s  35m32s left
+11.15 GB / 33.09 GB  10 MB/s  35m28s left
+11.28 GB / 33.09 GB  10 MB/s  35m19s left
+11.39 GB / 33.09 GB  10 MB/s  35m17s left
+11.49 GB / 33.09 GB  10 MB/s  35m17s left
+11.57 GB / 33.09 GB  10 MB/s  35m23s left
+11.71 GB / 33.09 GB  10 MB/s  35m11s left
+11.85 GB / 33.09 GB  10 MB/s  34m59s left
+11.96 GB / 33.09 GB  10 MB/s  34m58s left
+12.11 GB / 33.09 GB  10 MB/s  34m41s left
+12.25 GB / 33.09 GB  10 MB/s  34m30s left
+12.37 GB / 33.09 GB  10 MB/s  34m24s left
+12.48 GB / 33.09 GB  10 MB/s  34m18s left
+12.63 GB / 33.09 GB  10 MB/s  34m5s left
+12.75 GB / 33.09 GB  10 MB/s  33m58s left
+12.89 GB / 33.09 GB  10 MB/s  33m45s left
+13.00 GB / 33.09 GB  10 MB/s  33m38s left
+13.16 GB / 33.09 GB  10 MB/s  33m21s left
+13.30 GB / 33.09 GB  10 MB/s  33m10s left
+13.45 GB / 33.09 GB  10 MB/s  32m55s left
+13.60 GB / 33.09 GB  10 MB/s  32m39s left
+13.74 GB / 33.09 GB  10 MB/s  32m26s left
+13.88 GB / 33.09 GB  10 MB/s  32m13s left
+14.03 GB / 33.09 GB  10 MB/s  31m59s left
+14.17 GB / 33.09 GB  10 MB/s  31m46s left
+14.31 GB / 33.09 GB  10 MB/s  31m32s left
+14.46 GB / 33.09 GB  10 MB/s  31m19s left
+14.55 GB / 33.09 GB  10 MB/s  31m17s left
+14.71 GB / 33.09 GB  10 MB/s  30m59s left
+14.84 GB / 33.09 GB  10 MB/s  30m48s left
+14.98 GB / 33.09 GB  10 MB/s  30m34s left
+15.12 GB / 33.09 GB  10 MB/s  30m22s left
+15.24 GB / 33.09 GB  10 MB/s  30m12s left
+15.36 GB / 33.09 GB  10 MB/s  30m3s left
+15.51 GB / 33.09 GB  10 MB/s  29m48s left
+15.66 GB / 33.09 GB  10 MB/s  29m34s left
+15.80 GB / 33.09 GB  10 MB/s  29m20s left
+15.94 GB / 33.09 GB  10 MB/s  29m6s left
+16.13 GB / 33.09 GB  10 MB/s  28m43s left
+16.24 GB / 33.09 GB  10 MB/s  28m34s left
+16.38 GB / 33.09 GB  10 MB/s  28m22s left
+16.51 GB / 33.09 GB  10 MB/s  28m10s left
+16.68 GB / 33.09 GB  10 MB/s  27m51s left
+16.83 GB / 33.09 GB  10 MB/s  27m35s left
+16.97 GB / 33.09 GB  10 MB/s  27m22s left
+17.09 GB / 33.09 GB  10 MB/s  27m12s left
+17.22 GB / 33.09 GB  10 MB/s  27m0s left
+17.36 GB / 33.09 GB  10 MB/s  26m47s left
+17.49 GB / 33.09 GB  10 MB/s  26m35s left
+17.63 GB / 33.09 GB  10 MB/s  26m22s left
+17.78 GB / 33.09 GB  10 MB/s  26m6s left
+17.93 GB / 33.09 GB  10 MB/s  25m50s left
+18.03 GB / 33.09 GB  10 MB/s  25m44s left
+18.17 GB / 33.09 GB  10 MB/s  25m30s left
+18.30 GB / 33.09 GB  10 MB/s  25m19s left
+18.41 GB / 33.09 GB  10 MB/s  25m9s left
+18.54 GB / 33.09 GB  10 MB/s  24m58s left
+18.69 GB / 33.09 GB  10 MB/s  24m42s left
+18.83 GB / 33.09 GB  10 MB/s  24m27s left
+18.99 GB / 33.09 GB  10 MB/s  24m10s left
+19.13 GB / 33.09 GB  10 MB/s  23m57s left
+19.26 GB / 33.09 GB  10 MB/s  23m44s left
+19.40 GB / 33.09 GB  10 MB/s  23m31s left
+19.55 GB / 33.09 GB  10 MB/s  23m15s left
+19.69 GB / 33.09 GB  10 MB/s  23m1s left
+19.84 GB / 33.09 GB  10 MB/s  22m45s left
+19.97 GB / 33.09 GB  10 MB/s  22m32s left
+20.11 GB / 33.09 GB  10 MB/s  22m19s left
+20.24 GB / 33.09 GB  10 MB/s  22m5s left
+20.39 GB / 33.09 GB  10 MB/s  21m51s left
+20.53 GB / 33.09 GB  10 MB/s  21m36s left
+20.66 GB / 33.09 GB  10 MB/s  21m23s left
+20.80 GB / 33.09 GB  10 MB/s  21m10s left
+20.94 GB / 33.09 GB  10 MB/s  20m55s left
+21.08 GB / 33.09 GB  10 MB/s  20m41s left
+21.22 GB / 33.09 GB  10 MB/s  20m27s left
+21.36 GB / 33.09 GB  10 MB/s  20m13s left
+21.50 GB / 33.09 GB  10 MB/s  19m59s left
+21.63 GB / 33.09 GB  10 MB/s  19m46s left
+21.76 GB / 33.09 GB  10 MB/s  19m34s left
+21.87 GB / 33.09 GB  10 MB/s  19m24s left
+22.01 GB / 33.09 GB  10 MB/s  19m9s left
+22.15 GB / 33.09 GB  10 MB/s  18m55s left
+22.29 GB / 33.09 GB  10 MB/s  18m41s left
+22.41 GB / 33.09 GB  10 MB/s  18m29s left
+22.56 GB / 33.09 GB  10 MB/s  18m14s left
+22.70 GB / 33.09 GB  10 MB/s  18m0s left
+22.83 GB / 33.09 GB  10 MB/s  17m46s left
+22.97 GB / 33.09 GB  10 MB/s  17m33s left
+23.10 GB / 33.09 GB  10 MB/s  17m19s left
+23.25 GB / 33.09 GB  10 MB/s  17m3s left
+23.39 GB / 33.09 GB  10 MB/s  16m50s left
+23.51 GB / 33.09 GB  10 MB/s  16m38s left
+23.66 GB / 33.09 GB  10 MB/s  16m23s left
+23.80 GB / 33.09 GB  10 MB/s  16m8s left
+23.93 GB / 33.09 GB  10 MB/s  15m54s left
+24.07 GB / 33.09 GB  10 MB/s  15m41s left
+24.22 GB / 33.09 GB  10 MB/s  15m25s left
+24.35 GB / 33.09 GB  10 MB/s  15m11s left
+24.49 GB / 33.09 GB  10 MB/s  14m58s left
+24.62 GB / 33.09 GB  10 MB/s  14m44s left
+24.76 GB / 33.09 GB  10 MB/s  14m29s left
+24.90 GB / 33.09 GB  10 MB/s  14m15s left
+25.03 GB / 33.09 GB  10 MB/s  14m2s left
+25.17 GB / 33.09 GB  10 MB/s  13m48s left
+25.31 GB / 33.09 GB  10 MB/s  13m33s left
+25.44 GB / 33.09 GB  10 MB/s  13m19s left
+25.57 GB / 33.09 GB  10 MB/s  13m7s left
+25.70 GB / 33.09 GB  10 MB/s  12m53s left
+25.84 GB / 33.09 GB  10 MB/s  12m39s left
+25.95 GB / 33.09 GB  10 MB/s  12m28s left
+26.09 GB / 33.09 GB  10 MB/s  12m14s left
+26.22 GB / 33.09 GB  10 MB/s  12m0s left
+26.36 GB / 33.09 GB  10 MB/s  11m45s left
+26.51 GB / 33.09 GB  10 MB/s  11m30s left
+26.64 GB / 33.09 GB  10 MB/s  11m16s left
+26.79 GB / 33.09 GB  10 MB/s  11m0s left
+26.94 GB / 33.09 GB  10 MB/s  10m45s left
+27.07 GB / 33.09 GB  10 MB/s  10m31s left
+27.23 GB / 33.09 GB  10 MB/s  10m14s left
+27.36 GB / 33.09 GB  10 MB/s  10m0s left
+27.50 GB / 33.09 GB  10 MB/s  9m47s left
+27.64 GB / 33.09 GB  10 MB/s  9m32s left
+27.77 GB / 33.09 GB  10 MB/s  9m18s left
+27.91 GB / 33.09 GB  10 MB/s  9m4s left
+28.05 GB / 33.09 GB  10 MB/s  8m49s left
+28.19 GB / 33.09 GB  10 MB/s  8m34s left
+28.32 GB / 33.09 GB  10 MB/s  8m21s left
+28.46 GB / 33.09 GB  10 MB/s  8m6s left
+28.60 GB / 33.09 GB  10 MB/s  7m51s left
+28.75 GB / 33.09 GB  10 MB/s  7m36s left
+28.87 GB / 33.09 GB  10 MB/s  7m23s left
+29.00 GB / 33.09 GB  9 MB/s  7m10s left
+29.12 GB / 33.09 GB  9 MB/s  6m58s left
+29.27 GB / 33.09 GB  9 MB/s  6m42s left
+29.38 GB / 33.09 GB  9 MB/s  6m31s left
+29.55 GB / 33.09 GB  9 MB/s  6m13s left
+29.69 GB / 33.09 GB  9 MB/s  5m58s left
+29.83 GB / 33.09 GB  9 MB/s  5m43s left
+29.97 GB / 33.09 GB  9 MB/s  5m29s left
+30.10 GB / 33.09 GB  9 MB/s  5m15s left
+30.24 GB / 33.09 GB  9 MB/s  5m0s left
+30.38 GB / 33.09 GB  9 MB/s  4m45s left
+30.50 GB / 33.09 GB  9 MB/s  4m32s left
+30.63 GB / 33.09 GB  9 MB/s  4m19s left
+30.76 GB / 33.09 GB  9 MB/s  4m5s left
+30.90 GB / 33.09 GB  9 MB/s  3m50s left
+31.05 GB / 33.09 GB  9 MB/s  3m35s left
+31.16 GB / 33.09 GB  9 MB/s  3m24s left
+31.26 GB / 33.09 GB  9 MB/s  3m12s left
+31.42 GB / 33.09 GB  9 MB/s  2m56s left
+31.54 GB / 33.09 GB  9 MB/s  2m43s left
+31.68 GB / 33.09 GB  9 MB/s  2m28s left
+31.84 GB / 33.09 GB  9 MB/s  2m11s left
+31.98 GB / 33.09 GB  9 MB/s  1m57s left
+32.11 GB / 33.09 GB  9 MB/s  1m43s left
+32.25 GB / 33.09 GB  9 MB/s  1m28s left
+32.36 GB / 33.09 GB  9 MB/s  1m16s left
+32.49 GB / 33.09 GB  9 MB/s  1m3s left
+32.61 GB / 33.09 GB  9 MB/s  0m50s left
+32.74 GB / 33.09 GB  9 MB/s  0m36s left
+32.90 GB / 33.09 GB  9 MB/s  0m20s left
+33.06 GB / 33.09 GB  9 MB/s  0m3s left
+Downloaded 33.09 GB in 3507.6 s (9 MB/s)
+Installed qwen4-35b-a3b-q4 in /models/qwen4-35b-a3b-q4
+Use it with --model qwen4-35b-a3b-q4
+  --dflash-model /models/qwen4-35b-a3b-q4/Qwen4-35B-A3B-DFlash2-Q4_K_M.gguf
+  --mmproj /models/qwen4-35b-a3b-q4/mmproj-BF16.gguf

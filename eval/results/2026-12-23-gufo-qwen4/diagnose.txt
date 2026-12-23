@@ -1,0 +1,106 @@
+=== Gufo Diagnostics ===
+Engine Revision : 6162ae2
+Schema Version  : 1.0.0
+Timestamp       : 2026-12-23T08:03:22Z
+Overall Status  : [WARN]
+
+=== Machine Fingerprint ===
+Fingerprint ID      : 1a83e394fe59c03af02504da94af76148d9de22745a2341e97a46b0002bc2997
+Target Platform     : x86_64-linux (Linux 7.3.9-300.fc45.x86_64)
+CPU Model           : AMD Ryzen AI 9 HX 370 w/ Radeon 890M (24 threads)
+GPU Architecture    : AMD Radeon 890M Graphics [gfx1150, 16 CUs]
+Pinned Toolchain    : ROCm 10.1.0
+
+=== Hardware and Software Inventory ===
+
+CPU Model           : AMD Ryzen AI 9 HX 370 w/ Radeon 890M (24 threads, x86_64)
+System Memory       : 30 GiB (Unified)
+GPU Model           : AMD Radeon 890M Graphics [gfx1150, 16 CUs] (available)
+Linux Kernel        : 7.3.9-300.fc45.x86_64
+ROCm Version        : 10.1.0
+
+=== Compatibility Verdict: [supported] ===
+
+  - platform [supported]
+      Detected   : x86_64-linux
+      Required   : x86_64-linux or x86_64-windows
+  - gpu [supported]
+      Detected   : gfx1150
+      Required   : gfx1151 or gfx1150
+  - kernel_driver [supported]
+      Detected   : amdgpu: loaded
+      Required   : amdgpu: loaded
+
+--- Checks ---
+  [PASS] platform: Supported architecture: Linux x86-64
+      - targetArchitecture: x86_64-linux
+  [PASS] system: Host operating system and kernel identified
+      - kernelRelease: 7.3.9-300.fc45.x86_64
+      - osName: Linux
+  [PASS] cpu: CPU processor topology queried
+      - logicalCores: 24
+      - modelName: AMD Ryzen AI 9 HX 370 w/ Radeon 890M
+      - physicalCores: 12
+  [PASS] memory: Host unified memory pool identified
+      - availableBytes: 29985894400
+      - memoryType: Unified
+      - totalBytes: 33226256384
+  [PASS] gpu: AMD Strix Point GPU (gfx1150, Radeon 890M/880M)
+      - architecture: gfx1150
+      - computeUnits: 16
+      - driverName: amdgpu
+      - hipDeviceIndex: 0
+      - name: AMD Radeon 890M Graphics
+      - pciId: 1002:150e
+      - powerMode: auto
+  [WARN] gtt: The BIOS reserves 32.0 GiB as GPU memory, leaving 30.9 GiB of RAM and a GTT limit of 15.5 GiB; set the UMA frame buffer to its 512 MiB minimum, then rerun gufo diagnose for the amdgpu.gttsize to boot with (see docs/install/host.md)
+      - recommendedBytes: 28931289088
+      - totalBytes: 16613126144
+      - usedBytes: 13004800
+      - vramBytes: 34359738368
+  [WARN] npu: XDNA NPU accel0 found, but XRT cannot open it: cannot open the NPU:  No such device with index '0'
+      - devices: 1
+      - driver: amdxdna
+      - firmware: 1.1.2.64
+      - node: accel0
+      - pciId: 1022:17f0
+  [PASS] rdma: libibverbs loads; no RDMA device (only TP=2 over RDMA needs one)
+      - devices: 0
+  [PASS] toolchain: Toolchain and driver stack verified
+      - amdgpuStatus: loaded
+      - kernelRelease: 7.3.9-300.fc45.x86_64
+      - rocmVersion: 10.1.0
+Extension API: 0.3.122
+Extension selection: discovery
+Built extensions:
+  deepseek41flash 0.7.0 (src/models/deepseek41flash)
+  embedding_gemma2 0.1.0 (src/models/embedding_gemma2)
+  inkling2 0.1.0 (src/models/inkling2)
+  loom 0.3.6 (src/models/loom)
+  minimax_h3 0.1.0 (src/models/minimax_h3)
+  nemochonk_nano 0.1.0 (src/models/nemochonk_nano)
+  qwen 0.1.0 (src/models/qwen)
+  qwen38_flash_next 0.1.0 (src/models/qwen38_flash_next)
+  qwen3_asr 0.1.0 (src/models/qwen3_asr)
+  qwen3_reranker 0.1.0 (src/models/qwen3_reranker)
+  qwen3_tts 0.1.0 (src/models/qwen3_tts)
+  qwen4_35b_a3b 0.1.0 (src/models/qwen4_35b_a3b)
+  qwen_image_21 0.1.0 (src/models/qwen_image_21)
+  yue2 0.1.0 (src/models/yue2)
+  provider deepseek41: available
+  provider embeddinggemma-2: available
+  provider inkling2: available
+  provider loom-text: available
+  provider minimax-h3: available
+  provider nemochonk-nano: available
+  provider qwen27-q4: available
+  provider flash-next-q4: available
+  provider qwen3-asr: available
+  provider qwen3-reranker: available
+  provider qwen3-tts: available
+  provider qwen4-35b-a3b-q4: available
+  provider qwen-image-21: available
+  provider yue2: available
+  shared key gguf:qwen4exp (text_generation): the first probe to accept a file serves it, asked in this order
+    1. flash-next-q4 (qwen38_flash_next), skipped for files with unsized tensors
+    2. qwen4-35b-a3b-q4 (qwen4_35b_a3b), skipped for files with unsized tensors

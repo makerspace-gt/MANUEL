@@ -1,6 +1,6 @@
 # Uplink over Freifunk Kreis Gütersloh, see docs/adr/0080-ueber-freifunk-ins-internet.adoc.
-# OWE encrypts without a password, so nothing secret is in here. Gluon hides the OWE SSID in transition
-# mode, so the profile names it as hidden. The zone drop accepts no new connection from the Freifunk net.
+# OWE encrypts without a password, so nothing secret is in here. Freifunk Kreis Gütersloh broadcasts the
+# OWE SSID. The zone drop accepts no new connection from the Freifunk net.
 # The lower route metric makes this the default route, the LAN keeps 100 and takes over without WLAN.
 [connection]
 id=freifunk-kreisgt
@@ -12,7 +12,6 @@ zone=drop
 [wifi]
 mode=infrastructure
 ssid=owe.KreisGT.freifunk.net
-hidden=true
 
 [wifi-security]
 key-mgmt=owe

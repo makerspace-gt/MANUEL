@@ -28,7 +28,7 @@ MANUEL hängt am LAN des Makerspace. Am 23.12.2026 lief die Verbindung nur mit 1
 
 Gewählt wird die zweite Option. Das Image bringt `NetworkManager-wifi` und `wpa_supplicant` mit und ein festes Profil unter `/usr/lib/NetworkManager/system-connections/freifunk-kreisgt.nmconnection`.
 
-* *OWE ohne Passwort.* OWE verschlüsselt die Funkstrecke ohne Passwort, im Profil steht also nichts Geheimes. Gluon versteckt die OWE-SSID im Übergangsmodus, deshalb nennt das Profil sie mit `hidden=true`. Ohne diese Angabe findet NetworkManager versteckte OWE-Netze nur unzuverlässig.
+* *OWE ohne Passwort.* OWE verschlüsselt die Funkstrecke ohne Passwort, im Profil steht also nichts Geheimes. Freifunk Kreis Gütersloh sendet die OWE-SSID sichtbar aus, das Profil braucht deshalb kein `hidden=true`.
 * *Zone drop.* Das WLAN liegt in der Zone `drop` von firewalld. Antworten auf eigene Verbindungen kommen an, neue Verbindungen von außen nicht, auch nicht über die öffentlichen IPv6-Adressen von Freifunk. SSH und Cockpit bleiben nur im LAN und über Tailscale erreichbar. Router-Advertisements für IPv6 lässt firewalld vor den Zonen durch.
 * *Routen.* Das WLAN hat die Metrik 50, das LAN behält 100. Ins Internet geht MANUEL also über Freifunk, ins lokale Netz weiter über das LAN. Fällt das WLAN aus, übernimmt das LAN von selbst.
 * *Tailscale.* Tailscale baut seine Verbindungen von innen auf und läuft deshalb auch hinter der Zone `drop`. Die Dienste hören weiter nur auf der Adresse im Tailnet nach xref:0047-dienste-zum-testen-im-tailnet-oeffnen.adoc[ADR 47], und xref:0048-keine-personenbezogenen-daten-nach-aussen-geben.adoc[ADR 48] gilt unverändert, weil Tailscale verschlüsselt.
@@ -61,5 +61,4 @@ Gewählt wird die zweite Option. Das Image bringt `NetworkManager-wifi` und `wpa
 == Quellen
 
 * `ethtool enp195s0`, `nmcli device`, `firewall-cmd --list-all` und `nft list ruleset` auf MANUEL am 23.12.2026
-* https://gluon.readthedocs.io/en/main/package/gluon-wireless-encryption-wpa3.html[Gluon, OWE im Übergangsmodus]
-* https://issues.redhat.com/browse/RHEL-23213[RHEL-23213, versteckte OWE-SSID in NetworkManager]
+* https://gluon.readthedocs.io/en/main/package/gluon-wireless-encryption-wpa3.html[Gluon, OWE in der Firmware von Freifunk]

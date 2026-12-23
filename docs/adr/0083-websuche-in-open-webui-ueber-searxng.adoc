@@ -1,0 +1,64 @@
+ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
+[[adr-0083]]
+= 0083 Die Websuche in Open WebUI über SearXNG einschalten
+
+[horizontal]
+Status:: angenommen
+Datum:: 2026-12-23
+Beteiligte:: Michael Prange
+
+== Kontext und Problem
+
+Seit dem 23.12.2026 fragt Open WebUI das Sprachmodell Qwen4 in Gufo, siehe xref:0081-sprachmodell-mit-gufo-und-qwen4-betreiben.adoc[ADR 81]. Auf die Frage nach einer Webseite antwortete es „Ich kann leider nicht direkt auf externe Webseiten zugreifen“. Nach xref:0047-dienste-zum-testen-im-tailnet-oeffnen.adoc[ADR 47] blieb die Websuche aus, bis SearXNG läuft. Seit dem 18.12.2026 läuft SearXNG auf MANUEL nach xref:0035-anleitungen-ueber-eine-eigene-suche-finden.adoc[ADR 35]. ADR 35 erlaubt aber nur Marke und Modell als Anfrage, von einem Menschen bestätigt. In Open WebUI formuliert Qwen die Anfrage selbst aus dem Chat. Nach xref:0048-keine-personenbezogenen-daten-nach-aussen-geben.adoc[ADR 48] braucht jeder Weg nach außen ein ADR mit Empfänger und Feldern. Soll Open WebUI im Internet suchen dürfen, und wie?
+
+== Entscheidungskriterien
+
+* Keine personenbezogenen Daten nach außen, nach ADR 48
+* Kein Profil bei Suchmaschinen
+* Antworten mit prüfbarer Quelle
+* Kurze Prompts, weil Gufo seit dem 23.12.2026 nur eine Sitzung hat und lange Prompts den Grafikspeicher füllten
+
+== Betrachtete Optionen
+
+* Websuche bleibt aus
+* Websuche per Klick je Chat
+* Websuche immer an
+
+== Entscheidung
+
+Gewählt wird die Websuche immer an. Entschieden am 23.12.2026.
+
+* Open WebUI fragt die eigene Instanz von SearXNG unter `http://100.124.129.122:8888/search?q=<query>`, also nur über das Tailnet. SearXNG gibt die Anfrage ohne Konto und ohne Cookies an fremde Suchmaschinen weiter, wie in ADR 35.
+* Für das Modell `qwen4` ist die Websuche als Standard gesetzt. Jeder neue Chat sucht also, wer sie nicht will, schaltet sie im Chat ab.
+* Die Anfrage formuliert Qwen aus dem Chat. Nach außen geht damit, was in der Anfrage steht, und nicht der ganze Chat.
+* Open WebUI ruft die gefundenen Seiten nicht selbst ab (`BYPASS_WEB_SEARCH_WEB_LOADER`). Qwen bekommt nur Titel, Link und Kurztext von 5 Treffern, ohne Embedding (`BYPASS_WEB_SEARCH_EMBEDDING_AND_RETRIEVAL`). So geht von MANUEL kein weiterer Abruf nach außen, die Prompts bleiben kurz, und Anleitungen werden verlinkt, nicht kopiert.
+* Weiter gilt ADR 47. In Open WebUI gehören keine echten Ticketdaten und keine Angaben von Gästen.
+* Die Einstellungen stehen in der Datenbank von Open WebUI und sind dort per API gesetzt, siehe {repo}/docs/inbetriebnahme.md[Inbetriebnahme], Schritt 7.3.
+
+Geprüft am 23.12.2026 mit „Severin WK 3468“. Open WebUI bekam über SearXNG 5 Treffer mit Kurztext.
+
+=== Konsequenzen
+
+* Gut, weil Qwen in Open WebUI aktuelle Seiten mit Link nennen kann, etwa Anleitungen und Ersatzteile.
+* Gut, weil Suchanfragen wie in ADR 35 ohne Konto und ohne Profil laufen.
+* Schlecht, weil jede Nachricht eine Anfrage nach außen auslösen kann. Was jemand in den Chat schreibt, kann so in einer Suchanfrage landen. Die Regel aus ADR 47 ist damit wichtiger als bisher.
+* Schlecht, weil Open WebUI für die Anfrage das Sprachmodell zusätzlich fragt. Bei einer Sitzung warten Anfragen aus Zammad dann länger.
+* Schlecht, weil nur Kurztexte ankommen. Steht die Antwort erst auf der Seite selbst, findet Qwen sie nicht.
+* Die Ausnahme in ADR 35 für Marke und Modell gilt für n8n und Zammad weiter. Für Open WebUI gilt dieses ADR.
+
+== Vor- und Nachteile der Optionen
+
+=== Websuche bleibt aus
+
+* Gut, weil nichts aus Open WebUI nach außen geht.
+* Schlecht, weil Qwen keine aktuellen Seiten kennt und Links erfinden könnte.
+
+=== Websuche per Klick je Chat
+
+* Gut, weil nur gesucht wird, wenn jemand es will.
+* Schlecht, weil man daran denken muss, sie einzuschalten.
+
+=== Websuche immer an
+
+* Gut, weil jede Antwort Quellen haben kann, ohne dass jemand daran denken muss.
+* Schlecht, weil mehr Anfragen nach außen gehen und Antworten länger dauern.

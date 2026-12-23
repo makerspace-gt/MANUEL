@@ -358,7 +358,9 @@ git push
 - [x] Sprachmodell auf Gufo mit Qwen4 umstellen, zwei Sitzungen mit je 32768 Tokens, Ollama maskiert und bereit, Zammad mit der Verbindung „MANUEL Gufo“, siehe [ADR 81](docs/adr/0081-sprachmodell-mit-gufo-und-qwen4-betreiben.adoc)
 - [ ] Image mit `gufo.container` bereitstellen und danach die Kopie unter `/etc/containers/systemd/gufo.container` auf MANUEL löschen, weil sie die Datei aus dem Image verdeckt
 - [x] Open WebUI auf Gufo unter `http://manuel:8080/v1` umstellen, am 23.12.2026 mit der Adresse im Tailnet, Ollama dort ausgeschaltet, siehe [Inbetriebnahme, Schritt 7.3](docs/inbetriebnahme.md)
-- [ ] Prüfen, ob UMA mit 512 MiB und mehr GTT für Gufo besser passt, wie es die Doku von Gufo empfiehlt
+- [x] Gufo auf eine Sitzung ohne RAM-Cache stellen, nachdem am 23.12.2026 zwei Sitzungen und der Cache den Grafikspeicher füllten und jede Anfrage scheiterte, Lasttest mit Prompts von 30.000 Tokens bestanden, siehe [ADR 81](docs/adr/0081-sprachmodell-mit-gufo-und-qwen4-betreiben.adoc)
+- [x] Websuche in Open WebUI über SearXNG immer an, nur Titel, Link und Kurztext der Treffer, siehe [ADR 83](docs/adr/0083-websuche-in-open-webui-ueber-searxng.adoc)
+- [ ] Prüfen, ob UMA mit 512 MiB und mehr GTT für Gufo besser passt, wie es die Doku von Gufo empfiehlt. Seit dem 23.12.2026 dringlicher, weil mit 32 GiB neben dem Modell kein Platz für den Cache und eine zweite Sitzung bleibt. Braucht das BIOS und einen Neustart
 - [ ] Optional die NPU mit [AMD Lemonade](https://github.com/lemonade-sdk/lemonade) ausprobieren
 
 ### Phase 3 Prompts und Tests

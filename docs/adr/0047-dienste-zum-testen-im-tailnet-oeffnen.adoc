@@ -6,7 +6,7 @@ ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
 Status:: angenommen
 Datum:: 2026-11-13
 Beteiligte:: Michael Prange
-Überarbeitet:: 2026-12-17, Ports für Whisper und die Geräteart, Zugang für das echte Zammad
+Überarbeitet:: 2026-12-17, Ports für Whisper und die Geräteart, Zugang für das echte Zammad. 2026-12-23, Websuche in Open WebUI nach xref:0083-websuche-in-open-webui-ueber-searxng.adoc[ADR 83]
 
 == Kontext und Problem
 
@@ -33,7 +33,7 @@ Gewählt wird die zweite Option. Bis NetBird läuft, hören Ollama auf Port 1143
 * *Keine Angaben von Gästen.* In Open WebUI und in eigene Prompts an Ollama kommen keine echten Ticketdaten und keine Angaben von Gästen. Zum Vorführen dienen die anonymisierten Tickets nach xref:0038-ticketdaten-anonymisiert-veroeffentlichen.adoc[ADR 38] und xref:0039-nur-tickets-von-2025-und-2026-anonymisieren.adoc[ADR 39].
 * *Geteilte Testende.* Wer MANUEL nur geteilt bekommt, erreicht laut Richtlinie des Tailnets nur Open WebUI und Ollama. Zammad, Mailpit und n8n bleiben den Admins vorbehalten.
 * *Zugang für das echte Zammad.* Seit dem 17.12.2026 hören auch Whisper auf Port 8081 und die Geräteart mit d3 auf 8090, ebenfalls nur auf der Adresse von Tailscale. Das echte Zammad hat im Tailnet einen eigenen Tag und soll nur diese beiden und Ollama erreichen. Das gilt erst, wenn keine andere Regel mit der Quelle `"*"` mehr alles erlaubt. Im Test am selben Tag erreichte Zammad auch Open WebUI und die Testinstanz. Geteilte Testende erreichen die beiden neuen Ports nicht.
-* *Keine Websuche.* Die Websuche in Open WebUI bleibt aus, bis SearXNG nach xref:0035-anleitungen-ueber-eine-eigene-suche-finden.adoc[ADR 35] läuft.
+* *Websuche nur über SearXNG.* Die Websuche in Open WebUI blieb aus, bis SearXNG nach xref:0035-anleitungen-ueber-eine-eigene-suche-finden.adoc[ADR 35] lief. Seit dem 23.12.2026 ist sie über die eigene Instanz immer an, siehe xref:0083-websuche-in-open-webui-ueber-searxng.adoc[ADR 83].
 * *Start nach Tailscale.* Podman bindet die Ports selbst und kann das erst, wenn Tailscale eine Adresse hat. Ein Drop-in für `podman-restart.service` wartet deshalb bis zu 60 Sekunden darauf.
 
 ADR 20 bleibt das Ziel. Mit NetBird hören die Dienste auf dessen Adresse, und Open WebUI bekommt die Anmeldung über authentik. ADR 42 und xref:0043-eine-testumgebung-auf-manuel-betreiben.adoc[ADR 43] verweisen für den Zugang auf dieses ADR.

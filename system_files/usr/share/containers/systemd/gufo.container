@@ -3,6 +3,10 @@
 # Thinking is off by default because Zammad cannot switch it off, a request turns it on again with
 # reasoning_effort. Listens only on the Tailscale address, see docs/adr/0047-dienste-zum-testen-im-tailnet-oeffnen.adoc.
 # The model lies in /var/lib/gufo/models, loaded with gufo model install qwen4-35b-a3b-q4.
+# One session only, on 23.12.2026 two Zammad prompts of 19K tokens at once filled the GPU memory
+# and left Gufo failing every request until restarted. Requests now wait in a queue.
+# The RAM cache is off, with UMA at 32 GiB its checkpoints filled the last GiB of GPU memory after
+# two prompts of 30K tokens even with one session, see docs/adr/0024-16-gib-uma-fuer-die-gpu-reservieren.adoc.
 
 [Unit]
 Description=Gufo with Qwen4 35B-A3B
@@ -19,7 +23,7 @@ AddDevice=/dev/kfd
 AddDevice=/dev/dri
 Ulimit=memlock=-1
 SecurityLabelDisable=true
-Exec=gufo serve --host 0.0.0.0 --port 8080 llm --model qwen4-35b-a3b-q4 --served-model-name qwen4 --think off --context 32768 --sessions 2 --speculative dflash2 --dflash-model /models/qwen4-35b-a3b-q4/Qwen4-35B-A3B-DFlash2-Q4_K_M.gguf
+Exec=gufo serve --host 0.0.0.0 --port 8080 llm --model qwen4-35b-a3b-q4 --served-model-name qwen4 --think off --context 32768 --sessions 1 --cache-ram-bytes off --speculative dflash2 --dflash-model /models/qwen4-35b-a3b-q4/Qwen4-35B-A3B-DFlash2-Q4_K_M.gguf
 
 [Service]
 Restart=on-failure

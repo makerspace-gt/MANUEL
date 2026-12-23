@@ -169,5 +169,7 @@ include::../../docs/adr/0081-sprachmodell-mit-gufo-und-qwen4-betreiben.adoc[]
 
 include::../../docs/adr/0082-checklisten-je-aktion-der-ki.adoc[]
 
+include::../../docs/adr/0083-websuche-in-open-webui-ueber-searxng.adoc[]
+
 :leveloffset: -2
 :sectnums:

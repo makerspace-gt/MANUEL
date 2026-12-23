@@ -1,0 +1,77 @@
+ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
+:zammad-src: https://github.com/zammad/zammad/blob/82bfbc21516adc3a57d85dc63e5119a9ab636618
+[[adr-0082]]
+= 0082 Eine Checkliste je Aktion der KI anhängen
+
+[horizontal]
+Status:: angenommen
+Datum:: 2026-12-23
+Beteiligte:: Michael Prange
+
+== Kontext und Problem
+
+Seit xref:0075-geraet-und-defekt-auf-klick-erkennen.adoc[ADR 75] füllt die KI in Zammad Art, Defekt, Marke, Bezeichnung, Alter und Stromversorgung, schreibt einen Lösungsansatz und übernimmt Kontaktdaten. Ein Mensch soll jede dieser Angaben prüfen. Dafür hatte die Checkliste „Repairs“ einen Punkt je Feld. Sie kam aber nur, wenn jemand das Makro „Checkliste hinzufügen“ klickte, und dann mit allen 19 Punkten, auch für Felder, die die KI gar nicht angefasst hatte. Ob die KI etwas eingetragen hat, sah man an der Checkliste nicht.
+
+== Entscheidungskriterien
+
+* Jede Angabe der KI landet als Punkt in der Checkliste, ohne dass jemand daran denken muss
+* Die Checkliste zeigt nur, was zu prüfen ist
+* Mit Bordmitteln von Zammad und als Code im Repo, siehe xref:0060-ablaeufe-des-bestehenden-zammad-als-code-uebernehmen.adoc[ADR 60]
+
+== Betrachtete Optionen
+
+* Der Agent hängt selbst eine kleine Vorlage an, als Teil seines Ergebnisses
+* Ein Trigger hängt eine Vorlage an, wenn sich ein Feld ändert
+* Die große Checkliste per Makro behalten
+
+== Entscheidung
+
+Jede Aktion der KI hängt ihre eigene kleine Vorlage an, sobald sie etwas geschrieben hat. Die große Checkliste „Repairs“ wird aufgelöst. Ihre übrigen Punkte stehen in zwei Vorlagen, die je ein Makro anhängt. Die Vorlagen und ihre Punkte stehen in {repo}/zammad/texts/checklist.de.txt[checklist.de.txt].
+
+[cols="3,5,4",options="header"]
+|===
+|Vorlage |Punkte |angehängt von
+|Aufnahme |Name, Hausordnung, Newsletter, Kontaktdaten, Fördermitgliedschaft |Makro „Checkliste Aufnahme“
+|Reparatur |Gefahren, VDE 0701/0702, Reparateur*in, Ergebnis, Abschluss |Makro „Checkliste Reparatur“
+|MANUEL Kontaktdaten |übernommene Kontaktdaten geprüft |Übernahme der Kontaktdaten, nur wenn sie etwas übernommen oder gemeldet hat
+|MANUEL Art des Geräts |Feld Art |Ticket Categorizer
+|MANUEL Defekt |Feld Defekt laut Anmeldung |Agent für den Defekt
+|MANUEL Angaben zum Gerät |Marke, Bezeichnung, Baujahr, Alter, Angabe zum Alter, Stromversorgung |Agent für die Angaben
+|MANUEL Lösungsansatz |gelesen, als hilfreich oder nicht hilfreich markiert |Agent für den Lösungsansatz
+|===
+
+Ein Agent wendet sein Ergebnis über dieselben Aktionen an wie Trigger und Makros ({zammad-src}/app/services/service/ai/agent/run.rb[run.rb], {zammad-src}/app/models/ticket/perform_changes.rb[perform_changes.rb]). Dazu gehört `checklist.add_from_template`. Die Agenten bekommen diese Aktion deshalb in ihre Abbildung, siehe {repo}/zammad/ai.rb[ai.rb] und {repo}/zammad/agents.rb[agents.rb]. Beim Categorizer mischt Zammad die Abbildung seines Typs darunter, er schreibt also weiter die Art. Die Übernahme der Kontaktdaten ist kein Agent, {repo}/zammad/contact_filter.rb[contact_filter.rb] hängt die Vorlage selbst an. Die Vorlage „Repairs“ wird zu „Aufnahme“ und behält ihre ID, das Makro „Checkliste hinzufügen“ wird zu „Checkliste Aufnahme“. Checklisten in bestehenden Tickets bleiben, wie sie sind.
+
+Aufnahmen transkribieren bekommt keine Vorlage. Das Transkript steht als Notiz im Ticket, und was daraus in Felder geht, prüfen die Vorlagen der Agenten.
+
+=== Konsequenzen
+
+* Gut, weil die Checkliste zeigt, was die KI angefasst hat, und ein Mensch jede Angabe abhakt.
+* Gut, weil der Punkt nur kommt, wenn der Agent gelaufen ist, egal ob per Makro, Trigger oder Skript.
+* Schlecht, weil ein Agent seine Vorlage auch anhängt, wenn er nichts gefunden hat. Agenten füllen nur leere Felder und überspringen leere Werte, die Aktion für die Checkliste kann Zammad davon nicht abhängig machen. Bei den Angaben zum Gerät kommen also alle sechs Punkte, auch wenn nur die Marke gesetzt wurde.
+* Schlecht, weil Zammad die Punkte noch einmal anhängt, wenn ein Agent zweimal läuft, etwa nach einem zweiten Klick. Sie lassen sich löschen.
+* Schlecht, weil das Skript für alte Tickets aus ADR 75 jetzt auch Checklisten anhängt. Vor einem Lauf über alle Tickets ist zu klären, ob das gewollt ist.
+* Die Agenten laufen nur, solange Gufo läuft, siehe xref:0081-sprachmodell-mit-gufo-und-qwen4-betreiben.adoc[ADR 81].
+
+== Vor- und Nachteile der Optionen
+
+=== Der Agent hängt die Vorlage an
+
+* Gut, weil die Vorlage genau dann kommt, wenn die KI geschrieben hat.
+* Schlecht, weil sie auch ohne Ergebnis kommt.
+
+=== Trigger auf geänderte Felder
+
+* Gut, weil er nur bei einer echten Änderung feuert.
+* Schlecht, weil auch Änderungen durch Menschen zählen und das Skript für alte Tickets Trigger abschaltet.
+
+=== Große Checkliste behalten
+
+* Gut, weil sich nichts ändert.
+* Schlecht, weil jemand an das Makro denken muss und die Liste Punkte für Felder zeigt, die niemand angefasst hat.
+
+== Quellen
+
+* {zammad-src}/app/services/service/ai/agent/run/perform/agent.rb[perform/agent.rb], die Abbildung eines Agenten
+* {zammad-src}/app/models/checklist.rb[checklist.rb], `add_from_template!` hängt an eine vorhandene Checkliste an
+* {zammad-src}/app/models/ai/agent.rb[agent.rb], `execution_action_definition` mischt die Abbildung des Typs

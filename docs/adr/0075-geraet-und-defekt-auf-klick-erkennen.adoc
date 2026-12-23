@@ -6,6 +6,7 @@ ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
 [horizontal]
 Status:: angenommen
 Datum:: 2026-12-17
+Überarbeitet:: 2026-12-23, Checklisten je Aktion statt „Repairs“ nach xref:0082-checklisten-je-aktion-der-ki.adoc[ADR 82]
 Beteiligte:: Michael Prange
 
 == Kontext und Problem
@@ -46,7 +47,7 @@ Nachtrag vom selben Abend. Nach dem ersten Versuch im echten Zammad kam ein drit
 * Unmögliche Werte, etwa eine Auswahl, die es nicht gibt, verwirft `agent_guard.rb`.
 * Stromversorgung, Gefahren und Prüfung schlägt eine feste Regel vor, siehe xref:0076-strom-gefahren-und-pruefung-aus-dem-katalog-vorschlagen.adoc[ADR 76].
 * Der Betreff folgt nach xref:0067-betreff-aus-marke-und-art-schreiben.adoc[ADR 67] automatisch aus Marke und Art.
-* Die Checkliste hat für jedes dieser Felder einen eigenen Punkt. Ein Mensch bestätigt also jede Angabe.
+* Die Checkliste hat für jedes dieser Felder einen eigenen Punkt. Ein Mensch bestätigt also jede Angabe. Seit dem 23.12.2026 hängt jeder Agent seine eigene kleine Vorlage an, siehe xref:0082-checklisten-je-aktion-der-ki.adoc[ADR 82].
 
 Nachtrag vom 18.12.2026, vor dem Repair Café am 19.12.
 

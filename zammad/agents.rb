@@ -35,9 +35,9 @@ agent.assign_attributes(
         'body'     => '#{ai_agent_result.note}<p><i>Vorschlag von MANUEL, bitte prüfen und mit den Makros als hilfreich oder nicht hilfreich markieren.</i></p>', # rubocop:disable Lint/InterpolationCheck
         'internal' => 'true',
       },
-    },
+    }.merge(checklist_mapping('solution')),
   },
-  note:              'Diagnosis and repair approach as internal note, ADR 61',
+  note:              'Diagnosis and repair approach as internal note, ADR 61, checklist ADR 82',
 )
 agent_save(agent, true)
 

@@ -164,6 +164,7 @@ include::../../docs/adr/0077-ticketfelder-in-der-ki-zusammenfassung.adoc[]
 include::../../docs/adr/0079-termin-mit-n8n-nachbereiten.adoc[]
 
 include::../../docs/adr/0080-ueber-freifunk-ins-internet.adoc[]
+include::../../docs/adr/0081-sprachmodell-mit-gufo-und-qwen4-betreiben.adoc[]
 
 :leveloffset: -2
 :sectnums:

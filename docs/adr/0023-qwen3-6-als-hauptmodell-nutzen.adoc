@@ -3,7 +3,7 @@ ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
 = 0023 qwen3.6:35b-a3b als Hauptmodell nutzen
 
 [horizontal]
-Status:: angenommen
+Status:: abgelöst durch xref:0081-sprachmodell-mit-gufo-und-qwen4-betreiben.adoc[ADR 81]
 Datum:: 2026-11-06
 Nachgetragen:: 2026-11-08
 Beteiligte:: Michael Prange

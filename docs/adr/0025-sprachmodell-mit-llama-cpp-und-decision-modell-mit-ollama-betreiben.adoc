@@ -3,7 +3,7 @@ ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
 = 0025 Das Sprachmodell mit llama.cpp und das Decision-Modell mit Ollama betreiben
 
 [horizontal]
-Status:: angenommen
+Status:: abgelöst durch xref:0081-sprachmodell-mit-gufo-und-qwen4-betreiben.adoc[ADR 81]
 Datum:: 2026-11-08
 Nachgetragen:: 2026-11-08
 Beteiligte:: Michael Prange

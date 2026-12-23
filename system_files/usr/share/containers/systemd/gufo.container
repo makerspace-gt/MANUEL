@@ -1,0 +1,30 @@
+# Gufo serves the language model of MANUEL, Qwen4 35B-A3B in Q4 with the DFlash2 drafter, over an
+# OpenAI compatible API, see docs/adr/0081-sprachmodell-mit-gufo-und-qwen4-betreiben.adoc.
+# Thinking is off by default because Zammad cannot switch it off, a request turns it on again with
+# reasoning_effort. Listens only on the Tailscale address, see docs/adr/0047-dienste-zum-testen-im-tailnet-oeffnen.adoc.
+# The model lies in /var/lib/gufo/models, loaded with gufo model install qwen4-35b-a3b-q4.
+
+[Unit]
+Description=Gufo with Qwen4 35B-A3B
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Container]
+Image=ghcr.io/gufo-org/toolboxes/gufo-runtime@sha256:c8700c98daa1d75c2b3a719f08ef2a56f827a84e43d633d6c8288b3e6d9ea7d1
+ContainerName=gufo
+PublishPort=100.124.129.122:8080:8080
+Volume=/var/lib/gufo/models:/models:ro
+Environment=GUFO_MODELS_DIR=/models
+AddDevice=/dev/kfd
+AddDevice=/dev/dri
+Ulimit=memlock=-1
+SecurityLabelDisable=true
+Exec=gufo serve --host 0.0.0.0 --port 8080 llm --model qwen4-35b-a3b-q4 --served-model-name qwen4 --think off --context 32768 --sessions 2 --speculative dflash2 --dflash-model /models/qwen4-35b-a3b-q4/Qwen4-35B-A3B-DFlash2-Q4_K_M.gguf
+
+[Service]
+Restart=on-failure
+RestartSec=30
+TimeoutStartSec=900
+
+[Install]
+WantedBy=multi-user.target default.target

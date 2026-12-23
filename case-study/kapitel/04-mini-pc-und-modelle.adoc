@@ -9,11 +9,11 @@ _Teilfrage T3. Reicht ein Mini-PC für den Betrieb und welche Modelle passen?_
 
 *Ergebnis.*
 
-* Ein Mini-PC mit 64 GB gemeinsamem Speicher reicht für Sprachmodell, Decision-Modell und Embedding-Modell. Ollama hält davon derzeit bis zu zwei gleichzeitig geladen.
+* Ein Mini-PC mit 64 GB gemeinsamem Speicher reicht für das Sprachmodell. Seit dem 23.12.2026 belegt Qwen4 in Gufo 30 der 32 GiB Grafikspeicher und bedient zwei Anfragen gleichzeitig <<adr-0081>>.
 * Ein Reparaturansatz ist in knapp 30 Sekunden fertig, eine Einordnung in Sekundenbruchteilen.
 * Im Echtbetrieb laufen auf dem Mini-PC nur die Modelle und Open WebUI, Zammad und n8n laufen auf der Helpdesk-VM. Vorher läuft eine Testumgebung auf MANUEL <<adr-0043>>. Seit dem 23.12.2026 ist sie angehalten, nur Whisper, die Prüfung der Geräteart und SearXNG laufen daraus weiter.
 ** Bis zum Umzug auf die Helpdesk-VM laufen Zammad und seit dem 21.12.2026 auch n8n auf der alten VM des Vereins. n8n ist öffentlich erreichbar, damit Zammad Webhooks schicken kann <<adr-0019>>. Die eigene Suchmaschine SearXNG läuft dagegen auf MANUEL <<adr-0035>>.
-* Geplant war das Sprachmodell mit llama.cpp. Im Echtbetrieb laufen seit dem 17.12.2026 vorerst alle Modelle mit Ollama <<adr-0025>>. In der Engine Gufo generiert Qwen4 schneller, belegt aber fast den ganzen Grafikspeicher.
+* Geplant war das Sprachmodell mit llama.cpp <<adr-0025>>. Vom 17.12.2026 an lief `qwen3.6:35b-a3b` in Ollama, seit dem 23.12.2026 läuft Qwen4 in der Engine Gufo, die mit ihrem Hilfsmodell DFlash2 fast doppelt so schnell antwortet. Ollama ist aus <<adr-0081>>.
 
 *Wichtigste Befehle.*
 
@@ -45,7 +45,7 @@ Dieses Kapitel steht noch in Stichpunkten, nur das Ergebnis am Ende ist ausformu
 * Ins Internet geht MANUEL über das WLAN `owe.KreisGT.freifunk.net` von Freifunk, weil der Anschluss des Makerspace langsam ist. Das LAN bleibt für Geräte vor Ort und als Rückfall, und aus dem Freifunk-Netz ist nichts erreichbar <<adr-0080>>.
 * Zammad nutzt KI-Agenten und füllt die Felder selbst <<adr-0018>>, die Wissensdatenbank sammelt Anleitungen <<adr-0022>>
 * n8n übernimmt nur, was außerhalb von Zammad liegt <<adr-0019>>
-* Open WebUI für Tests und später den Chat. Bis NetBird läuft, steht es im Tailnet ohne Anmeldung bereit, und Engagierte können Ollama auch mit eigenen Werkzeugen wie opencode ansprechen <<adr-0047>>. Später kommt die Anmeldung über authentik.
+* Open WebUI für Tests und später den Chat. Bis NetBird läuft, steht es im Tailnet ohne Anmeldung bereit, und Engagierte können das Sprachmodell auch mit eigenen Werkzeugen wie opencode ansprechen, seit dem 23.12.2026 in Gufo <<adr-0047>> <<adr-0081>>. Später kommt die Anmeldung über authentik.
 
 [[schichten]]
 === Die Schichten von MANUEL
@@ -57,8 +57,8 @@ Dieses Kapitel steht noch in Stichpunkten, nur das Ergebnis am Ende ist ausformu
 |Schicht |Aufgabe |Beispiel bei MANUEL
 |Hardware |rechnet |Mini-PC mit Radeon 890M und 64 GB gemeinsamem Speicher
 |Betriebssystem |startet und aktualisiert alles |eigenes Image auf Basis von uCore <<adr-0016>>
-|Inferenz |führt ein Modell aus |Ollama und llama.cpp im Container <<adr-0025>>
-|Modell |liest und schreibt Text, wählt Werte, vergleicht Bedeutung |`qwen3.6:35b-a3b`, `d3:9b`, `bge-m3`
+|Inferenz |führt ein Modell aus |Gufo im Container, Ollama in Bereitschaft <<adr-0081>>
+|Modell |liest und schreibt Text, wählt Werte, vergleicht Bedeutung |Qwen4 35B-A3B, bis 23.12.2026 `qwen3.6:35b-a3b`, dazu ruhend `d3:9b` und `bge-m3`
 |Harness |gibt dem Modell Auftrag, Kontext und Werkzeuge und prüft die Antwort |Ticket Categorizer von Zammad, Skripte in `eval/`, n8n, Hermes, Claude Code
 |Anwendung |dort arbeiten Menschen |Zammad, Open WebUI
 |===
@@ -123,8 +123,8 @@ sudo podman run -d --name llamacpp-vulkan --security-opt label=disable \
 === Engines im Vergleich
 
 * llama.cpp mit Vulkan, `-ub 1024` und MTP ist bei fast allen Modellen etwas schneller.
-* `d3:9b` läuft nur über die Decision-Funktion von Ollama, deshalb laufen beide Engines nebeneinander <<adr-0025>>.
-* Im Echtbetrieb läuft seit dem 17.12.2026 vorerst auch das Sprachmodell mit Ollama. Ein Server reicht, und Ollama wechselt die Modelle selbst <<adr-0025>>.
+* `d3:9b` läuft nur über die Decision-Funktion von Ollama, deshalb sollten beide Engines nebeneinander laufen <<adr-0025>>. Seit dem 23.12.2026 läuft `d3:9b` nicht mehr, weil das echte Zammad es nicht nutzt <<adr-0081>>.
+* Im Echtbetrieb lief vom 17.12.2026 an auch das Sprachmodell mit Ollama <<adr-0025>>. Seit dem 23.12.2026 bedient Gufo das echte Zammad allein, mit Qwen4, ausgeschaltetem Nachdenken und zwei Sitzungen mit je 32768 Tokens. Mit 65536 Tokens reichte der Grafikspeicher für zwei Anfragen nicht. `d3:9b` wird im echten Zammad nicht genutzt, die Art setzt der Categorizer mit dem Sprachmodell <<adr-0081>>.
 * Gufo ist eine Engine eigens für AMD Ryzen AI mit gemeinsamem Speicher cite:[repo-gufo-org-gufo]. Am 23.12.2026 lief darin Qwen4 in Q4 mit dem Hilfsmodell DFlash2, das mehrere Tokens vorschlägt. Es generierte 43 bis 49 Token pro Sekunde und las Prompts drei- bis viermal so schnell wie Ollama. Damit war es schneller als `qwen3.6:35b-a3b` in Ollama. Dafür belegte es 30 der 32 GiB Grafikspeicher, und `d3:9b` läuft in Gufo nicht. Die Qualität der Antworten ist dort nicht gemessen.
 
 === Modelle im Vergleich
@@ -149,9 +149,9 @@ sudo podman run -d --name llamacpp-vulkan --security-opt label=disable \
 [[architektur-ergebnis]]
 === Ergebnis
 
-Ein Mini-PC reicht für den Betrieb im Repair Café. Seit dem 17.12.2026 bedient MANUEL das echte Zammad mit `qwen3.6:35b-a3b` als Hauptmodell sowie `d3:9b` und `bge-m3`, vorerst alle in Ollama <<adr-0025>>. Das Hauptmodell generiert 37 bis 40 Token pro Sekunde, ein Reparaturansatz ist in knapp 30 Sekunden fertig, und eine Einordnung dauert Sekundenbruchteile, solange das Modell geladen ist. Die Grenze setzt der Speicher. Von 64 GB gehen 32 GiB an die GPU, Ollama hält bis zu zwei Modelle zugleich, und nach einem Wechsel dauert die erste Antwort 26 Sekunden <<adr-0024>>.
+Ein Mini-PC reicht für den Betrieb im Repair Café. Vom 17.12.2026 an bediente MANUEL das echte Zammad mit `qwen3.6:35b-a3b` in Ollama, das 36 bis 40 Token pro Sekunde generiert. Seit dem 23.12.2026 läuft Qwen4 in Gufo mit 45 bis 50 Token pro Sekunde, und eine Antwort auf einen langen Prompt kommt nach 8 statt 14 Sekunden <<adr-0081>>. Die Grenze setzt der Speicher. Von 64 GB gehen 32 GiB an die GPU, Gufo belegt davon 30 GiB und schafft so zwei Anfragen mit je 32768 Tokens Kontext <<adr-0024>>.
 
-Ein neueres Modell ist nicht von selbst besser. `qwen4:35b-a3b` war in Ollama gut 40 Prozent langsamer und im Probelauf nicht besser <<adr-0070>>, in Gufo mit DFlash2 aber schneller als das Hauptmodell. Auch die Engine entscheidet also mit. Offen sind die Qualität an einem größeren Testsatz, die Ladezeit nach einem Neustart und die Messung für k04.
+Ein neueres Modell ist nicht von selbst schneller. `qwen4:35b-a3b` war in Ollama gut 40 Prozent langsamer als `qwen3.6:35b-a3b` und im Probelauf nicht besser <<adr-0070>>, in Gufo mit DFlash2 aber schneller. Auch die Engine entscheidet also mit. Offen sind die Qualität von Qwen4 in Gufo an einem größeren Testsatz, die Ladezeit nach einem Neustart und die Messung für k04.
 
 .Zum Nachvollziehen
 ****

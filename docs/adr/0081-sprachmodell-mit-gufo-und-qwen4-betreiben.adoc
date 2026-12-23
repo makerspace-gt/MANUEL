@@ -1,0 +1,71 @@
+ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
+[[adr-0081]]
+= 0081 Das Sprachmodell mit Gufo und Qwen4 betreiben
+
+[horizontal]
+Status:: angenommen
+Datum:: 2026-12-23
+Beteiligte:: Michael Prange
+
+== Kontext und Problem
+
+Seit dem 17.12.2026 bedient MANUEL das echte Zammad mit `qwen3.6:35b-a3b` in Ollama, entgegen xref:0025-sprachmodell-mit-llama-cpp-und-decision-modell-mit-ollama-betreiben.adoc[ADR 25]. Am 23.12.2026 lief Qwen4 35B-A3B in der Engine Gufo cite:[repo-gufo-org-gufo]. Mit dem Hilfsmodell DFlash2 generierte es 45 bis 50 Token pro Sekunde und las Prompts drei- bis viermal so schnell wie Ollama. Eine Antwort auf einen Prompt mit 4096 Tokens dauerte 8 statt 14 Sekunden. Ollama war bisher auch wegen `d3:9b` gesetzt. Im echten Zammad nutzen wir `d3:9b` aber nicht, die Art des Geräts legt der Ticket Categorizer mit dem Sprachmodell fest, siehe xref:0040-mit-dem-ticket-categorizer-von-zammad-beginnen.adoc[ADR 40]. Welche Engine und welches Modell sollen Zammad bedienen?
+
+== Entscheidungskriterien
+
+* Antwortzeit in Zammad
+* Was Zammad braucht, also JSON in der Antwort und kein Nachdenken
+* Speicher für zwei Anfragen gleichzeitig
+* Aufwand und Weg zurück
+
+== Betrachtete Optionen
+
+* `qwen3.6:35b-a3b` in Ollama wie seit dem 17.12.2026
+* Qwen4 in Gufo, Ollama aus
+* Qwen4 in Gufo und Ollama nebeneinander
+
+== Entscheidung
+
+Gewählt wird Qwen4 in Gufo mit DFlash2, Ollama ist aus. Umgestellt am 23.12.2026.
+
+* Gufo läuft als Quadlet {repo}/system_files/usr/share/containers/systemd/gufo.container[gufo.container] mit dem Image auf einen Digest festgelegt. Bis das eigene Image die Datei mitbringt, liegt eine Kopie in `/etc/containers/systemd/` auf MANUEL. Das Modell liegt in `/var/lib/gufo/models`.
+* Gufo hört nur auf der Adresse im Tailnet, Port 8080, nach xref:0047-dienste-zum-testen-im-tailnet-oeffnen.adoc[ADR 47]. Das Modell heißt dort `qwen4`.
+* Das Nachdenken ist als Vorgabe aus (`--think off`), weil der Anbieter Custom OpenAI von Zammad es nicht abschalten kann. Eine Anfrage schaltet es mit `reasoning_effort` wieder ein.
+* Zwei Sitzungen mit je 32768 Tokens Kontext. Mit 65536 Tokens blieb auf der GPU kein Speicher frei, und zwei gleichzeitige Anfragen scheiterten mit Fehler 500. Mit 32768 Tokens liefen zwei Anfragen in je 1,6 Sekunden.
+* Im echten Zammad ersetzt die Verbindung „MANUEL Gufo“ mit dem Anbieter Custom OpenAI die Verbindungen „MANUEL qwen3.6“ und „MANUEL qwen4“. Sie ist Standard für Chat, für Embeddings gibt es keinen Standard. Das Skript liegt in docker-compose-server unter `roles/zammad/scripts/setup_providers.rb`. Codeblöcke um das JSON entfernt Zammad selbst.
+* Ollama ist gestoppt und maskiert, Modelle und Volume bleiben. Zurück geht es mit `systemctl unmask ollama.service`, `systemctl start ollama.service` und dem alten Skript für die Anbieter.
+
+=== Konsequenzen
+
+* Gut, weil Antworten auf lange Prompts fast doppelt so schnell kommen.
+* Gut, weil ein Server reicht, so wie bei Ollama allein.
+* Schlecht, weil die Erprobung zwei Engines hat. Der 19.12.2026 lief mit `qwen3.6:35b-a3b` in Ollama, ab dem 16.01.2027 läuft Qwen4 in Gufo. Das steht als Grenze in xref:0032-kennzahlen-der-erprobung-erheben.adoc[ADR 32].
+* Schlecht, weil die Qualität von Qwen4 nur aus dem Probelauf in Ollama nach xref:0070-aufwertung-des-datensatzes-je-modell-messen.adoc[ADR 70] bekannt ist, nicht aus Gufo.
+* Schlecht, weil `d3:9b` und `bge-m3` fehlen. Die Prüfung der Art nach xref:0068-art-des-geraets-mit-d3-pruefen.adoc[ADR 68] und Embeddings für die Wissensdatenbank gehen so nicht.
+* Schlecht, weil Open WebUI und opencode bisher Ollama nutzen und umgestellt werden müssen.
+* Offen ist, ob UMA kleiner werden sollte. `gufo diagnose` empfiehlt 512 MiB, damit Gufo den Speicher über GTT nutzt, siehe xref:0024-16-gib-uma-fuer-die-gpu-reservieren.adoc[ADR 24].
+* Gufo ist jung, gemessen haben wir Version 0.44.0. Seine eigenen Zahlen stammen von Strix Halo.
+
+== Vor- und Nachteile der Optionen
+
+=== `qwen3.6:35b-a3b` in Ollama wie seit dem 17.12.2026
+
+* Gut, weil es läuft und die Erprobung mit einer Engine bliebe.
+* Gut, weil Ollama `d3:9b` und `bge-m3` gleich mitbringt.
+* Schlecht, weil Antworten auf lange Prompts fast doppelt so lange dauern.
+
+=== Qwen4 in Gufo, Ollama aus
+
+* Gut, weil es am schnellsten ist und der ganze Grafikspeicher Gufo gehört.
+* Schlecht, weil `d3:9b` und `bge-m3` fehlen.
+
+=== Qwen4 in Gufo und Ollama nebeneinander
+
+* Gut, weil `d3:9b` und `bge-m3` bleiben.
+* Schlecht, weil Gufo 30 der 32 GiB Grafikspeicher belegt. Lädt jemand in Ollama ein großes Modell, fallen Anfragen aus.
+
+== Quellen
+
+* {repo}/docs/benchmarks.md[Benchmarks], Abschnitte Gufo und Alle Kandidaten am 23.12.2026
+* Test der Einstellungen für den Betrieb vom 23.12.2026 in {repo}/eval/results/2026-12-23-gufo-betrieb[eval/results/2026-12-23-gufo-betrieb]
+* Anbieter Custom OpenAI im {repo}/quellen/zammad/lib/ai/provider/custom_open_ai.rb[Quellcode von Zammad]

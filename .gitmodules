@@ -37,3 +37,7 @@
 	url = https://github.com/TheRestartProject/restarters.net.git
 	branch = develop
 	shallow = true
+[submodule "quellen/gufo"]
+	path = quellen/gufo
+	url = https://github.com/gufo-org/gufo.git
+	shallow = true

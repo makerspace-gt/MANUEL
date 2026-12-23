@@ -61,3 +61,9 @@ Für diese Partner gibt es keine öffentliche Liste ihrer Kategorien. Ihre Kateg
 | Fixit Clinic | Online-Formulare, Freitext | keine feste Liste |
 | Repair Connects | Plattform von Repair Together | nutzt die ORA-Gruppen direkt |
 | iFixit | nutzt die Kategorien von Restarters | siehe Restarters.net |
+
+## Engines
+
+| Ordner | Inhalt | Lizenz | Stand |
+|---|---|---|---|
+| [gufo](https://github.com/gufo-org/gufo/tree/ae2856c352bcddd938e027f8f087111ccd5c6753) | Submodul mit dem Quellcode von Gufo, flach geklont. Eine Engine für AMD Ryzen AI mit gemeinsamem Speicher, die auch Strix Point (gfx1150) unterstützt. Für den Vergleich mit Ollama und llama.cpp wichtig sind `docs/models/qwen4-35b-a3b.md`, `docs/install/host.md` und `docs/install/container.md` | MIT | Commit `ae2856c` vom 23.12.2026 |

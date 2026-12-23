@@ -388,7 +388,7 @@ git push
 
 - [ ] In der Testinstanz unter AI und Providers Ollama mit der NetBird-Adresse des Mini-PCs und qwen3.6:35b-a3b als Modell eintragen, siehe [Zammad-Doku](https://admin-docs.zammad.org/en/latest/ai/provider.html#ollama)
 - [ ] Prüfen, dass der Status des Anbieters nach der ersten Anfrage grün ist
-- [ ] bge-m3 als Embedding-Modell beim Anbieter eintragen
+- [ ] bge-m3 als Embedding-Modell beim Anbieter eintragen. Seit dem Wechsel auf Gufo am 23.12.2026 fehlt es, Zammad warnt bei den Anbietern und sucht in der Wissensdatenbank nach Wörtern. Bleibt bis zum Start der Wissensdatenbank leer, vorher `bge-m3` in Ollama nur auf der CPU und EmbeddingGemma 2 mit `gufo serve embedding` messen, siehe [ADR 81](docs/adr/0081-sprachmodell-mit-gufo-und-qwen4-betreiben.adoc)
 - [ ] Speicherverbrauch von Elasticsearch in Beszel beobachten, weil dort auch die Vektoren der semantischen Suche liegen. Die Zammad-Rolle erlaubt bisher 4 GB
 - [x] Whisper und den Dienst aus [category_check/](category_check/README.md) auf MANUEL für das echte Zammad öffnen, nur auf der Tailnet-Adresse, seit dem 17.12.2026
 - [x] Container mit Tailscale neben dem echten Zammad ausrollen und prüfen, dass es Ollama, Whisper und die Geräteart erreicht, am 17.12.2026, siehe [ADR 42](docs/adr/0042-tailscale-als-uebergang-bis-netbird-nutzen.adoc)

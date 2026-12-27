@@ -6,7 +6,7 @@ ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
 Status:: angenommen
 Datum:: 2026-12-23
 Beteiligte:: Michael Prange
-Überarbeitet:: 2026-12-23 nachmittags, eine Sitzung ohne RAM-Cache, weil der Grafikspeicher volllief. 2026-12-24, Kontext 65536 Tokens, weil opencode mit 32768 Tokens immer wieder verdichtete
+Überarbeitet:: 2026-12-23 nachmittags, eine Sitzung ohne RAM-Cache, weil der Grafikspeicher volllief. 2026-12-24, Kontext 65536 Tokens, weil opencode mit 32768 Tokens immer wieder verdichtete, und Cache auf der NVMe
 
 == Kontext und Problem
 
@@ -34,6 +34,7 @@ Gewählt wird Qwen4 in Gufo mit DFlash2, Ollama ist aus. Umgestellt am 23.12.202
 * Das Nachdenken ist als Vorgabe aus (`--think off`), weil der Anbieter Custom OpenAI von Zammad es nicht abschalten kann. Eine Anfrage schaltet es mit `reasoning_effort` wieder ein.
 * Eine Sitzung mit 65536 Tokens Kontext und ohne RAM-Cache (`--context 65536 --sessions 1 --cache-ram-bytes off`). Weitere Anfragen warten in einer Schlange.
 ** Seit dem 24.12.2026 mit 65536 Tokens. Mit 32768 Tokens beantwortete Gufo vom 23.12. 15:30 Uhr bis zum nächsten Morgen 335 Anfragen ohne Fehler, aber opencode kam mit Prompts bis 29.000 Tokens an die Grenze. Es verdichtete den Verlauf, füllte ihn wieder und verdichtete erneut, bevor es etwas erreichte. Der Wunsch war zuerst, auf Ollama mit Qwen4 zurückzugehen. Weil Ollama aber auch nur 32768 Tokens hatte, wurde stattdessen Gufo mit mehr Kontext getestet. Beim Start sind 3,2 GiB auf der GPU frei. Im Lasttest liefen zwei gleichzeitige Prompts mit je 60.000 Tokens in 56 und 111 Sekunden, danach drei kurze in je 0,5 Sekunden und ein weiterer langer, ohne Fehler.
+** Seit dem 24.12.2026 hält Gufo Zwischenstände auf der NVMe (`--cache-disk /var/lib/gufo/cache`, höchstens 8 GiB). Mit einer Sitzung verdrängten sich zwei opencode-Sitzungen gegenseitig, und jede Fortsetzung las 30.000 bis 47.000 Tokens neu ein. Eingerichtet hat das Cord in seinem Ticket 0031 direkt auf MANUEL, ins Repo kam es am 27.12.2026. Nach seiner Messung vom 24.12. von 16:29 bis 17:26 Uhr trafen 86 von 89 Anfragen den Cache, ein Wiederherstellen dauerte im Mittel 178 Millisekunden, Gufo las 87 Prozent weniger Tokens ein, und die mittlere Wartezeit sank von 100 auf 31 Sekunden. Auf der GPU blieben 2,7 GiB frei. Weil das Image von Gufo als UID 1000 läuft, legt {repo}/system_files/usr/lib/tmpfiles.d/manuel-gufo.conf[manuel-gufo.conf] das Verzeichnis mit diesem Besitzer an. Ohne das startete Gufo am 24.12. von 16:19 bis 16:29 Uhr immer wieder neu und war für Zammad nicht erreichbar.
 ** Zuerst liefen zwei Sitzungen mit je 32768 Tokens. Mit 65536 Tokens blieb auf der GPU kein Speicher frei, und zwei gleichzeitige Anfragen scheiterten mit Fehler 500. Mit 32768 Tokens liefen zwei kurze Anfragen in je 1,6 Sekunden.
 ** Nach dem Neustart von MANUEL am 23.12.2026 um 15:02 Uhr kamen aus Zammad gleich zwei Prompts mit 17.000 und 19.000 Tokens. Um 15:04 Uhr war der Grafikspeicher voll („out of memory“), danach scheiterte jede Anfrage mit „state pages not settled“, auch kurze aus Open WebUI.
 ** Mit einer Sitzung liefen zwei Prompts mit je 30.500 Tokens nacheinander durch. Die Zwischenstände des RAM-Cache füllten aber das letzte GiB auf der GPU, und die nächste Anfrage scheiterte mit „state memory exhausted“.

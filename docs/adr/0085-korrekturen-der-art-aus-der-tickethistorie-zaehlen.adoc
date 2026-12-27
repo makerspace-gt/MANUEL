@@ -6,6 +6,7 @@ ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
 Status:: angenommen
 Datum:: 2026-12-27
 Beteiligte:: Michael Prange
+Überarbeitet:: 2026-12-27 abends, eigener Workflow mit festem Satz nach ADR 86, auch für die Details
 
 == Kontext und Problem
 
@@ -38,6 +39,8 @@ Die Zahlen erscheinen an zwei Stellen:
 * *Für die Erprobung.* {repo}/zammad/export_tickets.py[export_tickets.py] speichert die Historie mit. {repo}/eval/indicators/indicators.py[indicators.py] zählt richtig, korrigiert und nachgetragen je Termin. Es schreibt außerdem eine Tabelle je Eintrag des Katalogs mit Geräten, Erfolgsquote, richtig, falsch positiv und falsch negativ. Die Tabelle hält nur Summen.
 
 Eine Übersicht je Art und Seiten in der Wissensdatenbank für markante Defekte folgen später, wenn genug Tickets gezählt sind.
+
+Nachtrag vom 27.12.2026 abends. Gezählt wird nicht in der Notiz von „Termin nachbereiten“, sondern in einem eigenen Workflow mit eingefrorenem Satz Tickets, siehe xref:0086-satz-tickets-je-auswertung-einfrieren.adoc[ADR 86]. Er zählt neben der Art auch Marke, Bezeichnung, Baujahr, Alter und Stromversorgung. Als Wert der KI gilt auch, was n8n aus der Websuche nach xref:0087-art-nach-den-details-bestimmen-und-details-per-websuche-ergaenzen.adoc[ADR 87] einträgt, getrennt ausgewiesen.
 
 === Konsequenzen
 

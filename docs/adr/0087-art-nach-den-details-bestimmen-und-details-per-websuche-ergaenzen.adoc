@@ -1,0 +1,69 @@
+ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
+[[adr-0087]]
+= 0087 Die Art nach den Details bestimmen und die Details per Websuche ergänzen
+
+[horizontal]
+Status:: angenommen
+Datum:: 2026-12-27
+Beteiligte:: Michael Prange
+
+== Kontext und Problem
+
+Seit xref:0075-geraet-und-defekt-auf-klick-erkennen.adoc[ADR 75] startet ein Makro drei Agenten gleichzeitig, für die Art, den Defekt und die Details. Der Categorizer sieht nur Titel und Nachrichten, nicht Marke und Bezeichnung. Der Agent für die Details übernimmt nur, was der Gast schreibt, und lässt das Baujahr meist leer. Bei bekannten Modellen stehen Art, Stromversorgung und das Jahr der Markteinführung aber im Netz. Die Agenten in Zammad 7.3.1 haben kein Werkzeug für eine Websuche. Wie bekommen Art und Details mehr Grundlage?
+
+== Entscheidungskriterien
+
+* Nach außen gehen nur Marke und Bezeichnung, nach xref:0048-keine-personenbezogenen-daten-nach-aussen-geben.adoc[ADR 48]
+* Kein Wert eines Menschen wird überschrieben
+* Jeder Wert aus dem Netz hat eine Quelle
+* Die Wirkung ist nach xref:0086-satz-tickets-je-auswertung-einfrieren.adoc[ADR 86] getrennt messbar
+
+== Betrachtete Optionen
+
+* Alles wie bisher
+* Erst die Details, dann die Art, nur in Zammad
+* Dazu eine Websuche über n8n und SearXNG bei jedem Ticket mit Marke und Bezeichnung
+
+== Entscheidung
+
+* *Reihenfolge.* Makro und Trigger starten zuerst die Agenten für Details und Defekt. Danach startet ein Trigger den Categorizer, solange die Art leer ist. Der Categorizer bekommt Titel, Marke, Bezeichnung und die Nachrichten. Problem as reported kommt vorerst nicht dazu.
+* *Websuche.* Sind Marke und Bezeichnung gesetzt, auch von Hand, sucht n8n einmal je Ticket in SearXNG nach genau diesen beiden Angaben, ohne Bestätigung durch einen Menschen. Gufo liest aus den Treffern Art, Stromversorgung, Jahr der Markteinführung und die Schreibweise der Marke, jeweils mit Quelle.
+* *Was n8n schreibt.*
+** Die Art, wenn sie leer ist und der Eintrag zur Auswahl des Categorizer gehört.
+** Die Stromversorgung, wenn sie leer ist.
+** Das Alter, wenn Alter und Baujahr leer sind. Ein Modell wird oft jahrelang verkauft. Das Alter ist deshalb das aktuelle Jahr minus die Markteinführung, mit der Angabe „mindestens“. Das Baujahr bleibt leer.
+** Die Marke, wenn die Treffer eindeutig sind und nur die Schreibweise abweicht. Nur hier wird ein vorhandener Wert ersetzt.
+* *Notiz.* Eine interne Notiz vergleicht immer die Werte im Ticket mit denen aus dem Netz und nennt die Quellen. Ein Eintrag in der Checkliste nach xref:0082-checklisten-je-aktion-der-ki.adoc[ADR 82] verlangt die Prüfung.
+* *Erneuter Lauf.* Vor jedem Rollout einer Änderung laufen die Agenten lokal auf dem eingefrorenen Satz nach ADR 86. Der Vergleich der Summen entscheidet.
+
+xref:0035-anleitungen-ueber-eine-eigene-suche-finden.adoc[ADR 35] verlangte bisher die Bestätigung von Marke und Modell durch einen Menschen. Für diese Suche entfällt sie, weil die Anfrage auch ohne Bestätigung keine Person beschreibt.
+
+=== Konsequenzen
+
+* Gut, weil die Art aus Marke und Bezeichnung oft eindeutiger folgt als aus dem Text des Gastes.
+* Gut, weil das Alter auch bei Gästen ohne Angabe eine untere Grenze bekommt.
+* Schlecht, weil eine falsch erkannte Marke oder Bezeichnung eine falsche Suche auslöst. Die Notiz mit Quellen macht das sichtbar.
+* Schlecht, weil Inhalte fremder Seiten in den Prompt gelangen. Gufo darf deshalb nur Werte aus festen Listen und Zahlen liefern, n8n prüft sie vor dem Schreiben.
+* Schlecht, weil jede Suche Gufo belegt, das nur eine Sitzung hat, siehe xref:0081-sprachmodell-mit-gufo-und-qwen4-betreiben.adoc[ADR 81].
+
+== Vor- und Nachteile der Optionen
+
+=== Alles wie bisher
+
+* Gut, weil nichts zu tun ist.
+* Schlecht, weil Art und Alter oft leer oder ungenau bleiben.
+
+=== Nur die Reihenfolge
+
+* Gut, weil sie ohne Dienst außerhalb von Zammad auskommt.
+* Schlecht, weil das Wissen über bekannte Modelle ungenutzt bleibt.
+
+=== Reihenfolge und Websuche
+
+* Gut, weil beides zusammen die meisten Felder füllt.
+* Schlecht, weil n8n, SearXNG und Gufo zugleich laufen müssen.
+
+== Quellen
+
+* https://github.com/zammad/zammad/tree/4da8472dda2ec0fc509b9be51b7c2981b09c3e9b/app/services/service/ai/tool[Werkzeuge der KI in Zammad 7.3.1], Suchen nur in Zammad, keine Websuche
+* https://github.com/zammad/zammad/blob/4da8472dda2ec0fc509b9be51b7c2981b09c3e9b/app/models/ai/agent/type.rb[Standard für den Kontext eines Agenten in Zammad 7.3.1], nur Titel und Nachrichten

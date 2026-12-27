@@ -419,10 +419,14 @@ git push
 - [ ] Im echten Zammad dem vorhandenen Agenten Gast den Login `guest` geben, bevor `zammad/setup.rb` läuft, sonst legt die Einrichtung einen zweiten an. Wer repariert hat, ist der Owner, bei Reparaturen durch den Gast selbst der Agent Gast, siehe [ADR 32](docs/adr/0032-kennzahlen-der-erprobung-erheben.adoc)
 - [ ] KI-Rückmeldung von Zammad an den KI-Agenten prüfen und den Export unter KI, Feedback & Logs testen. Die Doku nennt sie nur für KI-Funktionen wie den Schreibassistenten, davon hängt Kennzahl 3 ab, siehe [ADR 32](docs/adr/0032-kennzahlen-der-erprobung-erheben.adoc)
 - [ ] Auswahl des Categorizer um die C-Einträge erweitern, die in unseren Tickets vorkommen, mit einem täglichen Job im Scheduler von Zammad, und ins echte Zammad bringen, siehe [ADR 84](docs/adr/0084-auswahl-des-categorizer-um-genutzte-eintraege-erweitern.adoc)
-- [ ] Korrekturen der Art aus der Tickethistorie zählen, siehe [ADR 85](docs/adr/0085-korrekturen-der-art-aus-der-tickethistorie-zaehlen.adoc)
-  - [ ] Workflow „Termin nachbereiten“ in n8n listet die Korrekturen des Termins in seiner Notiz
-  - [ ] `zammad/export_tickets.py` speichert die Historie, `eval/indicators/indicators.py` zählt richtig, korrigiert und nachgetragen je Termin
-  - [ ] Tabelle je Eintrag des Katalogs mit Geräten, Erfolgsquote, richtig, falsch positiv und falsch negativ
+- [ ] KI-Felder aus der Tickethistorie zählen, siehe [ADR 85](docs/adr/0085-korrekturen-der-art-aus-der-tickethistorie-zaehlen.adoc) und [ADR 86](docs/adr/0086-satz-tickets-je-auswertung-einfrieren.adoc)
+  - [ ] Workflow `n8n/workflows/evaluation.json` mit eingefrorenem Satz, die letzten 34 Geräte aus Repairs bis zum Stichtag, Makro „KI-Felder auswerten“ am Statistik-Ticket
+  - [ ] Je Lauf Kontrolltabelle als xlsx und tsv und Summen je Kategorie und Feld auf unseven, Abholen per `scp`
+  - [ ] Mount für die Dateien in `roles/n8n` von docker-compose-server
+  - [ ] Erfolgsquote je Kategorie in die Summen aufnehmen
+- [ ] Art erst nach den Details bestimmen, Categorizer mit Marke und Bezeichnung im Kontext, siehe [ADR 87](docs/adr/0087-art-nach-den-details-bestimmen-und-details-per-websuche-ergaenzen.adoc)
+- [ ] Websuche in n8n für Art, Alter, Stromversorgung und Schreibweise der Marke, `n8n/workflows/web_details.json`, siehe ADR 87
+- [ ] Erneuter Lauf der Agenten am eingefrorenen Satz mit `eval/categorizer/vorabtest.py`, vor jedem Rollout
   - [ ] Später eine Übersicht je Art und Seiten in der Wissensdatenbank für markante Defekte
 - [ ] Die Korrekturen aus der Prüfung vom 27.12.2026 ins echte Zammad übernehmen, sonst zählen sie nicht in der Historie
 

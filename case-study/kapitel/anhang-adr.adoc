@@ -175,5 +175,9 @@ include::../../docs/adr/0084-auswahl-des-categorizer-um-genutzte-eintraege-erwei
 
 include::../../docs/adr/0085-korrekturen-der-art-aus-der-tickethistorie-zaehlen.adoc[]
 
+include::../../docs/adr/0086-satz-tickets-je-auswertung-einfrieren.adoc[]
+
+include::../../docs/adr/0087-art-nach-den-details-bestimmen-und-details-per-websuche-ergaenzen.adoc[]
+
 :leveloffset: -2
 :sectnums:

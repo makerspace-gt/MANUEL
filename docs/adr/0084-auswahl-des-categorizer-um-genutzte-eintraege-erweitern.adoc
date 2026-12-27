@@ -1,0 +1,68 @@
+ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
+[[adr-0084]]
+= 0084 Die Auswahl des Categorizer um genutzte Einträge erweitern
+
+[horizontal]
+Status:: angenommen
+Datum:: 2026-12-27
+Beteiligte:: Michael Prange
+
+== Kontext und Problem
+
+Der Ticket Categorizer bietet seit dem Start nur die A- und B-Einträge des Katalogs an, 347 von 1.053, siehe xref:0040-mit-dem-ticket-categorizer-von-zammad-beginnen.adoc[ADR 40]. Die Klassen stammen aus der Häufigkeit in den deutschen Open Repair Data, nicht aus unseren eigenen Tickets. Am 27.12.2026 prüfte Michael Prange die Art von Tickets aus einem Export von Zammad mit {repo}/eval/categorizer/review_sheet.py[review_sheet.py]. Bei einem Teil der Korrekturen ist die richtige Art ein C-Eintrag, etwa Zwitscherbox, Epilierer oder Kerze elektrisch. Solche Einträge kann der Categorizer gar nicht wählen. Welche Einträge soll er anbieten?
+
+== Entscheidungskriterien
+
+* Jede Art, die bei uns vorkommt, ist für den Categorizer wählbar
+* Der Prompt bleibt kurz, weil Gufo nur eine Sitzung hat, siehe xref:0081-sprachmodell-mit-gufo-und-qwen4-betreiben.adoc[ADR 81]
+* Keine Pflege von Hand nach jedem Termin
+* Der Katalog bleibt geprüft, neue Einträge entstehen nur in der Durchsicht nach xref:0055-katalog-in-bloecken-durchsehen.adoc[ADR 55]
+
+== Betrachtete Optionen
+
+* A und B wie bisher
+* Der ganze Katalog mit 1.053 Einträgen
+* A und B plus jeder C-Eintrag, der in unseren Tickets vorkommt, ergänzt nach jedem Termin
+* Fehlende Geräte nach jedem Termin als neue Einträge in den Katalog schreiben
+
+== Entscheidung
+
+Der Categorizer bietet die A- und B-Einträge an und dazu jeden C-Eintrag, der in einem Ticket schon als Art steht. Die Einrichtung in {repo}/zammad/ai.rb[ai.rb] nimmt diese Einträge auf. Ein Job im Scheduler von Zammad prüft einmal am Tag, ob seitdem weitere C-Einträge vergeben wurden, und nimmt sie in die Auswahl auf. Nach jedem Repair Café sind damit alle Arten wählbar, die Menschen dort vergeben haben.
+
+* Ein Eintrag fällt nie aus der Auswahl heraus, auch wenn das Ticket gelöscht wird.
+* Der Katalog wird dabei nicht erweitert. Geräte ohne passenden Eintrag, etwa eine French Press, bleiben Sache der Durchsicht nach ADR 55.
+* Die Auswahl wächst während der Erprobung. Die Zählung nach xref:0085-korrekturen-der-art-aus-der-tickethistorie-zaehlen.adoc[ADR 85] nennt deshalb, ab wann ein Eintrag wählbar war.
+
+=== Konsequenzen
+
+* Gut, weil der Categorizer seltene Geräte unseres Repair Café lernt, ohne dass jemand die Liste pflegt.
+* Gut, weil der Prompt nur langsam wächst. A und B brauchen grob 10.000 Tokens, der ganze Katalog bräuchte etwa 16.000.
+* Schlecht, weil eine falsch vergebene C-Art ebenfalls in die Auswahl kommt. Die Korrektur nach ADR 85 macht solche Fälle sichtbar.
+* Schlecht, weil die Zahlen vor und nach einer Erweiterung nicht ganz vergleichbar sind.
+
+== Vor- und Nachteile der Optionen
+
+=== A und B wie bisher
+
+* Gut, weil nichts zu tun ist.
+* Schlecht, weil seltene Arten unseres Repair Café für den Categorizer unerreichbar bleiben.
+
+=== Der ganze Katalog
+
+* Gut, weil jede Art wählbar ist und keine Regel nötig ist.
+* Schlecht, weil der Prompt um gut die Hälfte länger wird und viele Einträge nie vorkommen. Das kann die Wahl unsicherer machen, ohne Vorabtest weiß das niemand.
+
+=== A, B und genutzte C-Einträge
+
+* Gut, weil die Auswahl unseren Tickets folgt.
+* Schlecht, weil ein neuer Job in Zammad dazukommt.
+
+=== Fehlende Geräte in den Katalog schreiben
+
+* Gut, weil auch Geräte ohne Eintrag wählbar würden.
+* Schlecht, weil ORA-Gruppe, Restarters-Kategorie und Formular-ID dann ungeprüft wären.
+
+== Quellen
+
+* Prüfung der Art am 27.12.2026, Tabelle nur lokal, weil Titel und Defekt Freitext aus echten Tickets enthalten
+* {repo}/eval/categorizer/abc.tsv[abc.tsv], ABC-Klassen der Einträge

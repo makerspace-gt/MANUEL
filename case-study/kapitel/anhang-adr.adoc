@@ -171,5 +171,9 @@ include::../../docs/adr/0082-checklisten-je-aktion-der-ki.adoc[]
 
 include::../../docs/adr/0083-websuche-in-open-webui-ueber-searxng.adoc[]
 
+include::../../docs/adr/0084-auswahl-des-categorizer-um-genutzte-eintraege-erweitern.adoc[]
+
+include::../../docs/adr/0085-korrekturen-der-art-aus-der-tickethistorie-zaehlen.adoc[]
+
 :leveloffset: -2
 :sectnums:

@@ -1,0 +1,70 @@
+ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
+[[adr-0085]]
+= 0085 Korrekturen der Art aus der Tickethistorie zählen
+
+[horizontal]
+Status:: angenommen
+Datum:: 2026-12-27
+Beteiligte:: Michael Prange
+
+== Kontext und Problem
+
+Nach xref:0040-mit-dem-ticket-categorizer-von-zammad-beginnen.adoc[ADR 40] entscheidet das Team nach dem 19.12.2026 und dem 16.01.2027, ob der Categorizer bleibt. Die Grenze liegt bei 5 Prozent falscher Einträge. Die Tags `category-differs` von `d3:9b` gibt es im echten Zammad noch nicht, und wie ohne sie gezählt wird, war offen. Die Prüfung vom 27.12.2026 zeigte zudem, dass eine Tabelle zwar falsche Arten findet, aber nicht sagt, ob ein Mensch oder der Categorizer die Art gesetzt hat. Wo und wie werden Korrekturen der Art gezählt, und wie erfahren wir, wie sicher der Categorizer je Eintrag ist?
+
+== Entscheidungskriterien
+
+* Zählt ohne zusätzliche Arbeit am Termin
+* Unterscheidet Werte des Categorizer von Werten der Menschen
+* Zeigt je Eintrag des Katalogs, wie oft er richtig, falsch oder gar nicht gewählt wurde
+* Keine personenbezogenen Daten in Repo und Fallstudie, nach xref:0002-echte-ticketdaten-nur-lokal-auswerten.adoc[ADR 2]
+
+== Betrachtete Optionen
+
+* Tabelle wie am 27.12. nach jedem Termin von Hand prüfen
+* Tags `category-differs` von `d3:9b` abwarten
+* Die Historie der Tickets in Zammad auswerten
+
+== Entscheidung
+
+Gezählt wird aus der Historie der Tickets. Zammad vermerkt dort jede Änderung der Art. Ändert ein Agent sie, steht er mit Typ `AI::Agent` und Namen als Quelle dabei, sonst die Person. Die REST-API gibt die Historie unter `/api/v1/ticket_history/:id` aus.
+
+* *Richtig.* Der Categorizer setzte die Art, und sie stand am Ende noch so.
+* *Korrigiert.* Ein Mensch änderte die Art, die der Categorizer gesetzt hatte. Für den gesetzten Eintrag ist das falsch positiv, für den richtigen falsch negativ.
+* *Nachgetragen.* Der Categorizer ließ das Feld leer, ein Mensch trug die Art ein. Für diesen Eintrag ist das falsch negativ.
+
+Die Zahlen erscheinen an zwei Stellen:
+
+* *Je Termin.* Der Workflow „Repair Café: Termin nachbereiten“ in n8n liest die Historie der Geräte des Termins und schreibt die Korrekturen mit Ticketnummer, alter und neuer Art in seine Notiz am Statistik-Ticket.
+* *Für die Erprobung.* {repo}/zammad/export_tickets.py[export_tickets.py] speichert die Historie mit. {repo}/eval/indicators/indicators.py[indicators.py] zählt richtig, korrigiert und nachgetragen je Termin. Es schreibt außerdem eine Tabelle je Eintrag des Katalogs mit Geräten, Erfolgsquote, richtig, falsch positiv und falsch negativ. Die Tabelle hält nur Summen.
+
+Eine Übersicht je Art und Seiten in der Wissensdatenbank für markante Defekte folgen später, wenn genug Tickets gezählt sind.
+
+=== Konsequenzen
+
+* Gut, weil die offene Frage aus ADR 40 beantwortet ist, wie ohne `category-differs` gezählt wird.
+* Gut, weil die Tabelle je Eintrag zeigt, wo der Categorizer unsicher ist und wo die Auswahl nach xref:0084-auswahl-des-categorizer-um-genutzte-eintraege-erweitern.adoc[ADR 84] gewachsen ist.
+* Gut, weil Anzahl und Erfolgsquote je Art auch für Reparaturansätze und die Wissensdatenbank taugen.
+* Schlecht, weil eine Art, die ein Mensch erst nach dem Termin ändert, erst beim nächsten Lauf zählt.
+* Schlecht, weil n8n je Gerät des Termins eine Anfrage mehr an Zammad schickt.
+
+== Vor- und Nachteile der Optionen
+
+=== Tabelle von Hand
+
+* Gut, weil ein Mensch jede Art bewusst prüft.
+* Schlecht, weil es nach jedem Termin Arbeit macht und nicht zeigt, wer die Art gesetzt hat.
+
+=== Tags von `d3:9b`
+
+* Gut, weil sie schon geplant sind, siehe xref:0068-art-des-geraets-mit-d3-pruefen.adoc[ADR 68].
+* Schlecht, weil sie nur Abweichungen zwischen zwei Modellen zeigen, nicht die Korrektur durch einen Menschen.
+
+=== Historie
+
+* Gut, weil Zammad sie ohnehin führt und sie Agenten und Menschen trennt.
+* Schlecht, weil der Export dafür eine Anfrage je Ticket mehr braucht.
+
+== Quellen
+
+* https://github.com/zammad/zammad/blob/3b0c2ed25738922dd1651c81cd9bee815b4cd6e8/app/models/history.rb[History im Quellcode von Zammad], Felder der Historie mit `sourceable_type`, Stand Commit `3b0c2ed`
+* https://github.com/zammad/zammad/blob/3b0c2ed25738922dd1651c81cd9bee815b4cd6e8/app/controllers/tickets_controller.rb[Route `ticket_history`], Stand Commit `3b0c2ed`

@@ -101,6 +101,8 @@ image::../../docs/grafiken/einordnung-verfahren-hell.svg[Trefferquote der Verfah
 * Ein Teil der Fehler ist harmlos für die Meldung an die ORA. Bei A und B landen 64 Einträge in der richtigen Gruppe, oft als Sammelbegriff wie Kaffeemaschine statt Vollautomat. Ohne sie bleiben 7,7 Prozent, also immer noch über der Grenze.
 * Ohne Rückfrage fehlt der Weg, unsichere Fälle abzufangen. Der gemessene Weg mit `d3:9b` liegt bei 1,8 Prozent falscher Einträge.
 * Damit ist der Umstieg nach <<adr-0040>> fällig. Wann und wie, entscheidet das Team. Alle Zahlen stehen in Schritt 17 von {repo}/docs/einordnung.md[docs/einordnung.md].
+* Am 27.12.2026 prüfte Michael Prange die Art von Tickets aus dem echten Zammad in einer Tabelle von {repo}/eval/categorizer/review_sheet.py[review_sheet.py]. Bei einem Teil der Korrekturen war die richtige Art ein C-Eintrag, den der Categorizer gar nicht wählen konnte. Die Zahlen folgen nach weiteren Prüfungen.
+* Die Liste wächst deshalb seitdem um jeden C-Eintrag, der in unseren Tickets vorkommt <<adr-0084>>. Gezählt wird aus der Historie der Tickets, die Änderungen durch den Categorizer von denen der Menschen trennt <<adr-0085>>. Daraus entsteht je Eintrag des Katalogs, wie oft der Categorizer richtig, falsch positiv oder falsch negativ lag, zusammen mit Anzahl und Erfolgsquote der Reparaturen.
 
 === Wirkung der Aufbereitung
 

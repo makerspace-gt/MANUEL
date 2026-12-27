@@ -420,7 +420,7 @@ git push
 - [ ] KI-Rückmeldung von Zammad an den KI-Agenten prüfen und den Export unter KI, Feedback & Logs testen. Die Doku nennt sie nur für KI-Funktionen wie den Schreibassistenten, davon hängt Kennzahl 3 ab, siehe [ADR 32](docs/adr/0032-kennzahlen-der-erprobung-erheben.adoc)
 - [ ] Auswahl des Categorizer um die C-Einträge erweitern, die in unseren Tickets vorkommen, mit einem täglichen Job im Scheduler von Zammad, und ins echte Zammad bringen, siehe [ADR 84](docs/adr/0084-auswahl-des-categorizer-um-genutzte-eintraege-erweitern.adoc)
 - [ ] KI-Felder aus der Tickethistorie zählen, siehe [ADR 85](docs/adr/0085-korrekturen-der-art-aus-der-tickethistorie-zaehlen.adoc) und [ADR 86](docs/adr/0086-satz-tickets-je-auswertung-einfrieren.adoc)
-  - [ ] Workflow `n8n/workflows/evaluation.json` mit eingefrorenem Satz, die letzten 34 Geräte aus Repairs bis zum Stichtag, Makro „KI-Felder auswerten“ am Statistik-Ticket
+  - [ ] Workflow `n8n/workflows/evaluation.json` mit eingefrorenem Satz, alle Geräte aus Repairs mit dem Tag des Termins, ab `2024-01` Termin für Termin vorwärts, Makro „KI-Felder auswerten“ am Statistik-Ticket
   - [ ] Je Lauf Kontrolltabelle als xlsx und tsv und Summen je Kategorie und Feld auf unseven, Abholen per `scp`
   - [ ] Mount für die Dateien in `roles/n8n` von docker-compose-server
   - [ ] Erfolgsquote je Kategorie in die Summen aufnehmen

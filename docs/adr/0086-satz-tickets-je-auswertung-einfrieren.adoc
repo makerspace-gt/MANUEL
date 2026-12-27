@@ -6,6 +6,7 @@ ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
 Status:: angenommen
 Datum:: 2026-12-27
 Beteiligte:: Michael Prange
+Überarbeitet:: 2026-12-27 nachts, Satz je Termin nach dessen Tag statt der letzten n Geräte
 
 == Kontext und Problem
 
@@ -14,7 +15,7 @@ Die KI-Agenten in Zammad füllen Art, Marke, Bezeichnung, Baujahr, Alter und Str
 == Entscheidungskriterien
 
 * Derselbe Satz bei jedem Lauf, auch nach Änderungen in Zammad
-* Der Satz kann wachsen, ohne dass vorhandene Tickets herausfallen
+* Alte Termine zuerst, damit ihre Geräte für die Nachmeldung an Restarters berichtigt vorliegen
 * Kontrolle ohne zweite Liste neben Zammad
 * Eine Tabelle zum Arbeiten nach jedem Lauf
 * Keine personenbezogenen Daten im Repo, nach xref:0002-echte-ticketdaten-nur-lokal-auswerten.adoc[ADR 2]
@@ -24,12 +25,13 @@ Die KI-Agenten in Zammad füllen Art, Marke, Bezeichnung, Baujahr, Alter und Str
 * Export von Hand mit {repo}/eval/categorizer/review_sheet.py[review_sheet.py] wie am 27.12.
 * Zeitraum der Schließzeit von und bis
 * Die letzten n geschlossenen Tickets bis zu einem Stichtag, eingefroren beim ersten Lauf
+* Alle Geräte mit dem Tag eines Termins, eingefroren beim ersten Lauf
 
 == Entscheidung
 
 Ein Workflow in n8n, „Repair Café: KI-Felder auswerten“, holt den Satz über die API von Zammad.
 
-* *Satz.* Es sind die letzten n Tickets der Gruppe Repairs nach Schließzeit bis zu einem Stichtag. Repairs::Requests und Repairs::Events zählen nicht. Zum Start ist n gleich 34, der Schnitt an Geräten je Monat im Jahr 2026. Der erste Lauf speichert die IDs in dieser Reihenfolge. Spätere Läufe nutzen genau diese IDs. Ein größeres n hängt nur ältere Tickets an.
+* *Satz.* Es sind alle Tickets der Gruppe Repairs mit dem Tag des Termins, den auch das Statistik-Ticket trägt. Alte Termine tragen den Monat wie `2024-01`, neuere den Tag wie `2026-12-19`, siehe xref:0062-datums-tags-und-monatsuebersichten-automatisch-pflegen.adoc[ADR 62]. Repairs::Requests und Repairs::Events zählen nicht. Der erste Lauf speichert die IDs nach Ticketnummer. Spätere Läufe nutzen genau diese IDs, auch wenn ein Ticket den Tag verliert oder die Gruppe wechselt. Begonnen wird mit `2024-01`, danach geht es Termin für Termin vorwärts.
 * *Kontrolle.* Ein Mensch korrigiert die Felder direkt im Ticket. Die Historie von Zammad trennt Änderungen durch Agenten, Quelle `AI::Agent`, und durch den Benutzer `n8n` von denen der Menschen, siehe xref:0085-korrekturen-der-art-aus-der-tickethistorie-zaehlen.adoc[ADR 85].
 * *Zählung.* Je Feld und bei der Art je Eintrag des Katalogs. Steht der Wert der KI noch, ist er richtig. Hat ein Mensch ihn geändert, zählt der Wert der KI als falsch positiv und der des Menschen als falsch negativ. War das Feld leer und ein Mensch trug etwas ein, zählt das als falsch negativ und wird als nachgetragen getrennt ausgewiesen. Agenten in Zammad und die Websuche nach xref:0087-art-nach-den-details-bestimmen-und-details-per-websuche-ergaenzen.adoc[ADR 87] stehen getrennt.
 * *Dateien.* Jeder Lauf schreibt auf unseven eine Kontrolltabelle als xlsx und tsv, eine Tabelle der Summen und den Stand der Tickets mit Historie für einen erneuten Lauf der Agenten. Sie bleiben dort und werden per `scp` abgeholt. Ins Repo kommen sie nicht.
@@ -40,7 +42,9 @@ Ein Workflow in n8n, „Repair Café: KI-Felder auswerten“, holt den Satz übe
 
 * Gut, weil jede Änderung an den Agenten am selben Satz messbar ist.
 * Gut, weil die Kontrolle in Zammad zugleich die Daten berichtigt, die an Restarters gehen.
-* Schlecht, weil der Satz mit 34 Geräten klein ist und einzelne Fehler stark ins Gewicht fallen. n wächst deshalb mit jedem Termin.
+* Gut, weil die alten Termine danach berichtigt für die Nachmeldung an Restarters bereitstehen.
+* Schlecht, weil ein Satz je Termin mit 20 bis 35 Geräten klein ist und einzelne Fehler stark ins Gewicht fallen. Aussagen über eine Art brauchen die Summen mehrerer Termine.
+* Schlecht, weil alte Tickets vor den Agenten entstanden. Dort zählen fast nur nachgetragene Werte, die zeigen, was fehlt, aber nicht, wie gut die Agenten sind.
 * Schlecht, weil die Dateien auf unseven liegen und erst geholt werden müssen.
 
 == Vor- und Nachteile der Optionen
@@ -58,4 +62,13 @@ Ein Workflow in n8n, „Repair Café: KI-Felder auswerten“, holt den Satz übe
 === Die letzten n bis zu einem Stichtag
 
 * Gut, weil der Satz fest bleibt und trotzdem wachsen kann.
+* Schlecht, weil ein Satz über mehrere Termine nicht zur Nachbereitung eines Termins passt.
 * Schlecht, weil eine Datei den Satz festhält, die nicht verloren gehen darf.
+
+=== Alle Geräte mit dem Tag eines Termins
+
+* Gut, weil jeder Termin einen eigenen Satz hat, der zur Nachbereitung und zur Nachmeldung passt.
+* Gut, weil der Tag schon an jedem Gerät steht.
+* Schlecht, weil eine Datei je Termin den Satz festhält, die nicht verloren gehen darf.
+
+Nachtrag vom 27.12.2026 nachts. Zuerst galten die letzten 34 Geräte bis zu einem Stichtag, so viele wie im Schnitt je Monat 2026. Noch vor dem ersten Lauf entschied Michael Prange, mit den alten Terminen ab `2024-01` zu beginnen, damit ihre Geräte zuerst im Format für die Nachmeldung vorliegen, und sich dann Termin für Termin vorzuarbeiten.

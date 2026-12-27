@@ -10,7 +10,7 @@ Beteiligte:: Michael Prange
 
 == Kontext und Problem
 
-Wir wollen bei der Open Repair Alliance anfragen, ob wir als eigener Datenpartner direkt im Format von ORDS liefern können. Dafür erzeugt {repo}/eval/ora/ords_export.R[ords_export.R] aus den Tickets eine CSV mit den 14 Spalten der Open Repair Data, eine Zeile je Reparaturversuch. Der Standard nennt Daten konform, wenn sie unter anderem wie vereinbart lizenziert und öffentlich herunterladbar sind https://github.com/openrepair/datastandard/blob/c1a1f2979937a3a481782d3afbde1b62f9b24b58/standard.rst#L622-L635[(Standard, Zeile 622 bis 635)]. Nach xref:0002-echte-ticketdaten-nur-lokal-auswerten.adoc[ADR 2] kommen aus echten Tickets bisher nur Summen in öffentliche Repos. Dürfen wir die Zeilen je Reparatur veröffentlichen, und wo?
+Wir wollen bei der Open Repair Alliance anfragen, ob wir als eigener Datenpartner direkt im Format von ORDS liefern können. Dafür erzeugt {repo}/eval/ora/ords_export.R[ords_export.R] aus den Tickets eine CSV mit den 14 Spalten der Open Repair Data, eine Zeile je Reparaturversuch. Der Standard nennt Daten konform, wenn sie unter anderem wie vereinbart lizenziert und öffentlich herunterladbar sind https://github.com/openrepair/datastandard/blob/c1a1f2979937a3a481782d3afbde1b62f9b24b58/standard.rst?plain=1#L622-L635[(Standard, Zeile 622 bis 635)]. Nach xref:0002-echte-ticketdaten-nur-lokal-auswerten.adoc[ADR 2] kommen aus echten Tickets bisher nur Summen in öffentliche Repos. Dürfen wir die Zeilen je Reparatur veröffentlichen, und wo?
 
 == Entscheidungskriterien
 
@@ -78,6 +78,6 @@ ADR 2 gilt weiter für Tickets und Nachrichten. Diese Entscheidung erlaubt nur d
 
 == Quellen
 
-* https://github.com/openrepair/datastandard/blob/c1a1f2979937a3a481782d3afbde1b62f9b24b58/standard.rst#L622-L635[Open Repair Data Standard, Producing and sharing compliant data]
+* https://github.com/openrepair/datastandard/blob/c1a1f2979937a3a481782d3afbde1b62f9b24b58/standard.rst?plain=1#L622-L635[Open Repair Data Standard, Producing and sharing compliant data]
 * https://github.com/openrepair/data[Repo openrepair/data] als Vorbild für Aufbau und Lizenz
 * Entscheidung von Michael Prange am 14.11.2026

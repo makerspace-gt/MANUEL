@@ -57,6 +57,8 @@ Die Fallstudie entsteht in AsciiDoc. Sie bindet Tabellen und Codeausschnitte mit
 * Gut, weil es sich mit LibreOffice ohne Vorkenntnisse bearbeiten lässt.
 * Schlecht, weil Tabellen und Ergebnisse von Hand übertragen werden und Änderungen in Git schwer zu verfolgen sind.
 
+Nachtrag vom 27.12.2026. Die ADRs verweisen mit `xref:0038-….adoc[ADR 38]` aufeinander, das springt auf GitHub von Datei zu Datei. In der Fallstudie stehen alle ADRs auf einer Seite, dort zeigte derselbe Link auf eine Datei `0038-….html`, die es nicht gibt. Ein Test im Container zeigte, dass Asciidoctor solche Links nur dann zum Anker macht, wenn der Pfad relativ zum Ordner der Fallstudie geschrieben ist, und der wäre auf GitHub falsch. Deshalb schreibt {repo}/case-study/adr_xref.rb[adr_xref.rb] beim Einbinden eines ADR jeden solchen Link zu `<<adr-0038,ADR 38>>` um. Der Build lädt die Erweiterung mit `-r ./case-study/adr_xref.rb`, für HTML und PDF. Links auf Dateien bei GitHub mit Angabe von Zeilen bekommen `?plain=1`, sonst zeigt GitHub Dateien wie `.rst` oder `.md` gerendert und springt nicht zur Zeile.
+
 == Quellen
 
 * https://docs.asciidoctor.org/[Asciidoctor]

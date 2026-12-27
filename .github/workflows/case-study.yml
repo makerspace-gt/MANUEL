@@ -45,8 +45,8 @@ jobs:
       - name: HTML und PDF erzeugen
         run: |
           mkdir -p _site
-          asciidoctor -r asciidoctor-bibtex --failure-level WARN -o _site/index.html case-study/manuel.adoc
-          asciidoctor-pdf -r asciidoctor-bibtex --failure-level WARN -o _site/manuel.pdf case-study/manuel.adoc
+          asciidoctor -r asciidoctor-bibtex -r ./case-study/adr_xref.rb --failure-level WARN -o _site/index.html case-study/manuel.adoc
+          asciidoctor-pdf -r asciidoctor-bibtex -r ./case-study/adr_xref.rb --failure-level WARN -o _site/manuel.pdf case-study/manuel.adoc
 
       - name: PDF als Artefakt ablegen
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

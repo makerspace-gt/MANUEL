@@ -9,7 +9,7 @@ Beteiligte:: Michael Prange
 
 == Kontext und Problem
 
-Das Feld `problem` ist im Open Repair Data Standard Pflicht. Gemeint ist das Problem, das bei der Reparatur am Gerät festgestellt wurde, nicht die Schilderung des Gastes vorher https://github.com/openrepair/datastandard/blob/c1a1f2979937a3a481782d3afbde1b62f9b24b58/standard.rst#L244-L258[(Standard, Zeile 244 bis 258)]. Bisher plant MANUEL ein Feld Defekt, das der Ticket Text Extractor aus der Anmeldung füllt, und ein Feld Lösung, das ein Textwerkzeug aus Stichworten der Engagierten schreibt. Bei der Meldung wird beides aneinandergehängt. So landet beim Standard die Schilderung des Gastes statt des Befunds, und ob die Schilderung stimmte, geht verloren. Am Tisch fehlt zudem die Zeit, eine Lösung sauber aufzuschreiben. Wie erfassen wir Problem, Lösung und Befund so, dass die Daten bei der Open Repair Alliance gut nutzbar sind und die Engagierten entlastet werden?
+Das Feld `problem` ist im Open Repair Data Standard Pflicht. Gemeint ist das Problem, das bei der Reparatur am Gerät festgestellt wurde, nicht die Schilderung des Gastes vorher https://github.com/openrepair/datastandard/blob/c1a1f2979937a3a481782d3afbde1b62f9b24b58/standard.rst?plain=1#L244-L258[(Standard, Zeile 244 bis 258)]. Bisher plant MANUEL ein Feld Defekt, das der Ticket Text Extractor aus der Anmeldung füllt, und ein Feld Lösung, das ein Textwerkzeug aus Stichworten der Engagierten schreibt. Bei der Meldung wird beides aneinandergehängt. So landet beim Standard die Schilderung des Gastes statt des Befunds, und ob die Schilderung stimmte, geht verloren. Am Tisch fehlt zudem die Zeit, eine Lösung sauber aufzuschreiben. Wie erfassen wir Problem, Lösung und Befund so, dass die Daten bei der Open Repair Alliance gut nutzbar sind und die Engagierten entlastet werden?
 
 == Entscheidungskriterien
 
@@ -69,7 +69,7 @@ Stufe 1 kommt ohne n8n aus und kann nach dem Start am 05.12.2026 folgen. Die Stu
 
 == Quellen
 
-* https://github.com/openrepair/datastandard/blob/c1a1f2979937a3a481782d3afbde1b62f9b24b58/standard.rst#L244-L258[Open Repair Data Standard, Feld Problem], Pflicht, festgestellt bei der Reparatur, Freitext schwer auszuwerten, Liste von Fehlerarten angekündigt
+* https://github.com/openrepair/datastandard/blob/c1a1f2979937a3a481782d3afbde1b62f9b24b58/standard.rst?plain=1#L244-L258[Open Repair Data Standard, Feld Problem], Pflicht, festgestellt bei der Reparatur, Freitext schwer auszuwerten, Liste von Fehlerarten angekündigt
 * https://docs.google.com/document/d/1s9MHVIdx2jMeMq0x3qGd80suHVdupLvYYOWaAi1jq3A/[Szpak und Mather, Repair data collection tips and tools], Abschnitte Audio recording und Photography
 * https://github.com/openrepair/data/tree/d1b2ab5a7b05c96645f5d4afec7951fc912639e1/quests[Quests in den Open Repair Data], Listen von Fehlerarten für Computer, Drucker, Tablets und Staubsauger, CC BY-SA 4.0
 * https://openrepair.org/open-data/insights/vacuum-cleaners/[Insights: Vacuum cleaners], über 3.000 Problemtexte von Freiwilligen Fehlerarten zugeordnet

@@ -1,6 +1,6 @@
 # Repair data of Makerspace Gütersloh e.V. in ORDS format
 
-Manifest for the export produced by [ords_export.R](../../eval/ora/ords_export.R), following the section "Data format" of the [Open Repair Data Standard v0.3](https://github.com/openrepair/datastandard/blob/c1a1f2979937a3a481782d3afbde1b62f9b24b58/standard.rst#L637-L665), which asks for a manifest where data differs from or adds to the standard. The data itself is not public yet. It will be published in the folder `Statistik/ords` of [makerspace-gt/repair-cafe](https://github.com/makerspace-gt/repair-cafe), see [ADR 51](../adr/0051-reparaturdaten-nach-ords-oeffentlich-bereitstellen.adoc). Which data we record is set in [ADR 52](../adr/0052-erfasste-daten-festlegen.adoc).
+Manifest for the export produced by [ords_export.R](../../eval/ora/ords_export.R), following the section "Data format" of the [Open Repair Data Standard v0.3](https://github.com/openrepair/datastandard/blob/c1a1f2979937a3a481782d3afbde1b62f9b24b58/standard.rst?plain=1#L637-L665), which asks for a manifest where data differs from or adds to the standard. The data itself is not public yet. It will be published in the folder `Statistik/ords` of [makerspace-gt/repair-cafe](https://github.com/makerspace-gt/repair-cafe), see [ADR 51](../adr/0051-reparaturdaten-nach-ords-oeffentlich-bereitstellen.adoc). Which data we record is set in [ADR 52](../adr/0052-erfasste-daten-festlegen.adoc).
 
 ## Source
 
@@ -12,7 +12,7 @@ One row per repair attempt, as the standard asks. An item that was at several ev
 
 ## Standard columns
 
-The descriptions are quoted from the [field details](https://github.com/openrepair/datastandard/blob/c1a1f2979937a3a481782d3afbde1b62f9b24b58/standard.rst#L118-L377) of the standard. Required and optional follow its [overview](https://github.com/openrepair/datastandard/blob/c1a1f2979937a3a481782d3afbde1b62f9b24b58/standard.rst#L62-L117), names and types its [field reference](https://github.com/openrepair/datastandard/blob/c1a1f2979937a3a481782d3afbde1b62f9b24b58/standard.rst#L383-L478).
+The descriptions are quoted from the [field details](https://github.com/openrepair/datastandard/blob/c1a1f2979937a3a481782d3afbde1b62f9b24b58/standard.rst?plain=1#L118-L377) of the standard. Required and optional follow its [overview](https://github.com/openrepair/datastandard/blob/c1a1f2979937a3a481782d3afbde1b62f9b24b58/standard.rst?plain=1#L62-L117), names and types its [field reference](https://github.com/openrepair/datastandard/blob/c1a1f2979937a3a481782d3afbde1b62f9b24b58/standard.rst?plain=1#L383-L478).
 
 | Column | Standard | Description in the standard | Our values |
 |---|---|---|---|

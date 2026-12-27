@@ -4,7 +4,8 @@ docs/adr/0071-etherpad-voruebergehend-fuer-anmerkungen-des-teams.adoc.
 Headings become bold lines, tables one line per row with | between the cells, images their alt text.
 Render the HTML with the image of the CI first, then convert:
     podman run --rm --security-opt label=disable -v "$PWD:/documents:ro" -v "$OUT:/out" \
-        docker.io/asciidoctor/docker-asciidoctor:1.108 asciidoctor -r asciidoctor-bibtex -o /out/manuel.html case-study/manuel.adoc
+        docker.io/asciidoctor/docker-asciidoctor:1.108 asciidoctor -r asciidoctor-bibtex -r ./case-study/adr_xref.rb \
+        -o /out/manuel.html case-study/manuel.adoc
     python3 -I case-study/etherpad_html.py $OUT/manuel.html $OUT/pad.html
 """
 import html

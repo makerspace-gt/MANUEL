@@ -15,7 +15,8 @@ restarters_category must be the name of that id, and the id must have power exac
 group has. Each ID of the form belongs to exactly one entry without its own distinction. A name with
 comma, slash or brackets needs a title for the ticket subject, and the title has none of them. The
 preferred names in equivalents.tsv must be entries in the catalog. A confirmed entry needs
-name_en, ora_group, restarters_category and power.
+name_en, ora_group, restarters_category and power. When Zammad itself translates a name_en, the field in
+Zammad shows that translation instead of the name, as Kamera for Camera did, so the two must agree.
 
 Run in the repository root:
     python3 katalog/check.py [--warnungen]
@@ -30,6 +31,7 @@ CATALOG = Path("katalog/kategorien.tsv")
 ORA_GROUPS = Path("eval/decision/ora-gruppen.tsv")
 EQUIVALENT = Path("eval/decision/equivalents.tsv")
 RESTARTERS = Path("quellen/restarters/kategorien.csv")
+ZAMMAD_PO = Path("quellen/zammad/i18n/zammad.de-de.po")
 KEY_PATTERN = re.compile(r"(\d+)\.(\d+)\.(\d+)(\.\d+)?")
 POWER = {"230 V", "mit Netzteil", "Batterie", "Akku", "ohne Kabel (Mechanik)"}
 # Values of the ticket field hazards in zammad/objects.rb, see docs/adr/0056-gefahren-am-geraet-festhalten.adoc
@@ -103,6 +105,13 @@ def main():
         for field in ("description", "description_en"):
             if re.search(r"[:;–]", row[field]):
                 problems.append(f"{row['name']}: Doppelpunkt, Semikolon oder Gedankenstrich in {field}")
+    if ZAMMAD_PO.exists():
+        po = ZAMMAD_PO.read_text(encoding="utf-8")
+        zammad = dict(re.findall(r'^msgid "([^"\n]+)"\nmsgstr "([^"\n]+)"$', po, re.MULTILINE))
+        for row in rows:
+            german = zammad.get(row["name_en"])
+            if german and german != row["name"]:
+                problems.append(f"{row['name']}: Zammad übersetzt {row['name_en']} selbst mit {german}")
     names = {key(row["name"]): row["name"] for row in rows}
     warnings = []
     for row in rows:

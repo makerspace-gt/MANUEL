@@ -57,6 +57,7 @@ Dieses Kapitel steht noch in Stichpunkten.
 === Sprache
 
 * Deutsche und englische Namen, der englische Name wird bei Restarters zum Gegenstand.
+* Zammad zeigt den deutschen Namen über eine Übersetzung des englischen. Kennt Zammad das englische Wort schon selbst, gewinnt seine Übersetzung. So stand bis zum 27.12.2026 Kamera statt Fotoapparat im Feld, und Fotoapparat war nicht auswählbar. Der Eintrag heißt seitdem Kamera, und die Prüfung des Katalogs meldet solche Fälle <<adr-0007>>.
 * Synonyme ordnen Begriffe der richtigen Kategorie zu.
 * Keine abwertenden Begriffe, ein solcher wurde durch Radiorekorder ersetzt cite:[wiki-radiorekorder], <<adr-0012>>.
 

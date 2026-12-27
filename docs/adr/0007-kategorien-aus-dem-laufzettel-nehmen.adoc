@@ -6,7 +6,7 @@ ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
 Status:: angenommen, die Ablage fremder Daten ist abgelöst durch xref:0028-quellen-im-repo-ablegen.adoc[ADR 28]
 Datum:: 2026-11-07
 Beteiligte:: Michael Prange
-Überarbeitet:: 2026-11-08, Klarstellung bei der Durchsicht
+Überarbeitet:: 2026-11-08, Klarstellung bei der Durchsicht, und 2026-12-27, Kamera statt Fotoapparat wegen der Übersetzung in Zammad
 
 == Kontext und Problem
 
@@ -29,6 +29,8 @@ Die Kategorien kamen zuerst aus `database.sql` von mapped-repair-events mit 386 
 Die Kategorien kommen aus dem Formular des Laufzettels, ohne die unbestätigten Vorschläge anderer Initiativen. Das waren am 07.11.2026 1.186 Einträge. Mehr Einträge allein brachten keinen Gewinn, mit allen gleichwertigen Paaren lagen CSV und Formular bei 633 und 634 von 745 Treffern. Das Formular ist aber die Liste, aus der das Team tatsächlich wählt.
 
 Aus dieser Liste entsteht im Lauf der Fallstudie der Katalog der Gegenstände, siehe xref:0009-katalog-offen-veroeffentlichen.adoc[ADR 9], xref:0013-eintraege-mit-hierarchischem-schluessel-kennzeichnen.adoc[ADR 13] und Kapitel 5.
+
+Nachtrag vom 27.12.2026. Der Eintrag 5.21.934 heißt nicht mehr Fotoapparat wie im Laufzettel, sondern Kamera. Zammad übersetzt den englischen Namen Camera selbst mit Kamera, für die Kamera beim Profilbild, und diese Übersetzung gewinnt gegen die aus dem Katalog. Im Feld Art des Geräts stand deshalb Kamera, und Fotoapparat war nicht auswählbar. Fotoapparat steht jetzt bei den Synonymen, die ID 934 bleibt. {repo}/katalog/check.py[check.py] meldet seitdem jeden englischen Namen, den Zammad selbst anders übersetzt.
 
 === Konsequenzen
 

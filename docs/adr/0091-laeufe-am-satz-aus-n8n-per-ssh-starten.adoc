@@ -33,7 +33,10 @@ Gewählt wird SSH mit festem Skript. Ein Formular in n8n nimmt den Tag des Termi
 . für jedes Ticket mit Marke und Bezeichnung die Suche in SearXNG und die Auswertung der Treffer mit Gufo, beides als HTTP-Knoten in n8n,
 . das Schreiben der Ergebnisse der Websuche nach den Regeln von ADR 87. Weil der SSH-Knoten keine Eingabe mitschicken kann, legt n8n die Ergebnisse vorher als `web-<Tag>.json` in seinen Ordner `evaluations/`, und das Skript liest sie dort,
 . noch einmal den Agenten für die Details,
-. den Agenten für die Art.
+. den Agenten für die Art,
+. den Agenten für den Befund nach xref:0088-defekt-und-loesung-im-feld-befund-zusammenfassen.adoc[ADR 88].
+
+Jeder Schritt läuft für alle Tickets des Termins, bevor der nächste beginnt. Für jedes Ticket ist die Reihenfolge damit dieselbe wie in einer Kette je Ticket. Danach erzeugt die Auswertung nach xref:0086-satz-tickets-je-auswertung-einfrieren.adoc[ADR 86] die Tabelle, mit der ein Mensch jedes Ticket prüft.
 
 Die Schritte in Zammad macht {repo}/zammad/set_run.rb[set_run.rb] in der Rails-Konsole, mit ausgeschalteten Triggern und Benachrichtigungen. Ändert sich ein Titel, setzt das Skript ihn zurück und bricht ab. Geschrieben wird über {repo}/zammad/agent_guard.rb[agent_guard.rb], also nur in leere Felder. Jeder Schritt gibt seine Antworten als JSON zurück, n8n legt sie als Tabelle unter `evaluations/` ab.
 

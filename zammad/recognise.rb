@@ -28,7 +28,9 @@ else
 end
 ids = ids.first(Integer(ENV['LIMIT'])) if ENV['LIMIT'].present?
 stop_at = ENV['UNTIL'].present? ? ActiveSupport::TimeZone[zone].parse(ENV['UNTIL']) : nil
-agents = AI::Agent.where(active: true).where('name like ?', 'MANUEL: %').order(:id).to_a
+# Without the agents that may overwrite, they run only with zammad/review.rb, see ADR 89
+agents = AI::Agent.where(active: true).where('name like ?', 'MANUEL: %').where.not('name like ?', 'MANUEL: Review %')
+                  .order(:id).to_a
 puts "#{label}: #{ids.size} Tickets ohne Art oder Defekt, Agenten #{agents.map(&:name).join(', ')}"
 if ENV['APPLY'] != '1'
   puts 'Probelauf, mit -e APPLY=1 laufen die Agenten'

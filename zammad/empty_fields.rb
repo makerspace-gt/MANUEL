@@ -6,7 +6,7 @@
 # Without APPLY=1 it only counts. Run with rails runner:
 #   ssh root@HOST 'docker exec -i zammad-railsserver bundle exec rails runner -' < zammad/empty_fields.rb
 
-FIELDS = %w[device_type brand device_model product_age_qualifier power_supply problem_reported problem_found solution
+FIELDS = %w[device_type brand device_model product_age_qualifier power_supply problem_reported problem problem_found solution
             repair_result safety_test needs].freeze
 LISTS = %w[hazards].freeze
 

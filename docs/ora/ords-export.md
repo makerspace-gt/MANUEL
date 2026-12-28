@@ -10,6 +10,8 @@ The Repair Café of Makerspace Gütersloh e.V. in Gütersloh, Germany, records e
 
 One row per repair attempt, as the standard asks. An item that was at several events has one row per event. The earlier attempts have the status Repairable, the last one carries the final result.
 
+From 28.12.2026 the rows come from a workflow in n8n, event by event, see the addendum of ADR 51. There an item has one row only, at the last event it was at, with `id` `makerspace-gt_<ticket>`, `data_provider` `makerspace-gt` and the problem found from the field Befund. The table below still describes the export by ords_export.R and changes once that export follows.
+
 ## Standard columns
 
 The descriptions are quoted from the [field details](https://github.com/openrepair/datastandard/blob/c1a1f2979937a3a481782d3afbde1b62f9b24b58/standard.rst?plain=1#L118-L377) of the standard. Required and optional follow its [overview](https://github.com/openrepair/datastandard/blob/c1a1f2979937a3a481782d3afbde1b62f9b24b58/standard.rst?plain=1#L62-L117), names and types its [field reference](https://github.com/openrepair/datastandard/blob/c1a1f2979937a3a481782d3afbde1b62f9b24b58/standard.rst?plain=1#L383-L478).

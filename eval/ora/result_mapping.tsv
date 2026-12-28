@@ -1,24 +1,25 @@
-result	repair_status	repair_barrier_if_end_of_life	anstiftung_form_field_option_id	source
-gelungen	Fixed		11	anstiftung, erfolgreich abgeschlossen
-teilweise gelungen	Fixed			Entscheidung vom 14.11.2026, die anstiftung kennt den Wert nicht
-vertagt	Repairable		12	anstiftung, vertagt weil
-vertagt::Ersatzteilbesorgung durch Gast	Repairable		9	anstiftung, Ersatzteilbesorgung durch Besucher
-vertagt::Ersatzteilbesorgung durch Repair Café	Repairable		10	anstiftung, Ersatzteilbesorgung durch Reparateur
-vertagt::Hilfsmittel oder Zubehör fehlt	Repairable		8	anstiftung
-vertagt::Gerät nicht komplett	Repairable			wie alle Gründe für vertagt bei der anstiftung
-vertagt::zu lange Wartezeit	Repairable			wie alle Gründe für vertagt bei der anstiftung
-nicht erfolgt	End of life		13	eigene Annahme, die anstiftung verlangt einen Grund
-nicht erfolgt::hat noch Garantie	Repairable		15	anstiftung
-nicht erfolgt::Hilfsmittel oder Zubehör fehlt	End of life	Lack of equipment	16	anstiftung
-nicht erfolgt::Gerät nicht komplett	End of life		17	anstiftung
-nicht erfolgt::Ersatzteil nicht erhältlich	End of life	Spare parts not available	18	anstiftung
-nicht erfolgt::Teilnutzung möglich	Repairable		19	anstiftung
-nicht erfolgt::Gesamtaufwand zu hoch	End of life		20	anstiftung
-nicht erfolgt::zu lange Wartezeit	Repairable		23	anstiftung
-nicht erfolgt::Öffnung des Gerätes nicht möglich	End of life	No way to open the product	25	anstiftung
-nicht erfolgt::Ersatzteil zu teuer	End of life	Spare parts too expensive	26	anstiftung
-nicht erfolgt::Reparaturinformationen nicht verfügbar	End of life	Repair information not available	27	anstiftung
-nicht erfolgt::Abnutzung zu groß	End of life	Product too worn out	28	anstiftung
-nicht erfolgt::Fehler nicht gefunden	Unknown		7	anstiftung, Fehler gefunden nein
+result	repair_status	repair_barrier_if_end_of_life	anstiftung_form_field_option_id	source	zammad_value
+gelungen	Fixed		11	anstiftung, erfolgreich abgeschlossen	Fixed
+teilweise gelungen	Fixed			Entscheidung vom 14.11.2026, die anstiftung kennt den Wert nicht	Partly fixed
+vertagt	Repairable		12	anstiftung, vertagt weil	Postponed
+vertagt::Ersatzteilbesorgung durch Gast	Repairable		9	anstiftung, Ersatzteilbesorgung durch Besucher	Postponed::Spare part ordered by the visitor
+vertagt::Ersatzteilbesorgung durch Repair Café	Repairable		10	anstiftung, Ersatzteilbesorgung durch Reparateur	Postponed::Spare part ordered by the repair group
+vertagt::Hilfsmittel oder Zubehör fehlt	Repairable		8	anstiftung	Postponed::Tool or accessory missing
+vertagt::Gerät nicht komplett	Repairable			wie alle Gründe für vertagt bei der anstiftung	Postponed::Item incomplete
+vertagt::zu lange Wartezeit	Repairable			wie alle Gründe für vertagt bei der anstiftung	Postponed::Waiting time too long
+nicht erfolgt	End of life		13	eigene Annahme, die anstiftung verlangt einen Grund	Not repaired
+nicht erfolgt::hat noch Garantie	Repairable		15	anstiftung	Not repaired::Still under warranty
+nicht erfolgt::Hilfsmittel oder Zubehör fehlt	End of life	Lack of equipment	16	anstiftung	Not repaired::Tool or accessory missing
+nicht erfolgt::Gerät nicht komplett	End of life		17	anstiftung	Not repaired::Item incomplete
+nicht erfolgt::Ersatzteil nicht erhältlich	End of life	Spare parts not available	18	anstiftung	Not repaired::Spare part not available
+nicht erfolgt::Teilnutzung möglich	Repairable		19	anstiftung	Not repaired::Partly usable
+nicht erfolgt::Gesamtaufwand zu hoch	End of life		20	anstiftung	Not repaired::Total effort too high
+nicht erfolgt::zu lange Wartezeit	Repairable		23	anstiftung	Not repaired::Waiting time too long
+nicht erfolgt::Öffnung des Gerätes nicht möglich	End of life	No way to open the product	25	anstiftung	Not repaired::Item cannot be opened
+nicht erfolgt::Ersatzteil zu teuer	End of life	Spare parts too expensive	26	anstiftung	Not repaired::Spare part too expensive
+nicht erfolgt::Reparaturinformationen nicht verfügbar	End of life	Repair information not available	27	anstiftung	Not repaired::Repair information not available
+nicht erfolgt::Abnutzung zu groß	End of life	Product too worn out	28	anstiftung	Not repaired::Too worn out
+nicht erfolgt::Fehler nicht gefunden	Unknown		7	anstiftung, Fehler gefunden nein	Not repaired::Fault not found
 abgebrochen: Gerät darf nicht mehr genutzt werden	End of life		14	anstiftung, Abbruch
-abgebrochen::Gerät darf nicht mehr genutzt werden	End of life		14	anstiftung, Abbruch
+abgebrochen	End of life		14	anstiftung, Abbruch	Aborted
+abgebrochen::Gerät darf nicht mehr genutzt werden	End of life		14	anstiftung, Abbruch	Aborted::Item must not be used any more

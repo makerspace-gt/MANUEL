@@ -7,6 +7,7 @@ Status:: angenommen
 Datum:: 2026-11-14
 Beteiligte:: Michael Prange
 Überarbeitet:: 2026-11-14, Ort ist der Ordner `Statistik/ords` im Repo `makerspace-gt/repair-cafe` des Teams statt eines neuen Repos
+Überarbeitet:: 2026-12-28, Zeilen aus n8n, eine je Gerät, ID `makerspace-gt_<Ticketnummer>`, siehe Nachtrag
 
 == Kontext und Problem
 
@@ -46,6 +47,16 @@ ADR 2 gilt weiter für Tickets und Nachrichten. Diese Entscheidung erlaubt nur d
 * Gut, weil der Problemtext die wichtigste Angabe für Auswertungen ist und von Anfang an dabei ist.
 * Schlecht, weil die Veröffentlichung auf die Anonymisierung wartet.
 * Schlecht, weil nach xref:0039-nur-tickets-von-2025-und-2026-anonymisieren.adoc[ADR 39] nur die Tickets von 2025 und 2026 anonymisiert werden. Für 2024 bleibt `problem` leer, oder das Team anonymisiert dort nur das Feld Defekt.
+
+=== Nachtrag vom 28.12.2026
+
+Die Zeilen entstehen künftig im Workflow in n8n, der je Termin den Satz nach xref:0086-satz-tickets-je-auswertung-einfrieren.adoc[ADR 86] auswertet. Michael Prange legt dafür fest
+
+* `id` ist `makerspace-gt_<Ticketnummer>`, `data_provider` ist `makerspace-gt`. Ein Gerät steht nur einmal in den Daten, beim letzten Termin, an dem es war, mit dem letzten Stand. Frühere Versuche als Repairable entfallen.
+* `partner_product_category` ist der Name des Eintrags im Katalog, `product_category` die ORDS-Gruppe aus dem Katalog, `product_category_id` ihre Nummer aus der Liste der Open Repair Data, 0 für die Gruppen ohne Strom.
+* `repair_status` und `repair_barrier_if_end_of_life` kommen aus {repo}/eval/ora/result_mapping.tsv[result_mapping.tsv], das dafür die Spalte `zammad_value` mit dem Wert im Ticket bekommt.
+* `group_identifier` bleibt 17503, unsere Nummer bei der anstiftung. `event_date` ist der Tag des Termins.
+* `problem` ist der Befund nach xref:0088-defekt-und-loesung-im-feld-befund-zusammenfassen.adoc[ADR 88], den ein Agent schreibt.
 
 == Vor- und Nachteile der Optionen
 

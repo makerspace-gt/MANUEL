@@ -1,0 +1,70 @@
+ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
+[[adr-0089]]
+= 0089 Felder mit einem zweiten Agenten berichtigen
+
+[horizontal]
+Status:: angenommen
+Datum:: 2026-12-28
+Beteiligte:: Michael Prange
+
+== Kontext und Problem
+
+Die Agenten für Art und Details schreiben nur in leere Felder, so verlangen es xref:0075-geraet-und-defekt-auf-klick-erkennen.adoc[ADR 75] und {repo}/zammad/agent_guard.rb[agent_guard.rb]. Beim Lauf am Satz vom 06.01.2024 nach xref:0087-art-nach-den-details-bestimmen-und-details-per-websuche-ergaenzen.adoc[ADR 87] erkannten sie mehrere Werte richtig, die im Ticket falsch standen, durften sie aber nicht schreiben. Ein Beispiel ist ein Ticket „Personenwaage“ mit der Art Laptop und Acer Aspire 3, ein anderes Philips statt Braun. Alle Korrekturen von Hand zu machen kostet Zeit. Wie berichtigen wir solche Werte, ohne dass Agenten im Alltag Eingaben von Menschen überschreiben?
+
+== Entscheidungskriterien
+
+* Im Alltag überschreibt kein Agent ungefragt, was ein Mensch eingetragen hat
+* Falsche Werte lassen sich auf Klick oder für einen ganzen Termin berichtigen
+* Ein Wert lässt sich auch leeren, wenn er falsch ist und kein richtiger bekannt ist
+* Ein Mensch prüft jede Änderung, nach xref:0017-einen-menschen-entscheiden-lassen.adoc[ADR 17]
+* Die Auswertung nach xref:0086-satz-tickets-je-auswertung-einfrieren.adoc[ADR 86] kann seine Änderungen getrennt zählen
+
+== Betrachtete Optionen
+
+* Alles wie bisher, ein Mensch berichtigt von Hand
+* Die bestehenden Agenten dürfen überschreiben
+* Ein zweiter Agent, der die Werte im Ticket sieht und sie ersetzen oder leeren darf, nur auf Anforderung
+
+== Entscheidung
+
+Gewählt wird ein zweiter Agent, „MANUEL: Review fields“.
+
+* *Was er sieht.* Titel, alle Nachrichten und Notizen und die aktuellen Werte von Art, Marke, Bezeichnung, Stromversorgung, Baujahr, Alter und Angabe zum Alter. Für die Art bekommt er dieselbe Auswahl wie der Categorizer.
+* *Was er antwortet.* Je Feld leer, wenn der Wert bleibt, einen neuen Wert, wenn die Nachrichten einen anderen klar zeigen, oder `-`, wenn der Wert falsch ist und kein richtiger bekannt ist. `agent_guard.rb` lässt unveränderte und ungültige Werte weg und leert bei `-` das Feld.
+* *Wann er läuft.* Nur über das Makro „Felder prüfen“ im Ticket und bei einem Lauf am Satz eines Termins in der Rails-Konsole ohne Trigger, wie in ADR 87 beschrieben. Kein Trigger startet ihn.
+* *Prüfung.* Hat er etwas geändert, fügt er die Checkliste „MANUEL Felder geprüft“ nach xref:0082-checklisten-je-aktion-der-ki.adoc[ADR 82] an. Ein Mensch hakt sie ab oder nimmt die Änderung zurück. Die Historie zeigt alten und neuen Wert.
+* *Auswertung.* Seine Änderungen tragen in der Historie den Namen „MANUEL: Review fields“ und lassen sich so von denen der ersten Agenten trennen.
+
+Für den Befund nach xref:0088-defekt-und-loesung-im-feld-befund-zusammenfassen.adoc[ADR 88] gibt es einen eigenen Agenten dieser Art, „MANUEL: Review problem“, mit dem Makro „Befund prüfen“ und der Checkliste „MANUEL Befund geprüft“. So lässt sich der Befund nach der Reparatur neu schreiben, ohne Art und Details anzufassen.
+
+Die Regel aus ADR 75, dass Agenten nichts überschreiben, gilt weiter für die Agenten der Kette nach xref:0090-agenten-und-websuche-als-kette-aus-n8n-starten.adoc[ADR 90], die das Makro „Gerät und Defekt erkennen“ und der Trigger für neue Anfragen starten.
+
+=== Konsequenzen
+
+* Gut, weil Fehler im Ticket auf Klick berichtigt werden, auch alte aus der Zeit vor den Agenten.
+* Gut, weil ein falscher Wert auch geleert werden kann.
+* Schlecht, weil er einen richtigen Wert eines Menschen ersetzen kann. Das fängt die Checkliste auf, und die Historie erlaubt das Zurücknehmen.
+* Schlecht, weil die Auswertung die Änderungen dieses Agenten eigens ausweisen muss, sonst zählt sein Wert als richtig, ohne dass ein Mensch ihn bestätigt hat.
+* Schlecht, weil die Checklisten nach ADR 82 dafür im echten Zammad laufen müssen.
+
+== Vor- und Nachteile der Optionen
+
+=== Von Hand
+
+* Gut, weil jede Änderung von einem Menschen kommt.
+* Schlecht, weil es bei hunderten alten Tickets zu viel Arbeit ist.
+
+=== Bestehende Agenten überschreiben
+
+* Gut, weil kein neuer Agent nötig ist.
+* Schlecht, weil sie bei jedem neuen Ticket und jeder Nachricht laufen und dann auch Eingaben am Empfang ersetzen.
+
+=== Zweiter Agent auf Anforderung
+
+* Gut, weil er nur läuft, wenn jemand berichtigen will.
+* Schlecht, weil es einen weiteren Prompt zu pflegen gibt.
+
+== Quellen
+
+* Lauf am Satz vom 06.01.2024 am 28.12.2026, Ergebnisse lokal unter `eval/results/2026-12-28-ai-fields-2024-01-06/`
+* Entscheidungen von Michael Prange am 28.12.2026

@@ -5,6 +5,7 @@ ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
 [horizontal]
 Status:: angenommen
 Datum:: 2026-12-28
+Überarbeitet:: 2026-12-28, zwei Agenten für den Befund nach ADR 89 und 90
 Beteiligte:: Michael Prange
 
 == Kontext und Problem
@@ -26,6 +27,8 @@ Tickets zu Geräten haben in Zammad drei Textfelder zum Fehler, „Defekt“ (`p
 == Entscheidung
 
 Gewählt wird ein Feld. Es heißt technisch `problem` wie die Spalte im Standard und in Zammad „Befund“, englisch „Problem“. Ein KI-Agent fasst darin zusammen, was am Gerät festgestellt und was gemacht wurde. Er liest dafür die Anmeldung und die Notizen im Ticket, in denen Coordinators und Engagierte die Lösung festhalten. Ein Mensch prüft den Vorschlag. Der Befund geht als `problem` an Restarters und an die Alliance.
+
+Es gibt zwei Agenten für den Befund. „MANUEL: Problem“ schreibt ihn, wenn das Feld leer ist, als letzter Schritt der Kette nach xref:0090-agenten-und-websuche-als-kette-aus-n8n-starten.adoc[ADR 90]. „MANUEL: Review problem“ darf ihn überschreiben und läuft nur über das Makro „Befund prüfen“, etwa wenn nach der Reparatur Notizen dazukamen, wie in xref:0089-felder-mit-einem-zweiten-agenten-berichtigen.adoc[ADR 89] für Art und Details.
 
 Noch offen sind:
 

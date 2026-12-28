@@ -181,5 +181,9 @@ include::../../docs/adr/0087-art-nach-den-details-bestimmen-und-details-per-webs
 
 include::../../docs/adr/0088-defekt-und-loesung-im-feld-befund-zusammenfassen.adoc[]
 
+include::../../docs/adr/0089-felder-mit-einem-zweiten-agenten-berichtigen.adoc[]
+
+include::../../docs/adr/0090-agenten-und-websuche-als-kette-aus-n8n-starten.adoc[]
+
 :leveloffset: -2
 :sectnums:

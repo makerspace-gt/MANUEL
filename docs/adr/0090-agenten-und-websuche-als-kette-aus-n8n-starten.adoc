@@ -1,0 +1,67 @@
+ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
+[[adr-0090]]
+= 0090 Agenten und Websuche als Kette aus n8n starten
+
+[horizontal]
+Status:: angenommen
+Datum:: 2026-12-28
+Beteiligte:: Michael Prange
+
+== Kontext und Problem
+
+xref:0087-art-nach-den-details-bestimmen-und-details-per-websuche-ergaenzen.adoc[ADR 87] legt fest, dass die Art erst nach den Details bestimmt wird und eine Websuche die Details ergänzt. Beim Lauf am Satz vom 06.01.2024 zeigte sich, dass der Agent für die Details nach der Websuche mehr findet, weil die Notiz mit den Treffern dann im Ticket steht. Makro und Trigger in Zammad starten mehrere Agenten aber als getrennte Jobs ohne feste Reihenfolge, siehe {repo}/quellen/zammad/app/models/ticket/perform_changes/action/ai_agent.rb[ai_agent.rb]. Wie laufen Agenten und Websuche nacheinander?
+
+== Entscheidungskriterien
+
+* Jeder Schritt sieht, was der vorige ins Ticket geschrieben hat
+* Fehlt ein Wert oder schlägt ein Schritt fehl, läuft die Kette weiter oder bricht sichtbar ab
+* Eine Stelle zeigt, welcher Schritt bei welchem Ticket hängt
+* Nach außen gehen nur Marke und Bezeichnung, nach xref:0048-keine-personenbezogenen-daten-nach-aussen-geben.adoc[ADR 48]
+
+== Betrachtete Optionen
+
+* Trigger in Zammad, bei denen jeder Agent einen Tag für den nächsten setzt
+* Ein Workflow in n8n, der jeden Schritt anstößt und auf sein Ende wartet
+
+== Entscheidung
+
+Gewählt wird der Workflow in n8n. Die Reihenfolge ist
+
+. Agent für die Details,
+. Websuche zu Marke und Bezeichnung mit Notiz, wie in ADR 87,
+. noch einmal der Agent für die Details, jetzt mit der Notiz,
+. Agent für die Art,
+. Agent für den Befund nach xref:0088-defekt-und-loesung-im-feld-befund-zusammenfassen.adoc[ADR 88]. Bis es das Feld gibt, steht hier der Agent für „Problem as reported“.
+
+Das Makro „Gerät und Defekt erkennen“ und der Trigger für neue Anfragen starten nicht mehr die Agenten selbst, sondern per Webhook diesen Workflow. Einen Agenten stößt n8n an, indem es einen Tag je Schritt setzt. Ein Trigger je Tag startet den Agenten und nimmt den Tag wieder ab. n8n wartet, bis der Tag weg ist und Zammad keinen laufenden Agenten mehr meldet (`ai_agent_running`), und geht dann zum nächsten Schritt. Ob Zammad einen per Schnittstelle gesetzten Tag als Auslöser erkennt, prüft ein Test in der Testinstanz zuerst.
+
+Die Websuche läuft bei jedem Ticket mit Bezeichnung, auch wenn alle Felder gefüllt sind. Ohne Bezeichnung entfällt sie, und die Kette geht weiter. Was sie schreiben darf, regelt ADR 87.
+
+Die Agenten zum Berichtigen nach xref:0089-felder-mit-einem-zweiten-agenten-berichtigen.adoc[ADR 89] sind nicht Teil der Kette.
+
+=== Konsequenzen
+
+* Gut, weil die Art Marke, Bezeichnung und die Treffer der Websuche kennt.
+* Gut, weil die Ausführungen in n8n zeigen, wo eine Kette hängt.
+* Schlecht, weil die Kette länger dauert als die gleichzeitigen Agenten, mit Gufo und einer Sitzung etwa eine halbe bis eine Minute je Ticket.
+* Schlecht, weil ohne n8n kein Agent mehr läuft. Das Makro braucht n8n.
+
+== Vor- und Nachteile der Optionen
+
+=== Trigger mit Tags je Schritt
+
+* Gut, weil alles in Zammad bleibt.
+* Schlecht, weil ein Agent ohne Ergebnis oder mit Fehler keinen Tag setzt und die Kette still anhält.
+* Schlecht, weil die Websuche ohnehin in n8n läuft.
+
+=== Workflow in n8n
+
+* Gut, weil Reihenfolge, Warten und Websuche an einer Stelle stehen.
+* Schlecht, weil n8n Zammad abfragen muss, bis ein Schritt fertig ist.
+
+== Quellen
+
+* Lauf am Satz vom 06.01.2024 am 28.12.2026, siehe ADR 87
+* {repo}/quellen/zammad/app/jobs/trigger_ai_agent_job.rb[TriggerAIAgentJob], ein Job je Agent
+* {repo}/quellen/zammad/app/models/concerns/perform_changes/action/attribute_updates.rb[attribute_updates.rb], Tags aus einer Aktion
+* Entscheidungen von Michael Prange am 28.12.2026

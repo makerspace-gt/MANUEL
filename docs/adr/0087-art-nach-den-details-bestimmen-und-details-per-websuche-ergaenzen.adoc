@@ -63,6 +63,8 @@ xref:0035-anleitungen-ueber-eine-eigene-suche-finden.adoc[ADR 35] verlangte bish
 * Gut, weil beides zusammen die meisten Felder füllt.
 * Schlecht, weil n8n, SearXNG und Gufo zugleich laufen müssen.
 
+Nachtrag vom 28.12.2026. Ein erster Lauf am Satz vom 06.01.2024 nach xref:0086-satz-tickets-je-auswertung-einfrieren.adoc[ADR 86] ging direkt am echten Zammad, auf Wunsch von Michael Prange. Die Agenten für Details und Art liefen in der Rails-Konsole über `Service::AI::Agent::Run`, ohne Makro und ohne Trigger. `TransactionDispatcher.request_options` schaltete Trigger, zeitbasierte Trigger und Benachrichtigungen ab, und der Titel durfte sich nicht ändern. Jeder Agent wurde zu jedem Ticket gefragt, auch wo alle seine Felder gefüllt waren. Seine Antwort steht in einer Tabelle neben dem Wert im Ticket, geschrieben wurde nach {repo}/zammad/agent_guard.rb[agent_guard.rb] nur in leere Felder. So zeigt sich, was der Agent zu einem Feld sagt, das ein Mensch schon gefüllt hat. Der Details-Agent sieht nur Titel und Nachrichten, Werte aus dem Formular kennt er nicht. Die Websuche lief für die Tickets mit Marke und Bezeichnung von unseven aus, so wie später n8n, und schrieb als Benutzer `n8n` mit einer Notiz je Ticket. Vom eigenen Rechner aus kamen Anfragen an Gufo über das Tailnet nicht zurück.
+
 == Quellen
 
 * https://github.com/zammad/zammad/tree/4da8472dda2ec0fc509b9be51b7c2981b09c3e9b/app/services/service/ai/tool[Werkzeuge der KI in Zammad 7.3.1], Suchen nur in Zammad, keine Websuche

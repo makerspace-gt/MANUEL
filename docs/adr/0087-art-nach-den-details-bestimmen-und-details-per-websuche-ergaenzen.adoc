@@ -5,7 +5,7 @@ ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
 [horizontal]
 Status:: angenommen
 Datum:: 2026-12-27
-Überarbeitet:: 2026-12-28, Reihenfolge und Start der Websuche nach ADR 90
+Überarbeitet:: 2026-12-28, Reihenfolge und Start der Websuche nach ADR 90, zweite Suche für das Jahr der Markteinführung
 Beteiligte:: Michael Prange
 
 == Kontext und Problem
@@ -28,7 +28,7 @@ Seit xref:0075-geraet-und-defekt-auf-klick-erkennen.adoc[ADR 75] startet ein Mak
 == Entscheidung
 
 * *Reihenfolge.* Makro und Trigger starten zuerst die Agenten für Details und Defekt. Danach startet ein Trigger den Categorizer, solange die Art leer ist. Der Categorizer bekommt Titel, Marke, Bezeichnung und die Nachrichten. Problem as reported kommt vorerst nicht dazu.
-* *Websuche.* Sind Marke und Bezeichnung gesetzt, auch von Hand, sucht n8n einmal je Ticket in SearXNG nach genau diesen beiden Angaben, ohne Bestätigung durch einen Menschen. Gufo liest aus den Treffern Art, Stromversorgung, Jahr der Markteinführung und die Schreibweise der Marke, jeweils mit Quelle.
+* *Websuche.* Sind Marke und Bezeichnung gesetzt, auch von Hand, sucht n8n einmal je Ticket in SearXNG nach genau diesen beiden Angaben, ohne Bestätigung durch einen Menschen. Gufo liest aus den Treffern Art, Stromversorgung, Jahr der Markteinführung und die Schreibweise der Marke, jeweils mit Quelle. Als Beleg für das Jahr zählen ein Test oder Artikel zum Modell mit Datum, „erhältlich seit“, „gelistet seit“ oder das Jahr eines Handbuchs, bei mehreren Jahren das früheste. Shopseiten ohne Datum zählen nicht. Am Satz vom 06.01.2024 fanden die ersten Treffer meist nur Seiten von Hersteller und Shops ohne Jahr, das eine gefundene Jahr stammte aus einem Testbericht. Findet die erste Suche kein Jahr, sucht das Skript deshalb ein zweites Mal nach Marke, Bezeichnung und dem Wort „Test“ und fragt Gufo mit den Treffern beider Suchen. Liefert SearXNG ein Datum zu einem Treffer, steht es mit im Prompt.
 * *Was n8n schreibt.*
 ** Die Art, wenn sie leer ist und der Eintrag zur Auswahl des Categorizer gehört.
 ** Die Stromversorgung, wenn sie leer ist.

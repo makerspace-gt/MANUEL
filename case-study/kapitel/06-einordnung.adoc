@@ -107,7 +107,7 @@ image::../../docs/grafiken/einordnung-verfahren-hell.svg[Trefferquote der Verfah
 * Künftig bestimmt der Categorizer die Art erst nach Marke und Bezeichnung. Bei jedem Ticket mit beiden sucht n8n im Netz und ergänzt leere Felder mit Quelle, das Alter als „mindestens“ ab der Markteinführung <<adr-0087>>.
 * Weil Makro und Trigger mehrere Agenten gleichzeitig starten, steuert seit dem 28.12.2026 ein Workflow in n8n die Reihenfolge. Erst die Details, dann die Websuche, danach noch einmal die Details mit den Treffern, dann die Art und zuletzt der Befund <<adr-0090>>.
 * Werte, die schon falsch im Ticket stehen, berichtigt ein zweiter Agent auf Klick oder für einen ganzen Termin. Er darf überschreiben und leeren und legt dafür je geändertem Feld einen Eintrag in der Checkliste an. Für den Befund gibt es einen eigenen <<adr-0089>>.
-* Den Lauf am Satz eines Termins startet ein Workflow in n8n von Hand mit dem Tag. Die Schritte in Zammad laufen per SSH über ein festes Skript ohne Trigger, auch die Websuche. Die Agenten dürfen dabei einmalig überschreiben, jede Änderung bekommt einen Eintrag in der Checkliste <<adr-0091>>.
+* Den Lauf am Satz eines Termins startet ein Workflow in n8n von Hand mit dem Tag. Die Schritte in Zammad laufen per SSH über ein festes Skript ohne Trigger, auch die Websuche, die je Marke und Bezeichnung nur einmal läuft. Die Agenten dürfen dabei einmalig überschreiben, jede Änderung bekommt einen Eintrag in der Checkliste <<adr-0091>>.
 
 === Wirkung der Aufbereitung
 

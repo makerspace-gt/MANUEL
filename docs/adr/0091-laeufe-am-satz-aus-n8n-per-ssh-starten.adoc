@@ -1,0 +1,66 @@
+ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
+[[adr-0091]]
+= 0091 Läufe am Satz eines Termins aus n8n per SSH starten
+
+[horizontal]
+Status:: angenommen
+Datum:: 2026-12-28
+Beteiligte:: Michael Prange
+
+== Kontext und Problem
+
+Den Lauf am Satz vom 06.01.2024 nach xref:0087-art-nach-den-details-bestimmen-und-details-per-websuche-ergaenzen.adoc[ADR 87] haben einzelne Rails-Skripte von Hand gemacht, erst die Details, dann die Websuche, dann noch einmal die Details und zuletzt die Art. Für die folgenden Termine soll derselbe Lauf mit einem Tag als Eingabe aus n8n starten, damit er nachvollziehbar und wiederholbar ist. Dabei dürfen keine Trigger in Zammad anspringen und kein Titel darf sich ändern. n8n kann Agenten aber nicht direkt starten, die Schnittstelle von Zammad kennt dafür keinen Aufruf, und jede Änderung über die Schnittstelle löst Trigger aus. Wie startet n8n die Schritte?
+
+== Entscheidungskriterien
+
+* Keine Trigger, keine Benachrichtigungen und keine neuen Titel während des Laufs
+* Jeder Schritt sieht, was der vorige ins Ticket geschrieben hat
+* n8n bekommt keine weitergehenden Rechte auf unseven als für den Lauf nötig
+* Der Workflow bleibt in n8n lesbar, damit der Ablauf ohne Ruby verständlich ist
+* Nach außen gehen nur Marke und Bezeichnung, nach xref:0048-keine-personenbezogenen-daten-nach-aussen-geben.adoc[ADR 48]
+
+== Betrachtete Optionen
+
+* Tags und Trigger je Schritt wie in xref:0090-agenten-und-websuche-als-kette-aus-n8n-starten.adoc[ADR 90]
+* SSH von n8n auf unseven mit einem Schlüssel, der nur ein festes Skript starten darf
+
+== Entscheidung
+
+Gewählt wird SSH mit festem Skript. Ein Formular in n8n nimmt den Tag des Termins an. Der Workflow ruft per SSH-Knoten nacheinander auf
+
+. die Liste der Tickets zum Tag, nur Gruppe Repairs ohne No-show und mit dem Tag als letztem Datums-Tag,
+. den Agenten für die Details für alle diese Tickets,
+. für jedes Ticket mit Marke und Bezeichnung die Suche in SearXNG und die Auswertung der Treffer mit Gufo, beides als HTTP-Knoten in n8n,
+. das Schreiben der Ergebnisse der Websuche nach den Regeln von ADR 87,
+. noch einmal den Agenten für die Details,
+. den Agenten für die Art.
+
+Die Schritte in Zammad macht {repo}/zammad/set_run.rb[set_run.rb] in der Rails-Konsole, mit ausgeschalteten Triggern und Benachrichtigungen. Ändert sich ein Titel, setzt das Skript ihn zurück und bricht ab. Geschrieben wird über {repo}/zammad/agent_guard.rb[agent_guard.rb], also nur in leere Felder. Jeder Schritt gibt seine Antworten als JSON zurück, n8n legt sie als Tabelle unter `evaluations/` ab.
+
+Der Schlüssel von n8n steht in `authorized_keys` von unseven mit `restrict` und einem festen Befehl. Er startet nur das Skript `manuel-set-run`, das Schritt und Tag prüft und keine anderen Eingaben annimmt.
+
+Für neue Anfragen gilt weiter ADR 90.
+
+=== Konsequenzen
+
+* Gut, weil kein Trigger anspringt und der Lauf jederzeit für einen anderen Termin wiederholt werden kann.
+* Gut, weil Suche und Auswertung als Knoten in n8n sichtbar sind.
+* Schlecht, weil n8n einen SSH-Zugang zu unseven braucht, auch wenn er nur ein Skript starten darf.
+* Schlecht, weil ein Lauf mit Gufo und einer Sitzung etwa eine Stunde je 30 Tickets dauert.
+
+== Vor- und Nachteile der Optionen
+
+=== Tags und Trigger je Schritt
+
+* Gut, weil es derselbe Weg wie für neue Anfragen wäre.
+* Schlecht, weil auf alten Tickets auch andere Trigger anspringen können.
+
+=== SSH mit festem Skript
+
+* Gut, weil Trigger sich für den Lauf ganz ausschalten lassen.
+* Schlecht, weil ein zweiter Weg neben ADR 90 gepflegt werden muss.
+
+== Quellen
+
+* Skripte des Laufs vom 06.01.2024 in `eval/results/`, nicht im Repo
+* Entscheidungen von Michael Prange am 28.12.2026

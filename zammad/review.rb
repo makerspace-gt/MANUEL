@@ -45,7 +45,8 @@ ids.each do |id|
       raw = run.send(:fetch_ai_agent_result)
       template = Service::AI::Agent::Run::Perform::Agent.new(ai_agent: agent, ai_result: raw) # rubocop:disable Zammad/ForbidCallingServiceDirectly
       raise Service::AI::Agent::Run::TemporaryError, 'structure' if !template.result_structure_matches_content?
-    rescue Service::AI::Agent::Run::TemporaryError => e
+    # also when the model put text around the JSON, the next answer is usually clean
+    rescue Service::AI::Agent::Run::TemporaryError, Service::AI::Agent::Run::PermanentError => e
       retry if attempts < 3
       next "#{short} Fehler #{e.message}"
     rescue => e

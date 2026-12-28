@@ -45,8 +45,18 @@
             { "name": "per_page", "value": "200" }
           ]
         },
-        "options": {}
+        "options": {
+          "pagination": {
+            "pagination": {
+              "parameters": { "parameters": [{ "type": "qs", "name": "page", "value": "={{ $pageCount + 1 }}" }] },
+              "paginationCompleteWhen": "responseIsEmpty"
+            }
+          }
+        }
       },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
       "credentials": { "httpHeaderAuth": { "id": "manuelZammadApi0", "name": "Zammad API" } }
     },
     {
@@ -110,8 +120,11 @@
             { "name": "o_id", "value": "={{ $json.id }}" }
           ]
         },
-        "options": {}
+        "options": { "batching": { "batch": { "batchSize": 10, "batchInterval": 500 } } }
       },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
       "credentials": { "httpHeaderAuth": { "id": "manuelZammadApi0", "name": "Zammad API" } }
     },
     {
@@ -262,8 +275,11 @@
         "url": "=https://helpdesk.makerspace-gt.de/api/v1/tickets/{{ $json.id }}",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
-        "options": {}
+        "options": { "batching": { "batch": { "batchSize": 10, "batchInterval": 500 } } }
       },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
       "credentials": { "httpHeaderAuth": { "id": "manuelZammadApi0", "name": "Zammad API" } }
     },
     {
@@ -276,8 +292,11 @@
         "url": "=https://helpdesk.makerspace-gt.de/api/v1/ticket_history/{{ $json.id }}",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
-        "options": {}
+        "options": { "batching": { "batch": { "batchSize": 10, "batchInterval": 500 } } }
       },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
       "credentials": { "httpHeaderAuth": { "id": "manuelZammadApi0", "name": "Zammad API" } }
     },
     {

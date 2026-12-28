@@ -26,21 +26,20 @@ Den Lauf am Satz vom 06.01.2024 nach xref:0087-art-nach-den-details-bestimmen-un
 
 == Entscheidung
 
-Gewählt wird SSH mit festem Skript. Ein Formular in n8n nimmt den Tag des Termins an. Der Workflow ruft per SSH-Knoten nacheinander auf
+Gewählt wird SSH mit festem Skript. n8n nimmt den Tag des Termins an und sucht die Tickets dazu wie die Auswertung nach xref:0086-satz-tickets-je-auswertung-einfrieren.adoc[ADR 86], Gruppe Repairs, ohne No-show und nur, wenn das Gerät später nicht wiederkommt, der Tag also der letzte Datums-Tag ist. Für jedes Ticket ruft der Workflow dann nacheinander auf
 
-. die Liste der Tickets zum Tag, nur Gruppe Repairs ohne No-show und mit dem Tag als letztem Datums-Tag,
-. den Agenten für die Details für alle diese Tickets,
-. für jedes Ticket mit Marke und Bezeichnung die Suche in SearXNG und die Auswertung der Treffer mit Gufo, beides als HTTP-Knoten in n8n,
-. das Schreiben der Ergebnisse der Websuche nach den Regeln von ADR 87. Weil der SSH-Knoten keine Eingabe mitschicken kann, legt n8n die Ergebnisse vorher als `web-<Tag>.json` in seinen Ordner `evaluations/`, und das Skript liest sie dort,
-. noch einmal den Agenten für die Details,
+. den Agenten für die Details,
+. bei Marke und Bezeichnung die Suche in SearXNG und die Auswertung der Treffer mit Gufo, beides als HTTP-Knoten in n8n,
+. das Schreiben des Ergebnisses der Websuche nach den Regeln von ADR 87. Weil der SSH-Knoten keine Eingabe mitschicken kann, legt n8n es vorher als `web-<Ticket-ID>.json` in seinen Ordner `evaluations/`, und das Skript liest es dort,
+. noch einmal den Agenten für die Details, der jetzt die Notiz der Websuche sieht,
 . den Agenten für die Art,
 . den Agenten für den Befund nach xref:0088-defekt-und-loesung-im-feld-befund-zusammenfassen.adoc[ADR 88].
 
-Jeder Schritt läuft für alle Tickets des Termins, bevor der nächste beginnt. Für jedes Ticket ist die Reihenfolge damit dieselbe wie in einer Kette je Ticket. Danach erzeugt die Auswertung nach xref:0086-satz-tickets-je-auswertung-einfrieren.adoc[ADR 86] die Tabelle, mit der ein Mensch jedes Ticket prüft.
+Danach erzeugt die Auswertung nach ADR 86 die Tabelle, mit der ein Mensch jedes Ticket prüft und dabei auch die Checkliste aufräumt.
 
-Die Schritte in Zammad macht {repo}/zammad/set_run.rb[set_run.rb] in der Rails-Konsole, mit ausgeschalteten Triggern und Benachrichtigungen. Ändert sich ein Titel, setzt das Skript ihn zurück und bricht ab. In diesem Lauf dürfen die Agenten einmalig überschreiben, wie die Agenten nach xref:0089-felder-mit-einem-zweiten-agenten-berichtigen.adoc[ADR 89]. Ein Wert aus der Antwort ersetzt den alten, eine leere Antwort lässt das Feld stehen, ungültige Werte verwirft {repo}/zammad/agent_guard.rb[agent_guard.rb]. Jedes geänderte Feld bekommt einen eigenen Eintrag in der Checkliste mit altem und neuem Wert, danach prüft ein Mensch jedes Ticket. Die Websuche füllt weiter nur leere Felder nach ADR 87. Im Alltag gilt für die Agenten der Kette nach ADR 90 weiter, dass sie nichts überschreiben. Jeder Schritt gibt seine Antworten als JSON zurück, n8n legt sie als Tabelle unter `evaluations/` ab.
+Die Schritte in Zammad macht {repo}/zammad/set_run.rb[set_run.rb] in der Rails-Konsole, mit ausgeschalteten Triggern und Benachrichtigungen. Ändert sich ein Titel, setzt das Skript ihn zurück und bricht ab. In diesem Lauf dürfen die Agenten einmalig überschreiben, wie die Agenten nach xref:0089-felder-mit-einem-zweiten-agenten-berichtigen.adoc[ADR 89]. Ein Wert aus der Antwort ersetzt den alten, eine leere Antwort lässt das Feld stehen, ungültige Werte verwirft {repo}/zammad/agent_guard.rb[agent_guard.rb]. Jedes geänderte Feld bekommt einen eigenen Eintrag in der Checkliste mit altem und neuem Wert, danach prüft ein Mensch jedes Ticket. Die Websuche füllt weiter nur leere Felder nach ADR 87, auch ihre Änderungen bekommen je Feld einen Eintrag. Im Alltag gilt für die Agenten der Kette nach ADR 90 weiter, dass sie nichts überschreiben. Jeder Schritt gibt die geänderten Felder als JSON zurück.
 
-Der Schlüssel von n8n steht in `authorized_keys` von unseven mit `restrict` und einem festen Befehl. Er startet nur das Skript `manuel-set-run`, das Schritt und Tag prüft und keine anderen Eingaben annimmt.
+Der Schlüssel von n8n steht in `authorized_keys` von unseven mit `restrict` und einem festen Befehl. Er startet nur das Skript `manuel-set-run`, das Schritt und Ticket-ID prüft und keine anderen Eingaben annimmt. `set_run.rb` nimmt nur Tickets aus Repairs an.
 
 Für neue Anfragen gilt weiter ADR 90.
 

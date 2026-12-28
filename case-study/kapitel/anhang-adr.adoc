@@ -179,5 +179,7 @@ include::../../docs/adr/0086-satz-tickets-je-auswertung-einfrieren.adoc[]
 
 include::../../docs/adr/0087-art-nach-den-details-bestimmen-und-details-per-websuche-ergaenzen.adoc[]
 
+include::../../docs/adr/0088-defekt-und-loesung-im-feld-befund-zusammenfassen.adoc[]
+
 :leveloffset: -2
 :sectnums:

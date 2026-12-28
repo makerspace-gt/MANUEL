@@ -6,6 +6,7 @@ ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
 Status:: vorgeschlagen
 Datum:: 2026-11-14
 Beteiligte:: Michael Prange
+Überarbeitet:: 2026-12-28, ein Feld Befund statt drei Felder nach xref:0088-defekt-und-loesung-im-feld-befund-zusammenfassen.adoc[ADR 88]
 
 == Kontext und Problem
 

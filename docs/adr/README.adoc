@@ -103,6 +103,7 @@ Hier halten wir jede wichtige Entscheidung zu MANUEL als Architecture Decision R
 |85 |xref:0085-korrekturen-der-art-aus-der-tickethistorie-zaehlen.adoc[Korrekturen der Art aus der Tickethistorie zählen] |angenommen |2026-12-27
 |86 |xref:0086-satz-tickets-je-auswertung-einfrieren.adoc[Einen Satz Tickets je Auswertung einfrieren] |angenommen |2026-12-27
 |87 |xref:0087-art-nach-den-details-bestimmen-und-details-per-websuche-ergaenzen.adoc[Die Art nach den Details bestimmen und die Details per Websuche ergänzen] |angenommen |2026-12-27
+|88 |xref:0088-defekt-und-loesung-im-feld-befund-zusammenfassen.adoc[Defekt und Lösung im Feld Befund zusammenfassen] |angenommen |2026-12-28
 |===
 
 Die ADRs 16 bis 26 halten Entscheidungen fest, die vorher im PLAN standen. Sie wurden am 08.11.2026 nachgetragen und tragen das Datum, an dem die Entscheidung ins Repo kam.

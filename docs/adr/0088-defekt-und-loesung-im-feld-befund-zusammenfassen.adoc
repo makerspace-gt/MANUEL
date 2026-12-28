@@ -1,0 +1,58 @@
+ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
+[[adr-0088]]
+= 0088 Defekt und Lösung im Feld Befund zusammenfassen
+
+[horizontal]
+Status:: angenommen
+Datum:: 2026-12-28
+Beteiligte:: Michael Prange
+
+== Kontext und Problem
+
+Tickets zu Geräten haben in Zammad drei Textfelder zum Fehler, „Defekt“ (`problem_reported`), „Festgestellter Defekt“ (`problem_found`) und „Lösung“ (`solution`). Aus dem Team kam die Rückmeldung, dass die beiden Felder zum Defekt viel Platz wegnehmen und unklar ist, was wo hingehört. Die Lösung tragen andere Coordinators als Notiz ein statt in das Feld. Der Open Repair Data Standard verlangt nur ein Feld `problem`, den Fehler, der bei der Reparatur festgestellt wurde https://github.com/openrepair/datastandard/blob/c1a1f2979937a3a481782d3afbde1b62f9b24b58/standard.rst?plain=1#L244-L258[(Standard, Zeile 244 bis 258)]. Wie erfassen wir den Fehler so, dass das Team damit gut arbeitet und die Open Repair Alliance ihn nutzen kann?
+
+== Entscheidungskriterien
+
+* Im Ticket ist klar, was wo hingehört
+* Engagierte und Coordinators schreiben so, wie sie es ohnehin tun
+* Gemeldet wird der festgestellte Fehler, wie es der Standard meint
+* Ein Mensch bestätigt jeden Vorschlag, nach xref:0017-einen-menschen-entscheiden-lassen.adoc[ADR 17]
+
+== Betrachtete Optionen
+
+* Drei Felder für Schilderung, Defekt und Lösung wie bisher, nach xref:0050-problem-loesung-und-befund-mit-drei-agenten-erfassen.adoc[ADR 50]
+* Ein Feld Befund, das ein KI-Agent aus Anmeldung und Notizen schreibt
+
+== Entscheidung
+
+Gewählt wird ein Feld. Es heißt technisch `problem` wie die Spalte im Standard und in Zammad „Befund“, englisch „Problem“. Ein KI-Agent fasst darin zusammen, was am Gerät festgestellt und was gemacht wurde. Er liest dafür die Anmeldung und die Notizen im Ticket, in denen Coordinators und Engagierte die Lösung festhalten. Ein Mensch prüft den Vorschlag. Der Befund geht als `problem` an Restarters und an die Alliance.
+
+Noch offen sind:
+
+* wie die Inhalte von `problem_reported`, `problem_found` und `solution` in den Befund kommen und wann die drei Felder wegfallen,
+* ob Fehlerarten aus den Quests von The Restart Project dazukommen, wie in ADR 50 vorgeschlagen,
+* ob die Sprachnachricht aus ADR 50 als Notiz in den Befund einfließt.
+
+=== Konsequenzen
+
+* Gut, weil im Ticket nur ein Feld zum Fehler steht und die Lösung dort bleibt, wo das Team sie schon schreibt.
+* Gut, weil der Export ohne Zuordnung auskommt, das Feld heißt wie im Standard.
+* Schlecht, weil der Vergleich von Schilderung des Gastes und Befund aus ADR 50 nicht mehr in eigenen Feldern steht. Die Schilderung bleibt in der Anmeldung lesbar.
+* Schlecht, weil der Befund von Notizen abhängt. Fehlt eine Notiz, kann der Agent nur die Anmeldung zusammenfassen.
+
+== Vor- und Nachteile der Optionen
+
+=== Drei Felder
+
+* Gut, weil Schilderung, Defekt und Lösung getrennt auswertbar bleiben.
+* Schlecht, weil das Team nicht weiß, was wo hingehört, und die Lösung ohnehin als Notiz schreibt.
+
+=== Ein Feld Befund
+
+* Gut, weil es zum Standard und zur Arbeit des Teams passt.
+* Schlecht, weil die Trennung in Schilderung und Befund verloren geht.
+
+== Quellen
+
+* Rückmeldung aus dem Team an Michael Prange, Dezember 2026
+* https://github.com/openrepair/datastandard/blob/c1a1f2979937a3a481782d3afbde1b62f9b24b58/standard.rst?plain=1#L244-L258[Open Repair Data Standard v0.3, Problem]

@@ -1,0 +1,520 @@
+{
+  "id": "manuelRefine0001",
+  "name": "Repair Café: Tickets verfeinern",
+  "active": false,
+  "settings": { "executionOrder": "v1", "binaryMode": "separate" },
+  "nodes": [
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000001",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 300],
+      "parameters": {}
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000002",
+      "name": "set tags",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [220, 300],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "b1a0c001-0000-4000-8000-0000000000a1", "name": "tags", "value": "[\"2024-01-06\"]", "type": "array" }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000003",
+      "name": "get tickets with tags",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [440, 300],
+      "parameters": {
+        "url": "https://helpdesk.makerspace-gt.de/api/v1/tickets/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "query", "value": "={{ 'tags:(' + $json.tags.map(t => '\"' + t + '\"').join(' OR ') + ')' }}" },
+            { "name": "expand", "value": "true" },
+            { "name": "per_page", "value": "200" }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": { "httpHeaderAuth": { "id": "manuelZammadApi0", "name": "Zammad API" } }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000004",
+      "name": "keep only tickets from group Repairs",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [660, 300],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 4 },
+          "conditions": [
+            {
+              "id": "b1a0c001-0000-4000-8000-0000000000a2",
+              "leftValue": "={{ $json.group }}",
+              "rightValue": "Repairs",
+              "operator": { "type": "string", "operation": "equals", "name": "filter.operator.equals" }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000005",
+      "name": "drop No-Show Tickets",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [880, 300],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 4 },
+          "conditions": [
+            {
+              "id": "b1a0c001-0000-4000-8000-0000000000a3",
+              "leftValue": "={{ $json.repair_result }}",
+              "rightValue": "No-show",
+              "operator": { "type": "string", "operation": "notStartsWith" }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000006",
+      "name": "get tags per ticket",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [1100, 200],
+      "parameters": {
+        "url": "https://helpdesk.makerspace-gt.de/api/v1/tags",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "object", "value": "Ticket" },
+            { "name": "o_id", "value": "={{ $json.id }}" }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": { "httpHeaderAuth": { "id": "manuelZammadApi0", "name": "Zammad API" } }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000007",
+      "name": "merge ticket data with tags",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [1320, 300],
+      "parameters": { "mode": "combine", "combineBy": "combineByPosition", "options": {} }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000008",
+      "name": "only keep latest tickets",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [1540, 300],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 4 },
+          "conditions": [
+            {
+              "id": "b1a0c001-0000-4000-8000-0000000000a4",
+              "leftValue": "={{ $('set tags').first().json.tags.includes($json.tags.filter(t => /^\\d{4}-\\d{2}-\\d{2}$/.test(t)).sort().at(-1)) }}",
+              "rightValue": "",
+              "operator": { "type": "boolean", "operation": "true", "singleValue": true }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000009",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [1760, 300],
+      "parameters": { "options": {} }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000010",
+      "name": "details 1",
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [1980, 460],
+      "parameters": { "authentication": "privateKey", "command": "=details {{ $json.id }}" },
+      "credentials": { "sshPrivateKey": { "id": "mgzHsiAzf7hOo7Yl", "name": "n8n to zammad" } }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000011",
+      "name": "read details 1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2200, 460],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// The last line of set_run.rb is MANUEL_JSON and the result, see docs/adr/0091\nconst out = $json.stdout ?? '';\nconst line = out.split('\\n').find(l => l.startsWith('MANUEL_JSON '));\nif (!line) throw new Error(($json.stderr || out).slice(-500));\nconst result = JSON.parse(line.slice('MANUEL_JSON '.length));\nif (result.error) throw new Error(`${result.number ?? result.id}: ${result.error}`);\nreturn { json: result };"
+      }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000012",
+      "name": "get ticket",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [2420, 460],
+      "parameters": {
+        "url": "=https://helpdesk.makerspace-gt.de/api/v1/tickets/{{ $json.id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "credentials": { "httpHeaderAuth": { "id": "manuelZammadApi0", "name": "Zammad API" } }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000013",
+      "name": "check for brand and device model",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [2640, 460],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 4 },
+          "conditions": [
+            {
+              "id": "b1a0c001-0000-4000-8000-0000000000a5",
+              "leftValue": "={{ $json.brand }}",
+              "rightValue": "",
+              "operator": { "type": "string", "operation": "notEmpty", "singleValue": true }
+            },
+            {
+              "id": "b1a0c001-0000-4000-8000-0000000000a6",
+              "leftValue": "={{ $json.device_model }}",
+              "rightValue": "",
+              "operator": { "type": "string", "operation": "notEmpty", "singleValue": true }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000014",
+      "name": "search in SearXNG",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [2860, 360],
+      "parameters": {
+        "url": "http://manuel:8888/search",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "q", "value": "={{ $json.brand }} {{ $json.device_model }}" },
+            { "name": "format", "value": "json" }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000015",
+      "name": "build request for Gufo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [3080, 360],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Only brand and model leave the house, ADR 48. The prompt is the one of ADR 87.\nconst t = $('get ticket').first().json;\nconst hits = ($json.results ?? []).slice(0, 5);\nconst text = hits.map((h, i) => `[${i + 1}] ${h.title}\\nURL: ${h.url}\\n${h.content ?? ''}`).join('\\n\\n');\nconst prompt = [\n  'You read web search results about one device and answer with JSON only, no other text.',\n  `Device: brand \"${t.brand}\", model \"${t.device_model}\".`,\n  'Keys:',\n  '- brand: the official spelling of the brand as the manufacturer writes it, or \"\" if the results do not show it',\n  '- launch_year: the year the model first came on the market as a number, or null if no result names it',\n  '- power_supply: one of [\"adapter\", \"mains\", \"battery\", \"rechargeable\", \"none\"], or \"\" if unclear. mains means a plug for 230 V, adapter an external power supply',\n  '- device_kind: what kind of device it is in a few English words, or \"\"',\n  '- sources: an object with the URL of the result for each of brand, launch_year, power_supply and device_kind that you filled, taken from the results below',\n  'Use only the results below. Do not guess.',\n  '',\n  'Results:',\n  text,\n].join('\\n');\nreturn { json: {\n  id: t.id,\n  query: `${t.brand} ${t.device_model}`,\n  model: t.device_model,\n  hits: hits.map(h => ({ title: h.title, url: h.url })),\n  body: { model: 'qwen4', temperature: 0, messages: [{ role: 'user', content: prompt }] },\n} };"
+      }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000016",
+      "name": "ask Gufo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [3300, 360],
+      "parameters": {
+        "method": "POST",
+        "url": "http://manuel:8080/v1/chat/completions",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": { "timeout": 600000 }
+      }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000017",
+      "name": "build web search file",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [3520, 360],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// The SSH node cannot send stdin, so set_run.rb reads the result from web-<id>.json\nconst req = $('build request for Gufo').first().json;\nconst c = $json.choices?.[0]?.message?.content ?? '';\nlet answer = {};\nconst a = c.indexOf('{'), b = c.lastIndexOf('}');\nif (a >= 0 && b > a) { try { answer = JSON.parse(c.slice(a, b + 1)); } catch (e) {} }\nconst item = { query: req.query, model: req.model, hits: req.hits, answer };\nconst data = await this.helpers.prepareBinaryData(Buffer.from(JSON.stringify(item)), `web-${req.id}.json`, 'application/json');\nreturn { json: { id: req.id, answer }, binary: { data } };"
+      }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000018",
+      "name": "write web search file",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [3740, 360],
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/home/node/.n8n-files/evaluations/web-{{ $json.id }}.json",
+        "options": {}
+      }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000019",
+      "name": "web",
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [3960, 360],
+      "parameters": { "authentication": "privateKey", "command": "=web {{ $('Loop Over Items').first().json.id }}" },
+      "credentials": { "sshPrivateKey": { "id": "mgzHsiAzf7hOo7Yl", "name": "n8n to zammad" } }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000020",
+      "name": "read web",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [4180, 360],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const out = $json.stdout ?? '';\nconst line = out.split('\\n').find(l => l.startsWith('MANUEL_JSON '));\nif (!line) throw new Error(($json.stderr || out).slice(-500));\nconst result = JSON.parse(line.slice('MANUEL_JSON '.length));\nif (result.error) throw new Error(`${result.number ?? result.id}: ${result.error}`);\nreturn { json: result };"
+      }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000021",
+      "name": "details 2",
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [4400, 460],
+      "parameters": { "authentication": "privateKey", "command": "=details {{ $('Loop Over Items').first().json.id }}" },
+      "credentials": { "sshPrivateKey": { "id": "mgzHsiAzf7hOo7Yl", "name": "n8n to zammad" } }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000022",
+      "name": "read details 2",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [4620, 460],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const out = $json.stdout ?? '';\nconst line = out.split('\\n').find(l => l.startsWith('MANUEL_JSON '));\nif (!line) throw new Error(($json.stderr || out).slice(-500));\nconst result = JSON.parse(line.slice('MANUEL_JSON '.length));\nif (result.error) throw new Error(`${result.number ?? result.id}: ${result.error}`);\nreturn { json: result };"
+      }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000023",
+      "name": "device type",
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [4840, 460],
+      "parameters": { "authentication": "privateKey", "command": "=type {{ $('Loop Over Items').first().json.id }}" },
+      "credentials": { "sshPrivateKey": { "id": "mgzHsiAzf7hOo7Yl", "name": "n8n to zammad" } }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000024",
+      "name": "read device type",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [5060, 460],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const out = $json.stdout ?? '';\nconst line = out.split('\\n').find(l => l.startsWith('MANUEL_JSON '));\nif (!line) throw new Error(($json.stderr || out).slice(-500));\nconst result = JSON.parse(line.slice('MANUEL_JSON '.length));\nif (result.error) throw new Error(`${result.number ?? result.id}: ${result.error}`);\nreturn { json: result };"
+      }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000025",
+      "name": "problem",
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [5280, 460],
+      "parameters": { "authentication": "privateKey", "command": "=problem {{ $('Loop Over Items').first().json.id }}" },
+      "credentials": { "sshPrivateKey": { "id": "mgzHsiAzf7hOo7Yl", "name": "n8n to zammad" } }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000026",
+      "name": "read problem",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [5500, 460],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const out = $json.stdout ?? '';\nconst line = out.split('\\n').find(l => l.startsWith('MANUEL_JSON '));\nif (!line) throw new Error(($json.stderr || out).slice(-500));\nconst result = JSON.parse(line.slice('MANUEL_JSON '.length));\nif (result.error) throw new Error(`${result.number ?? result.id}: ${result.error}`);\nreturn { json: result };"
+      }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000027",
+      "name": "get ticket for export",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [1980, 100],
+      "parameters": {
+        "url": "=https://helpdesk.makerspace-gt.de/api/v1/tickets/{{ $json.id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "credentials": { "httpHeaderAuth": { "id": "manuelZammadApi0", "name": "Zammad API" } }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000028",
+      "name": "get history per ticket",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [2200, 0],
+      "parameters": {
+        "url": "=https://helpdesk.makerspace-gt.de/api/v1/ticket_history/{{ $json.id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "credentials": { "httpHeaderAuth": { "id": "manuelZammadApi0", "name": "Zammad API" } }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000029",
+      "name": "merge ticket data with history",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [2420, 100],
+      "parameters": { "mode": "combine", "combineBy": "combineByPosition", "options": {} }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000030",
+      "name": "ticket and AI value per field",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2640, 100],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Je Gerät nur die Felder für die Kontrolle, daneben der letzte Wert der KI aus der Historie\nconst FIELDS = ['device_type', 'brand', 'device_model', 'power_supply',\n                'year_of_manufacture', 'product_age', 'product_age_qualifier'];\nconst N8N_USER = 3347;  // Benutzer n8n, schreibt künftig die Werte der Websuche\n\nconst ticket = $json;\nconst byAi = entry => entry.sourceable_type === 'AI::Agent' || entry.created_by_id === N8N_USER;\n\nconst out = {\n  id: ticket.id,\n  number: ticket.number,\n  link: `https://helpdesk.makerspace-gt.de/#ticket/zoom/${ticket.id}`,\n  title: ticket.title,\n};\n\nfor (const field of FIELDS) {\n  const last = ticket.history\n    .filter(e => e.object === 'Ticket' && e.type === 'updated' && e.attribute === field && byAi(e))\n    .at(-1);\n  out[field] = ticket[field] ?? '';\n  out[`${field}_by_ai`] = last ? last.value_to ?? '' : '';\n}\n\nreturn { json: out };"
+      }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000031",
+      "name": "read catalog",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [2640, -100],
+      "parameters": { "fileSelector": "/home/node/.n8n-files/evaluations/kategorien.tsv", "options": {} }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000032",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [2860, 0],
+      "parameters": {}
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000033",
+      "name": "add device names from catalog",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [3080, 0],
+      "parameters": {
+        "jsCode": "// Splits devices and catalog file, then adds the name from the catalog to each key\nconst items = $input.all();\nconst fileIndex = items.findIndex(item => item.binary?.data);\nconst text = (await this.helpers.getBinaryDataBuffer(fileIndex, 'data')).toString('utf8');\nconst devices = items.filter(item => !item.binary?.data).map(item => item.json);\n\nconst [head, ...lines] = text.split('\\n').filter(line => line.trim());\nconst columns = head.split('\\t');\nconst catalog = new Map(lines.map(line => {\n  const cells = line.split('\\t');\n  const row = Object.fromEntries(columns.map((column, i) => [column, cells[i] ?? '']));\n  return [row.key, row];\n}));\nconst nameOf = key => key ? catalog.get(key)?.name ?? '(nicht im Katalog)' : '';\n\nreturn devices.map(d => {\n  const { id, number, link, title, device_type, device_type_by_ai, ...details } = d;\n  return { json: {\n    id, number, link, title,\n    device_type,\n    device_type_name: nameOf(device_type),\n    device_type_by_ai,\n    device_type_by_ai_name: nameOf(device_type_by_ai),\n    ...details,\n  } };\n});"
+      }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000034",
+      "name": "Convert to File",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [3300, 0],
+      "parameters": { "options": { "delimiter": "={{ \"\\t\" }}", "headerRow": true } }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-000000000035",
+      "name": "Read/Write Files from Disk",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [3520, 0],
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/home/node/.n8n-files/evaluations/{{ $('set tags').first().json.tags.join('_') }}_control-{{ $now.toFormat(\"yyyy-LL-dd'T'HHmm\") }}.tsv",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [[
+        { "node": "set tags", "type": "main", "index": 0 },
+        { "node": "read catalog", "type": "main", "index": 0 }
+      ]]
+    },
+    "set tags": { "main": [[{ "node": "get tickets with tags", "type": "main", "index": 0 }]] },
+    "get tickets with tags": { "main": [[{ "node": "keep only tickets from group Repairs", "type": "main", "index": 0 }]] },
+    "keep only tickets from group Repairs": { "main": [[{ "node": "drop No-Show Tickets", "type": "main", "index": 0 }]] },
+    "drop No-Show Tickets": {
+      "main": [[
+        { "node": "merge ticket data with tags", "type": "main", "index": 1 },
+        { "node": "get tags per ticket", "type": "main", "index": 0 }
+      ]]
+    },
+    "get tags per ticket": { "main": [[{ "node": "merge ticket data with tags", "type": "main", "index": 0 }]] },
+    "merge ticket data with tags": { "main": [[{ "node": "only keep latest tickets", "type": "main", "index": 0 }]] },
+    "only keep latest tickets": { "main": [[{ "node": "Loop Over Items", "type": "main", "index": 0 }]] },
+    "Loop Over Items": {
+      "main": [
+        [{ "node": "get ticket for export", "type": "main", "index": 0 }],
+        [{ "node": "details 1", "type": "main", "index": 0 }]
+      ]
+    },
+    "details 1": { "main": [[{ "node": "read details 1", "type": "main", "index": 0 }]] },
+    "read details 1": { "main": [[{ "node": "get ticket", "type": "main", "index": 0 }]] },
+    "get ticket": { "main": [[{ "node": "check for brand and device model", "type": "main", "index": 0 }]] },
+    "check for brand and device model": {
+      "main": [
+        [{ "node": "search in SearXNG", "type": "main", "index": 0 }],
+        [{ "node": "details 2", "type": "main", "index": 0 }]
+      ]
+    },
+    "search in SearXNG": { "main": [[{ "node": "build request for Gufo", "type": "main", "index": 0 }]] },
+    "build request for Gufo": { "main": [[{ "node": "ask Gufo", "type": "main", "index": 0 }]] },
+    "ask Gufo": { "main": [[{ "node": "build web search file", "type": "main", "index": 0 }]] },
+    "build web search file": { "main": [[{ "node": "write web search file", "type": "main", "index": 0 }]] },
+    "write web search file": { "main": [[{ "node": "web", "type": "main", "index": 0 }]] },
+    "web": { "main": [[{ "node": "read web", "type": "main", "index": 0 }]] },
+    "read web": { "main": [[{ "node": "details 2", "type": "main", "index": 0 }]] },
+    "details 2": { "main": [[{ "node": "read details 2", "type": "main", "index": 0 }]] },
+    "read details 2": { "main": [[{ "node": "device type", "type": "main", "index": 0 }]] },
+    "device type": { "main": [[{ "node": "read device type", "type": "main", "index": 0 }]] },
+    "read device type": { "main": [[{ "node": "problem", "type": "main", "index": 0 }]] },
+    "problem": { "main": [[{ "node": "read problem", "type": "main", "index": 0 }]] },
+    "read problem": { "main": [[{ "node": "Loop Over Items", "type": "main", "index": 0 }]] },
+    "get ticket for export": {
+      "main": [[
+        { "node": "merge ticket data with history", "type": "main", "index": 1 },
+        { "node": "get history per ticket", "type": "main", "index": 0 }
+      ]]
+    },
+    "get history per ticket": { "main": [[{ "node": "merge ticket data with history", "type": "main", "index": 0 }]] },
+    "merge ticket data with history": { "main": [[{ "node": "ticket and AI value per field", "type": "main", "index": 0 }]] },
+    "ticket and AI value per field": { "main": [[{ "node": "Merge", "type": "main", "index": 0 }]] },
+    "read catalog": { "main": [[{ "node": "Merge", "type": "main", "index": 1 }]] },
+    "Merge": { "main": [[{ "node": "add device names from catalog", "type": "main", "index": 0 }]] },
+    "add device names from catalog": { "main": [[{ "node": "Convert to File", "type": "main", "index": 0 }]] },
+    "Convert to File": { "main": [[{ "node": "Read/Write Files from Disk", "type": "main", "index": 0 }]] }
+  },
+  "pinData": {}
+}

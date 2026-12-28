@@ -31,7 +31,7 @@ Gewählt wird SSH mit festem Skript. Ein Formular in n8n nimmt den Tag des Termi
 . die Liste der Tickets zum Tag, nur Gruppe Repairs ohne No-show und mit dem Tag als letztem Datums-Tag,
 . den Agenten für die Details für alle diese Tickets,
 . für jedes Ticket mit Marke und Bezeichnung die Suche in SearXNG und die Auswertung der Treffer mit Gufo, beides als HTTP-Knoten in n8n,
-. das Schreiben der Ergebnisse der Websuche nach den Regeln von ADR 87,
+. das Schreiben der Ergebnisse der Websuche nach den Regeln von ADR 87. Weil der SSH-Knoten keine Eingabe mitschicken kann, legt n8n die Ergebnisse vorher als `web-<Tag>.json` in seinen Ordner `evaluations/`, und das Skript liest sie dort,
 . noch einmal den Agenten für die Details,
 . den Agenten für die Art.
 

@@ -48,6 +48,8 @@ In der Testinstanz lief das am 15.11.2026 mit Beispiel-Tickets. Datums-Tag, Entf
 * Schlecht, weil die Methode vom Scheduler und von Modellen in Zammad abhängt und nach Updates zu prüfen ist.
 * Schlecht, weil die Daten für die Klimawoche 2024 und den Repair Day 2024 noch zu entscheiden sind.
 
+Nachtrag vom 28.12.2026. Michael Prange benennt die älteren Tags im echten Zammad von Hand auf das volle Datum um, auch die Sondertags wie `2024-Klimawoche`. Anlass ist die Auswertung der KI-Felder je Termin nach xref:0086-satz-tickets-je-auswertung-einfrieren.adoc[ADR 86], die bei `2024-01` beginnt. Als Datum gilt der Termin in `docs/ora/anstiftung/events.tsv`. In Monaten mit zwei Terminen wie September und Oktober 2024 reicht der Monat nicht, dort entscheidet das Ticket.
+
 == Vor- und Nachteile der Optionen
 
 === Trigger mit Platzhalter

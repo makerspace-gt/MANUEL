@@ -5,6 +5,7 @@ ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
 [horizontal]
 Status:: angenommen
 Datum:: 2026-12-28
+Überarbeitet:: 2026-12-28, ein Eintrag in der Checkliste je geändertem Feld statt einem für alle
 Beteiligte:: Michael Prange
 
 == Kontext und Problem
@@ -32,10 +33,10 @@ Gewählt wird ein zweiter Agent, „MANUEL: Review fields“.
 * *Was er sieht.* Titel, alle Nachrichten und Notizen und die aktuellen Werte von Art, Marke, Bezeichnung, Stromversorgung, Baujahr, Alter und Angabe zum Alter. Für die Art bekommt er dieselbe Auswahl wie der Categorizer.
 * *Was er antwortet.* Je Feld leer, wenn der Wert bleibt, einen neuen Wert, wenn die Nachrichten einen anderen klar zeigen, oder `-`, wenn der Wert falsch ist und kein richtiger bekannt ist. `agent_guard.rb` lässt unveränderte und ungültige Werte weg und leert bei `-` das Feld.
 * *Wann er läuft.* Nur über das Makro „Felder prüfen“ im Ticket und bei einem Lauf am Satz eines Termins in der Rails-Konsole ohne Trigger, wie in ADR 87 beschrieben. Kein Trigger startet ihn.
-* *Prüfung.* Hat er etwas geändert, fügt er die Checkliste „MANUEL Felder geprüft“ nach xref:0082-checklisten-je-aktion-der-ki.adoc[ADR 82] an. Ein Mensch hakt sie ab oder nimmt die Änderung zurück. Die Historie zeigt alten und neuen Wert.
+* *Prüfung.* Für jedes Feld, das er ändert, bekommt das Ticket einen eigenen Eintrag in der Checkliste nach xref:0082-checklisten-je-aktion-der-ki.adoc[ADR 82], etwa „Feld Marke von MANUEL von „Philips“ auf „Braun“ geändert geprüft“. Das Muster steht in der Vorlage „MANUEL Felder geprüft“ in {repo}/zammad/texts/checklist.de.txt?plain=1[checklist.de.txt], die Einträge legt {repo}/zammad/agent_guard.rb[agent_guard.rb] an. Ein Mensch hakt jeden Eintrag einzeln ab oder nimmt die Änderung zurück. Ein einziger Eintrag für alle Felder ließ nicht erkennen, was zu prüfen ist und was schon geprüft wurde.
 * *Auswertung.* Seine Änderungen tragen in der Historie den Namen „MANUEL: Review fields“ und lassen sich so von denen der ersten Agenten trennen.
 
-Für den Befund nach xref:0088-defekt-und-loesung-im-feld-befund-zusammenfassen.adoc[ADR 88] gibt es einen eigenen Agenten dieser Art, „MANUEL: Review problem“, mit dem Makro „Befund prüfen“ und der Checkliste „MANUEL Befund geprüft“. So lässt sich der Befund nach der Reparatur neu schreiben, ohne Art und Details anzufassen.
+Für den Befund nach xref:0088-defekt-und-loesung-im-feld-befund-zusammenfassen.adoc[ADR 88] gibt es einen eigenen Agenten dieser Art, „MANUEL: Review problem“, mit dem Makro „Befund prüfen“ und einem Eintrag nach dem Muster der Vorlage „MANUEL Befund geprüft“. So lässt sich der Befund nach der Reparatur neu schreiben, ohne Art und Details anzufassen.
 
 Die Regel aus ADR 75, dass Agenten nichts überschreiben, gilt weiter für die Agenten der Kette nach xref:0090-agenten-und-websuche-als-kette-aus-n8n-starten.adoc[ADR 90], die das Makro „Gerät und Defekt erkennen“ und der Trigger für neue Anfragen starten.
 

@@ -1,0 +1,619 @@
+{
+  "id": "manuelControl001",
+  "name": "Repair Café: Kontrolltabelle erzeugen",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodes": [
+    {
+      "id": "b1a0c002-0000-4000-8000-000000000001",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "b1a0c002-0000-4000-8000-000000000002",
+      "name": "set tags",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b1a0c001-0000-4000-8000-0000000000a1",
+              "name": "tags",
+              "value": "[\"2024-01-06\", \"2024-02-03\", \"2024-03-02\", \"2024-08-03\", \"2024-09-07\", \"2024-09-14\", \"2024-10-05\", \"2024-10-19\", \"2024-11-02\", \"2024-12-07\"]",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b1a0c002-0000-4000-8000-000000000003",
+      "name": "get tickets with tags",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "url": "https://helpdesk.makerspace-gt.de/api/v1/tickets/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "={{ 'tags:(' + $json.tags.map(t => '\"' + t + '\"').join(' OR ') + ')' }}"
+            },
+            {
+              "name": "expand",
+              "value": "true"
+            },
+            {
+              "name": "per_page",
+              "value": "200"
+            }
+          ]
+        },
+        "options": {
+          "pagination": {
+            "pagination": {
+              "parameters": {
+                "parameters": [
+                  {
+                    "type": "qs",
+                    "name": "page",
+                    "value": "={{ $pageCount + 1 }}"
+                  }
+                ]
+              },
+              "paginationCompleteWhen": "responseIsEmpty"
+            }
+          }
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "manuelZammadApi0",
+          "name": "Zammad API"
+        }
+      }
+    },
+    {
+      "id": "b1a0c002-0000-4000-8000-000000000004",
+      "name": "keep only tickets from group Repairs",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        660,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "b1a0c001-0000-4000-8000-0000000000a2",
+              "leftValue": "={{ $json.group }}",
+              "rightValue": "Repairs",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b1a0c002-0000-4000-8000-000000000005",
+      "name": "drop No-Show Tickets",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        880,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "b1a0c001-0000-4000-8000-0000000000a3",
+              "leftValue": "={{ $json.repair_result }}",
+              "rightValue": "No-show",
+              "operator": {
+                "type": "string",
+                "operation": "notStartsWith"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b1a0c002-0000-4000-8000-000000000006",
+      "name": "get tags per ticket",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1100,
+        200
+      ],
+      "parameters": {
+        "url": "https://helpdesk.makerspace-gt.de/api/v1/tags",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "object",
+              "value": "Ticket"
+            },
+            {
+              "name": "o_id",
+              "value": "={{ $json.id }}"
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 10,
+              "batchInterval": 500
+            }
+          }
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "manuelZammadApi0",
+          "name": "Zammad API"
+        }
+      }
+    },
+    {
+      "id": "b1a0c002-0000-4000-8000-000000000007",
+      "name": "merge ticket data with tags",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        1320,
+        300
+      ],
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      }
+    },
+    {
+      "id": "b1a0c002-0000-4000-8000-000000000008",
+      "name": "only keep latest tickets",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        1540,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "b1a0c001-0000-4000-8000-0000000000a4",
+              "leftValue": "={{ $('set tags').first().json.tags.includes($json.tags.filter(t => /^\\d{4}-\\d{2}-\\d{2}$/.test(t)).sort().at(-1)) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b1a0c002-0000-4000-8000-000000000027",
+      "name": "get ticket for export",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1980,
+        100
+      ],
+      "parameters": {
+        "url": "=https://helpdesk.makerspace-gt.de/api/v1/tickets/{{ $json.id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 10,
+              "batchInterval": 500
+            }
+          }
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "manuelZammadApi0",
+          "name": "Zammad API"
+        }
+      }
+    },
+    {
+      "id": "b1a0c002-0000-4000-8000-000000000028",
+      "name": "get history per ticket",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "url": "=https://helpdesk.makerspace-gt.de/api/v1/ticket_history/{{ $json.id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 10,
+              "batchInterval": 500
+            }
+          }
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "manuelZammadApi0",
+          "name": "Zammad API"
+        }
+      }
+    },
+    {
+      "id": "b1a0c002-0000-4000-8000-000000000029",
+      "name": "merge ticket data with history",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        2420,
+        100
+      ],
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      }
+    },
+    {
+      "id": "b1a0c002-0000-4000-8000-000000000030",
+      "name": "ticket and AI value per field",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2640,
+        100
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Je Gerät nur die Felder für die Kontrolle, daneben der letzte Wert der KI aus der Historie\nconst FIELDS = ['device_type', 'brand', 'device_model', 'power_supply',\n                'year_of_manufacture', 'product_age', 'product_age_qualifier'];\n// Ergebnis je Ticket für die Zählung falsch positiv und falsch negativ\nconst RESULT_FIELDS = ['device_type', 'power_supply'];\nconst resultOf = (ai, now) =>\n  !ai && !now ? '' : !ai ? 'nachgetragen' : ai === now ? 'richtig' : !now ? 'gelöscht' : 'korrigiert';\nconst N8N_USER = 3347;  // Benutzer n8n, schreibt künftig die Werte der Websuche\n\nconst ticket = $json;\nconst byAi = entry => entry.sourceable_type === 'AI::Agent' || entry.created_by_id === N8N_USER;\n\nconst out = {\n  id: ticket.id,\n  number: ticket.number,\n  link: `https://helpdesk.makerspace-gt.de/#ticket/zoom/${ticket.id}`,\n  title: ticket.title,\n};\n\nfor (const field of FIELDS) {\n  const last = ticket.history\n    .filter(e => e.object === 'Ticket' && e.type === 'updated' && e.attribute === field && byAi(e))\n    .at(-1);\n  out[field] = ticket[field] ?? '';\n  out[`${field}_by_ai`] = last ? last.value_to ?? '' : '';\n  if (RESULT_FIELDS.includes(field)) out[`${field}_result`] = resultOf(out[`${field}_by_ai`], out[field]);\n}\n\nreturn { json: out };"
+      }
+    },
+    {
+      "id": "b1a0c002-0000-4000-8000-000000000031",
+      "name": "read catalog",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        2640,
+        -100
+      ],
+      "parameters": {
+        "fileSelector": "/home/node/.n8n-files/evaluations/kategorien.tsv",
+        "options": {}
+      }
+    },
+    {
+      "id": "b1a0c002-0000-4000-8000-000000000032",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        2860,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "b1a0c002-0000-4000-8000-000000000033",
+      "name": "add device names from catalog",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3080,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Splits devices and catalog file, then adds the name from the catalog to each key\nconst items = $input.all();\nconst fileIndex = items.findIndex(item => item.binary?.data);\nconst text = (await this.helpers.getBinaryDataBuffer(fileIndex, 'data')).toString('utf8');\nconst devices = items.filter(item => !item.binary?.data).map(item => item.json);\n\nconst [head, ...lines] = text.split('\\n').filter(line => line.trim());\nconst columns = head.split('\\t');\nconst catalog = new Map(lines.map(line => {\n  const cells = line.split('\\t');\n  const row = Object.fromEntries(columns.map((column, i) => [column, cells[i] ?? '']));\n  return [row.key, row];\n}));\nconst nameOf = key => key ? catalog.get(key)?.name ?? '(nicht im Katalog)' : '';\n\nreturn devices.map(d => {\n  const { id, number, link, title, device_type, device_type_by_ai, ...details } = d;\n  return { json: {\n    id, number, link, title,\n    device_type,\n    device_type_name: nameOf(device_type),\n    device_type_by_ai,\n    device_type_by_ai_name: nameOf(device_type_by_ai),\n    ...details,\n  } };\n});"
+      }
+    },
+    {
+      "id": "b1a0c002-0000-4000-8000-000000000034",
+      "name": "Convert to File",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        3300,
+        0
+      ],
+      "parameters": {
+        "options": {
+          "delimiter": "={{ \"\\t\" }}",
+          "headerRow": true
+        }
+      }
+    },
+    {
+      "id": "b1a0c002-0000-4000-8000-000000000035",
+      "name": "Read/Write Files from Disk",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        3520,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/home/node/.n8n-files/evaluations/{{ $('set tags').first().json.tags.join('_') }}_control-{{ $now.toFormat(\"yyyy-LL-dd'T'HHmm\") }}.tsv",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "set tags",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "read catalog",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set tags": {
+      "main": [
+        [
+          {
+            "node": "get tickets with tags",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get tickets with tags": {
+      "main": [
+        [
+          {
+            "node": "keep only tickets from group Repairs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "keep only tickets from group Repairs": {
+      "main": [
+        [
+          {
+            "node": "drop No-Show Tickets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "drop No-Show Tickets": {
+      "main": [
+        [
+          {
+            "node": "merge ticket data with tags",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "get tags per ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get tags per ticket": {
+      "main": [
+        [
+          {
+            "node": "merge ticket data with tags",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "merge ticket data with tags": {
+      "main": [
+        [
+          {
+            "node": "only keep latest tickets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "only keep latest tickets": {
+      "main": [
+        [
+          {
+            "node": "get ticket for export",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get ticket for export": {
+      "main": [
+        [
+          {
+            "node": "merge ticket data with history",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "get history per ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get history per ticket": {
+      "main": [
+        [
+          {
+            "node": "merge ticket data with history",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "merge ticket data with history": {
+      "main": [
+        [
+          {
+            "node": "ticket and AI value per field",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ticket and AI value per field": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "read catalog": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "add device names from catalog",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "add device names from catalog": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {}
+}

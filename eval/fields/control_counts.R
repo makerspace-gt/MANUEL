@@ -4,7 +4,8 @@
 # The table holds real tickets, so it and the results stay out of the repository, see ADR 2.
 #
 # For each ticket and field the last value set by the AI is compared with the current value after
-# the human review:
+# the human review. The column _by_ai holds what an AI agent, the web search (user n8n) or the catalog
+# suggestions of ADR 76 (user System) wrote last, so every value set by the machine counts:
 #   same value            true positive for that value
 #   both set, different   false positive for the AI value, false negative for the current value
 #   only a current value  false negative for the current value, the AI left the field empty

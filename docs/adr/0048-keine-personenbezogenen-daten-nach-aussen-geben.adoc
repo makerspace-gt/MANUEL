@@ -6,7 +6,7 @@ ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
 Status:: angenommen
 Datum:: 2026-11-13
 Beteiligte:: Michael Prange
-Überarbeitet:: 2026-12-23, Websuche in Open WebUI als weiterer Weg nach xref:0083-websuche-in-open-webui-ueber-searxng.adoc[ADR 83], und 2026-12-27, Websuche für die Details nach xref:0087-art-nach-den-details-bestimmen-und-details-per-websuche-ergaenzen.adoc[ADR 87]
+Überarbeitet:: 2026-12-23, Websuche in Open WebUI als weiterer Weg nach xref:0083-websuche-in-open-webui-ueber-searxng.adoc[ADR 83], und 2026-12-27, Websuche für die Details nach xref:0087-art-nach-den-details-bestimmen-und-details-per-websuche-ergaenzen.adoc[ADR 87], 2026-12-30 ohne Bezeichnung mit dem Namen der Art
 
 == Kontext und Problem
 
@@ -31,7 +31,7 @@ Gewählt wird die zweite Option. Der Grundsatz lautet „Keine personenbezogenen
 
 * *Vorher prüfen.* Was hinausgeht, ist vorher nach ADR 38 anonymisiert oder ein Ausschnitt ohne Personenbezug, etwa Marke und Modell nach ADR 35.
 * *Freitext gilt als persönlich.* Ein Freitext wie der Defekt gilt als personenbezogen, bis er geprüft ist. Gäste schreiben darin auch Namen, Adressen oder Telefonnummern.
-* *Jeder Weg hat ein ADR.* Jeder Weg nach außen steht in einem ADR mit Empfänger und Feldern. Bisher sind das ADR 35 für SearXNG und iFixit, ADR 36 für Restarters, ADR 38 und xref:0039-nur-tickets-von-2025-und-2026-anonymisieren.adoc[ADR 39] für die Veröffentlichung sowie xref:0083-websuche-in-open-webui-ueber-searxng.adoc[ADR 83] für die Websuche in Open WebUI. Seit dem 27.12.2026 kommt xref:0087-art-nach-den-details-bestimmen-und-details-per-websuche-ergaenzen.adoc[ADR 87] dazu, die Websuche von n8n mit Marke und Bezeichnung für die Details eines Geräts.
+* *Jeder Weg hat ein ADR.* Jeder Weg nach außen steht in einem ADR mit Empfänger und Feldern. Bisher sind das ADR 35 für SearXNG und iFixit, ADR 36 für Restarters, ADR 38 und xref:0039-nur-tickets-von-2025-und-2026-anonymisieren.adoc[ADR 39] für die Veröffentlichung sowie xref:0083-websuche-in-open-webui-ueber-searxng.adoc[ADR 83] für die Websuche in Open WebUI. Seit dem 27.12.2026 kommt xref:0087-art-nach-den-details-bestimmen-und-details-per-websuche-ergaenzen.adoc[ADR 87] dazu, die Websuche von n8n mit Marke und Bezeichnung für die Details eines Geräts. Seit dem 30.12.2026 geht ohne Bezeichnung statt ihrer der Name der Art aus dem Katalog mit, der nichts über eine Person sagt.
 * *Auswertung bleibt lokal.* Echte Ticketdaten werden weiter nur lokal ausgewertet, xref:0002-echte-ticketdaten-nur-lokal-auswerten.adoc[ADR 2] gilt.
 * *Frontier-Modelle.* Schwierige Fälle an große Modelle in der Cloud zu geben, etwa über OpenRouter, ist damit denkbar, aber nicht entschieden. Die Idee steht im Ausblick des PLAN.
 

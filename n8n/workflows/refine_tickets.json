@@ -96,6 +96,12 @@
               "leftValue": "={{ $json.repair_result }}",
               "rightValue": "No-show",
               "operator": { "type": "string", "operation": "notStartsWith" }
+            },
+            {
+              "id": "b1a0c001-0000-4000-8000-0000000000a7",
+              "leftValue": "={{ $json.repair_result }}",
+              "rightValue": "",
+              "operator": { "type": "string", "operation": "notEmpty", "singleValue": true }
             }
           ],
           "combinator": "and"

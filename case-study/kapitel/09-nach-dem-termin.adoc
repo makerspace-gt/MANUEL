@@ -89,7 +89,7 @@ Dieser Abschnitt wird ausformuliert, wenn die Vorschau mit dem Team durchgesehen
 * Die Ergebnisse werden dem Standard zugeordnet. Sechs Gründe entsprechen genau den sechs Hindernissen.
 * Der eine Laufzettel von 2025 bei der anstiftung bleibt draußen.
 * Gesendet wird erst nach Freigabe, zuerst ein Termin zur Probe.
-* Für das Pflichtfeld `problem` gibt es künftig ein einziges Feld „Befund“. Die zwei Felder zum Defekt nahmen Platz weg, und unklar war, was wo hingehört, die Lösung schreiben Coordinators ohnehin als Notiz. Ein KI-Agent fasst Anmeldung und Notizen zum Befund zusammen, in ganzen Sätzen mit der Art des Geräts und dem Ergebnis der Reparatur <<adr-0088>>.
+* Für das Pflichtfeld `problem` gibt es künftig ein einziges Feld „Befund“. Die zwei Felder zum Defekt nahmen Platz weg, und unklar war, was wo hingehört, die Lösung schreiben Coordinators ohnehin als Notiz. Ein KI-Agent fasst Anmeldung und Notizen zum Befund zusammen, in ganzen Sätzen mit der Art des Geräts und dem Ergebnis der Reparatur. Das Ergebnis steht genau einmal, ohne Angabe zum Defekt bleibt das Feld leer <<adr-0088>>.
 
 [[eigene-partnerschaft]]
 === Eigener Partner der Alliance werden

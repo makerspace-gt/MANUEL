@@ -10,8 +10,8 @@
 #   only a current value  false negative for the current value, the AI left the field empty
 #   only an AI value      false positive for the AI value, a human removed it
 #
-# Writes next to the table counts.tsv (one row per field and value), totals.tsv (one row per field),
-# corrections.tsv (every ticket where AI value and current value differ) and lauf.json.
+# Writes next to the table, named after it, _counts.tsv (one row per field and value), _totals.tsv (one row
+# per field), _corrections.tsv (every ticket where AI value and current value differ) and lauf.json.
 #
 # Run in the repository root, see docs/adr/0049-daten-mit-r-auswerten.adoc:
 #   toolbox run -c manuel-r Rscript eval/fields/control_counts.R eval/results/<dir>/<table>.tsv
@@ -26,7 +26,6 @@ source("eval/r/lauf.R")
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) != 1) stop("Aufruf: Rscript eval/fields/control_counts.R <Kontrolltabelle.tsv>")
 input <- args[[1]]
-out_dir <- dirname(input)
 table <- read_tsv(input, col_types = cols(.default = col_character()), na = "")
 
 # Options of power_supply as in zammad/objects.rb
@@ -85,7 +84,8 @@ corrections <- pairs |>
   transmute(number, field, ai, ai_name = name_of(field, ai), now, now_name = name_of(field, now)) |>
   arrange(field, now_name, number)
 
-outputs <- file.path(out_dir, c("counts.tsv", "totals.tsv", "corrections.tsv"))
+# Named after the table, so several tables in one directory keep their own results
+outputs <- paste0(sub("\\.tsv$", "", input), c("_counts.tsv", "_totals.tsv", "_corrections.tsv"))
 write_tsv(counts, outputs[[1]], na = "")
 write_tsv(totals, outputs[[2]], na = "")
 write_tsv(corrections, outputs[[3]], na = "")

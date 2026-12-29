@@ -21,7 +21,7 @@
       "parameters": {
         "assignments": {
           "assignments": [
-            { "id": "b1a0c001-0000-4000-8000-0000000000a1", "name": "tags", "value": "[\"2024-01-06\", \"2024-02-03\", \"2024-03-02\", \"2024-08-03\", \"2024-09-07\", \"2024-09-14\", \"2024-10-05\", \"2024-10-19\", \"2024-11-02\", \"2024-12-07\"]", "type": "array" }
+            { "id": "b1a0c001-0000-4000-8000-0000000000a1", "name": "tags", "value": "[\"2025-01-04\", \"2025-02-01\", \"2025-03-01\"]", "type": "array" }
           ]
         },
         "options": {}
@@ -83,7 +83,7 @@
     },
     {
       "id": "b1a0c001-0000-4000-8000-000000000005",
-      "name": "drop No-Show Tickets",
+      "name": "drop No-Show Tickets and Tickets without Result",
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2.4,
       "position": [880, 300],
@@ -380,8 +380,8 @@
     },
     "set tags": { "main": [[{ "node": "get tickets with tags", "type": "main", "index": 0 }]] },
     "get tickets with tags": { "main": [[{ "node": "keep only tickets from group Repairs", "type": "main", "index": 0 }]] },
-    "keep only tickets from group Repairs": { "main": [[{ "node": "drop No-Show Tickets", "type": "main", "index": 0 }]] },
-    "drop No-Show Tickets": {
+    "keep only tickets from group Repairs": { "main": [[{ "node": "drop No-Show Tickets and Tickets without Result", "type": "main", "index": 0 }]] },
+    "drop No-Show Tickets and Tickets without Result": {
       "main": [[
         { "node": "merge ticket data with tags", "type": "main", "index": 1 },
         { "node": "get tags per ticket", "type": "main", "index": 0 }

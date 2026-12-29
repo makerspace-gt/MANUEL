@@ -5,7 +5,7 @@ ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
 [horizontal]
 Status:: angenommen
 Datum:: 2026-12-28
-Überarbeitet:: 2026-12-28, die Websuche läuft im Skript statt in Knoten von n8n und je Marke und Bezeichnung nur einmal
+Überarbeitet:: 2026-12-28, die Websuche läuft im Skript statt in Knoten von n8n und je Marke und Bezeichnung nur einmal, 2026-12-29 nur Tickets mit Ergebnis
 Beteiligte:: Michael Prange
 
 == Kontext und Problem
@@ -27,7 +27,7 @@ Den Lauf am Satz vom 06.01.2024 nach xref:0087-art-nach-den-details-bestimmen-un
 
 == Entscheidung
 
-Gewählt wird SSH mit festem Skript. n8n nimmt den Tag des Termins an und sucht die Tickets dazu wie die Auswertung nach xref:0086-satz-tickets-je-auswertung-einfrieren.adoc[ADR 86], Gruppe Repairs, ohne No-show und nur, wenn das Gerät später nicht wiederkommt, der Tag also der letzte Datums-Tag ist. Für jedes Ticket ruft der Workflow dann nacheinander auf
+Gewählt wird SSH mit festem Skript. n8n nimmt den Tag des Termins an und sucht die Tickets dazu wie die Auswertung nach xref:0086-satz-tickets-je-auswertung-einfrieren.adoc[ADR 86], Gruppe Repairs, nur mit eingetragenem Ergebnis, ohne No-show und nur, wenn das Gerät später nicht wiederkommt, der Tag also der letzte Datums-Tag ist. Für jedes Ticket ruft der Workflow dann nacheinander auf
 
 . den Agenten für die Details,
 . die Websuche. Bei Marke und Bezeichnung fragt das Skript SearXNG nach genau diesen beiden Angaben, lässt Gufo die Treffer auswerten und schreibt das Ergebnis nach den Regeln von ADR 87. Ohne eine der beiden Angaben ändert der Schritt nichts. Steht am Ticket schon die Notiz einer Websuche nach derselben Marke und Bezeichnung, überspringt er die Suche, damit ein wiederholter Lauf keine weiteren Notizen anlegt. Haben ein Agent oder ein Mensch eine der beiden Angaben geändert, sucht er neu,

@@ -49,34 +49,37 @@ pairs <- bind_rows(
 
 hits <- bind_rows(
   pairs |> filter(!is.na(now)) |> transmute(field, value = now, kind = "occurs"),
-  pairs |> filter(!is.na(ai), !differ) |> transmute(field, value = ai, kind = "tp"),
-  pairs |> filter(!is.na(ai), differ) |> transmute(field, value = ai, kind = "fp"),
-  pairs |> filter(!is.na(now), differ) |> transmute(field, value = now, kind = "fn")
+  pairs |> filter(!is.na(ai), !differ) |> transmute(field, value = ai, kind = "true_positive"),
+  pairs |> filter(!is.na(ai), differ) |> transmute(field, value = ai, kind = "false_positive"),
+  pairs |> filter(!is.na(now), differ) |> transmute(field, value = now, kind = "false_negative")
 )
 
 rates <- function(d) {
-  mutate(d, precision = round(tp / (tp + fp), 2), recall = round(tp / (tp + fn), 2))
+  mutate(d,
+         precision = round(true_positive / (true_positive + false_positive), 2),
+         recall = round(true_positive / (true_positive + false_negative), 2))
 }
 
 counts <- hits |>
   count(field, value, kind) |>
-  complete(nesting(field, value), kind = c("occurs", "tp", "fp", "fn"), fill = list(n = 0)) |>
+  complete(nesting(field, value), kind = c("occurs", "true_positive", "false_positive", "false_negative"),
+           fill = list(n = 0)) |>
   pivot_wider(names_from = kind, values_from = n) |>
   left_join(labels, by = c("field", "value")) |>
-  select(field, value, name, occurs, tp, fp, fn) |>
+  select(field, value, name, occurs, true_positive, false_positive, false_negative) |>
   rates() |>
-  arrange(field, desc(fp + fn), desc(occurs), value)
+  arrange(field, desc(false_positive + false_negative), desc(occurs), value)
 
 totals <- pairs |>
   group_by(field) |>
   summarise(tickets = n(),
             both_empty = sum(is.na(ai) & is.na(now)),
-            tp = sum(!is.na(ai) & !differ),
+            true_positive = sum(!is.na(ai) & !differ),
             changed = sum(!is.na(ai) & !is.na(now) & differ),
             added = sum(is.na(ai) & !is.na(now)),
             removed = sum(!is.na(ai) & is.na(now)),
             .groups = "drop") |>
-  mutate(fp = changed + removed, fn = changed + added) |>
+  mutate(false_positive = changed + removed, false_negative = changed + added) |>
   rates()
 
 name_of <- function(f, v) labels$name[match(paste(f, v), paste(labels$field, labels$value))]
@@ -93,4 +96,4 @@ write_tsv(corrections, outputs[[3]], na = "")
 write_run(outputs[[1]], inputs = input, outputs = outputs)
 
 print(totals, width = Inf)
-print(head(filter(counts, fp + fn > 0), 20), width = Inf)
+print(head(filter(counts, false_positive + false_negative > 0), 20), width = Inf)

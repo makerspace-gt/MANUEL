@@ -1,0 +1,107 @@
+number	field	ai	ai_name	now	now_name
+171557	device_type	33.34.435	DVD-/Blu-ray-Player	13.30.436	CD-Player
+171717	device_type	33.34.435	DVD-/Blu-ray-Player	13.30.436	CD-Player
+172150	device_type	16.16.406	Laptop / Notebook	32.44.1549	Interaktives Lernspielzeug
+171847	device_type	15.40.539	LED-Licht/LED-Leuchte	15.40.1584	Kerze, elektrisch
+172262	device_type	11.24.459	Kopfhörer	11.24.459.1	Kopfhörer, In-Ear
+171722	device_type	28.46.467	Waage, elektrisch	29.42.923	Küchenwaage
+171514	device_type	28.46.1130	Funkfernbedienung	17.46.1843	Lattenrost, elektrisch
+171406	device_type	16.16.406	Laptop / Notebook	102.50.925	Personenwaage
+171724	device_type	34.45.1045	Handstaubsauger	34.45.402	Staubsauger
+171845	device_type	101.49.552	Puppe	40.9.879	Steamer
+172563	device_type	14.39.401	Wasserkocher	40.9.879	Steamer
+171542	device_type	15.40.399	Lampe	15.40.889	Tischlampe
+171485	power_supply			mains	230 V
+171511	power_supply			mains	230 V
+171514	power_supply	battery	Batterie	mains	230 V
+171528	power_supply			mains	230 V
+171542	power_supply			mains	230 V
+171555	power_supply			mains	230 V
+171567	power_supply			mains	230 V
+171639	power_supply			mains	230 V
+171751	power_supply			mains	230 V
+171798	power_supply			mains	230 V
+171845	power_supply	none	ohne Kabel (Mechanik)	mains	230 V
+171846	power_supply			mains	230 V
+171888	power_supply			mains	230 V
+171941	power_supply			mains	230 V
+171978	power_supply			mains	230 V
+171995	power_supply			mains	230 V
+171996	power_supply			mains	230 V
+172003	power_supply			mains	230 V
+172004	power_supply			mains	230 V
+172068	power_supply			mains	230 V
+172080	power_supply			mains	230 V
+172156	power_supply			mains	230 V
+172160	power_supply			mains	230 V
+172167	power_supply			mains	230 V
+172282	power_supply			mains	230 V
+172305	power_supply			mains	230 V
+172308	power_supply			mains	230 V
+171561	power_supply			rechargeable	Akku
+171617	power_supply			rechargeable	Akku
+171828	power_supply			rechargeable	Akku
+171834	power_supply			rechargeable	Akku
+172307	power_supply			rechargeable	Akku
+172380	power_supply			rechargeable	Akku
+171406	power_supply	adapter	mit Netzteil	battery	Batterie
+171847	power_supply			battery	Batterie
+172073	power_supply			battery	Batterie
+172086	power_supply	none	ohne Kabel (Mechanik)	battery	Batterie
+172150	power_supply			battery	Batterie
+172208	power_supply	none	ohne Kabel (Mechanik)	battery	Batterie
+172289	power_supply			battery	Batterie
+171497	power_supply			adapter	mit Netzteil
+171825	power_supply			adapter	mit Netzteil
+171864	power_supply			adapter	mit Netzteil
+172046	power_supply			adapter	mit Netzteil
+171722	power_supply	battery	Batterie	none	ohne Kabel (Mechanik)
+171724	power_supply	rechargeable	Akku		
+171823	power_supply	mains	230 V		
+171409	product_age_qualifier	at_least	mindestens	about	etwa
+171504	product_age_qualifier	at_least	mindestens	about	etwa
+171991	product_age_qualifier			about	etwa
+171995	product_age_qualifier	at_most	höchstens	about	etwa
+172073	product_age_qualifier			about	etwa
+172162	product_age_qualifier	at_least	mindestens	about	etwa
+172046	product_age_qualifier			exact	genau
+171409	product_age	9		7	
+171693	product_age	7		5	
+171707	product_age	6		4	
+171763	product_age	24		22	
+171991	product_age			27	
+171995	product_age	67		48	
+172003	product_age	67		26	
+172046	product_age			12	
+172073	product_age			1	
+172162	product_age	8		6	
+171409	year_of_manufacture			2017	
+171504	year_of_manufacture			2021	
+171567	year_of_manufacture			1994	
+171693	year_of_manufacture			2019	
+171707	year_of_manufacture			2020	
+171763	year_of_manufacture			2002	
+171991	year_of_manufacture			1997	
+171995	year_of_manufacture			1976	
+172003	year_of_manufacture			1998	
+172046	year_of_manufacture			2012	
+172073	year_of_manufacture			2023	
+172162	year_of_manufacture			2018	
+171409	problem	Die Soundbar geht nicht an. Der Gast besorgt ein Ersatzteil.		Die Soundbar geht nicht an. Es muss ein Ersatzteil besorgt werden.	
+171521	problem	Das elektrische Adventslicht, das zu Advent ins Fenster gestellt wird, funktioniert nicht mehr. Der Gast besorgt ein Ersatzteil.		Das elektrische Adventslicht, das zu Advent ins Fenster gestellt wird, funktioniert nicht mehr. Es muss ein Ersatzteil besorgt werden.	
+171526	problem	In der Tischlampe ist statt einer Birne eine Scheibe verbaut. Konnte repariert werden.		In der Tischlampe wird das Licht über eine Scheibe gestreut. Konnte repariert werden.	
+171560	problem	Die Küchenmaschine läuft nicht, wenn die Schüssel eingesetzt wird. Der Schalter war defekt und wurde repariert. Konnte repariert werden.		Die Küchenmaschine läuft nicht, wenn die Schüssel eingesetzt wird. Der Schalter war defekt und wurde repariert.	
+171567	problem	Das CD-Laufwerk des Ghettoblasters ist defekt. Konnte repariert werden.		Das CD-Laufwerk der Musikanlage ist defekt. Konnte repariert werden.	
+171570	problem	Es kommt kein Wasser mehr durch den Kaffeevollautomaten. Entkalken hat nicht funktioniert. Die Dichtung wurde getauscht, jedoch war das Ersatzteil nicht verfügbar. Der Gast besorgt ein Ersatzteil.		Es kommt kein Wasser mehr durch den Kaffeevollautomaten. Entkalken hat nicht funktioniert. Die Dichtung wurde getauscht. Es muss noch ein Ersatzteil besorgt werden.	
+171711	problem	Im Schredder steckt ein Teil fest, das sich nicht ohne Spezialwerkzeug entfernen lässt. Die Wartezeit war zu lang. Der Gast hat den Schredder nicht reparieren lassen.		Im Schredder steckt ein Teil fest, das sich nicht ohne Spezialwerkzeug entfernen lässt. Die Wartezeit war zu lang, daher wurde das Gerät nicht repariert.	
+171714	problem	Die Druckfunktion des Druckers funktioniert nicht. Die Wartezeit war zu lang.		Die Druckfunktion des Druckers funktioniert nicht. Wurde nicht repariert. Die Wartezeit war zu lang.	
+171727	problem	Das Dampfbügeleisen heizt ununterbrochen und schaltet nicht ab. Es fehlt ein Hilfsmittel oder Zubehör, daher wurde die Reparatur verschoben.		Das Dampfbügeleisen heizt ununterbrochen und schaltet nicht ab. Es fehlt ein Hilfsmittel oder Zubehör, um das Gerät zu öffnen, daher wurde die Reparatur verschoben.	
+171837	problem	Keine Details zum Defekt der Kaffeemaschine bekannt. Konnte repariert werden.			
+171838	problem	Keine Details zum Defekt bekannt. Konnte repariert werden.			
+171840	problem	Keine Details zum Defekt bekannt. Konnte repariert werden.			
+171896	problem	Das Radio des Gastes hat möglicherweise schlechte Kontakte, die mit Kontaktspray behandelt werden könnten. Es konnte teilweise repariert werden.		Die Kontakte des Radios wurden mit Kontaktspray behandelt. Es konnte teilweise repariert werden.	
+172005	problem	Die Bedienung des Handys war für den Gast erschwert. Die Einstellungen wurden angepasst, sodass das Handy wieder leichter bedienbar ist. Konnte repariert werden.		Die Bedienung des Handys war erschwert. Die Einstellungen wurden angepasst, sodass das Handy wieder leichter bedienbar ist. Konnte repariert werden.	
+172099	problem	Die Soundbar gibt keinen Ton mehr von sich. Ein Ersatzteil wird vom Gast besorgt.		Die Soundbar gibt keinen Ton mehr von sich. Ein Ersatzteil wird besorgt.	
+172292	problem	Die Kapselmaschine ist unten am Auslauf undicht, die Dichtung ist verschlissen. Der Gast besorgt ein Ersatzteil.		Die Kapselmaschine ist unten am Auslauf undicht, die Dichtung ist verschlissen. Es wird ein Ersatzteil besorgt.	
+172305	problem	Der FI des Toasters löst aus. Nach dem Nachziehen der Schrauben konnte das Gerät repariert werden.		Der Toaster löste den FI-Schalter aus. Durch Nachziehen der Schrauben konnte der Körperschluss behoben werden.	
+172541	problem	Das Netbook ist defekt. Es fehlte ein Werkzeug oder Zubehörteil für die Reparatur. Konnte nicht repariert werden.		Am Netbook ist ein Stecker herausgezogen. Für die Reparatur fehlte ein Werkzeug oder Zubehörteil. Das Netbook konnte nicht repariert werden.	

@@ -144,7 +144,7 @@ Die Agenten werden nicht am Schreibtisch verbessert, sondern an echten Terminen.
 |Baujahr |– |0 % |– |0 %
 |===
 
-Die beiden Runden sind nicht direkt vergleichbar. Es sind andere Geräte, Runde 2 lief schon mit den Regeln aus Runde 1, und beim Befund zählt jede Änderung als falsch, auch eine kleine. Die Summen liegen unter {repo}/eval/results/control-2024/totals.tsv[control-2024] und {repo}/eval/results/control-2025-q1/totals.tsv[control-2025-q1], je Eintrag des Katalogs in `counts.tsv` daneben.
+Die beiden Runden sind nicht direkt vergleichbar. Es sind andere Geräte, Runde 2 lief schon mit den Regeln aus Runde 1, und beim Befund zählt jede Änderung als falsch, auch eine kleine. Die Summen liegen unter {repo}/eval/results/control-2024/totals.tsv[control-2024] und {repo}/eval/results/control-2025-q1/totals.tsv[control-2025-q1], daneben je Eintrag des Katalogs in `counts.tsv`, je Ticket in `control.tsv` und die Korrekturen in `corrections.tsv` <<adr-0002>>.
 
 .Kontrolle der zehn Termine von 2024
 image::../../docs/grafiken/kontrolle-2024-hell.svg[Wie oft MANUEL 2024 richtig lag,width=100%]

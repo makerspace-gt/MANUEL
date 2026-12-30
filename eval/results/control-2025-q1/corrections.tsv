@@ -1,0 +1,50 @@
+number	field	ai	ai_name	now	now_name
+172869	device_type	29.42.1242	Küchengerät	29.42.841	Crepesgerät
+172637	device_type	29.42.470	Milchaufschäumer	37.42.425	Handmixer
+173129	device_type			19.25.407	Handy
+172882	device_type	18.46.1238	Platine	36.10.431	Kaffeevollautomat
+172927	device_type	2.46.578	Kabel	3.36.557	Lichterkette
+172642	device_type	28.46.1267	Haushaltsgerät	18.46.1848	Schuhputzgerät
+173119	device_type	26.33.570	Beamer	26.33.1753	Space-Projektor
+173096	device_type	24.41.577	Kettensäge	24.41.571	Stichsäge
+172570	device_type	2.46.578	Kabel	2.46.926	Verlängerungskabel
+172562	power_supply			mains	230 V
+172570	power_supply	none	ohne Kabel (Mechanik)	mains	230 V
+172637	power_supply			mains	230 V
+172648	power_supply			mains	230 V
+172651	power_supply			mains	230 V
+172869	power_supply			mains	230 V
+172913	power_supply			mains	230 V
+172928	power_supply			mains	230 V
+173035	power_supply			mains	230 V
+173105	power_supply			mains	230 V
+173122	power_supply			mains	230 V
+173123	power_supply			mains	230 V
+172861	power_supply			rechargeable	Akku
+172926	power_supply			rechargeable	Akku
+173021	power_supply			rechargeable	Akku
+173129	power_supply			rechargeable	Akku
+172840	power_supply			battery	Batterie
+172593	power_supply			adapter	mit Netzteil
+172927	power_supply	none	ohne Kabel (Mechanik)	adapter	mit Netzteil
+173095	power_supply	mains	230 V	adapter	mit Netzteil
+173119	power_supply			adapter	mit Netzteil
+172642	power_supply	mains	230 V		
+173087	year_of_manufacture			2018	
+173095	year_of_manufacture			2003	
+173096	year_of_manufacture			2019	
+173104	year_of_manufacture			2009	
+172567	problem	Der Beamer schaltet sich nach kurzer Zeit wieder ab. Es liegen keine Reparaturinformationen vor, daher ist das Ergebnis nicht bekannt.		Der Beamer schaltet sich nach kurzer Zeit wieder ab. Es konnte nicht repariert werden, da notwendigen Reparaturinformationen nicht verfügbar sind.	
+172637	problem	Ein Teil des Sahneschlägers klebte. Konnte repariert werden.		Ein Teil des Sahneschlägers muss geklebt werden. Konnte repariert werden.	
+172654	problem	Das Zerkleinerungsgerät ist defekt. Das Gerät konnte nicht geöffnet werden, daher wurde es nicht repariert.		Der Zerkleinerer konnte nicht geöffnet werden. Daher wurde es nicht repariert.	
+172691	problem	Der Fön hatte einen Wackelkontakt. Das Kabel wurde eingekürzt, sodass der Wackelkontakt behoben wurde. Konnte repariert werden.		Der Föhn hatte einen Wackelkontakt. Das Kabel wurde eingekürzt, sodass der Wackelkontakt behoben wurde. Konnte repariert werden.	
+172756	problem	Im Aktenvernichter ist ein Kunststoffzahnrad zerbrochen. Das Ersatzteil ist nicht erhältlich, daher konnte das Gerät nicht repariert werden.		Im Aktenvernichter wurdenn zu viele Blätter reingesteckt. Ein Kunststoffzahnrad ist zerbrochen. Das Ersatzteil ist nicht erhältlich, daher konnte das Gerät nicht repariert werden.	
+172840	problem	Die Waage zeigt beim Benutzen immer einen Fehler an und die Sicherung fliegt heraus. Das Gerät wurde nicht repariert.		Die Waage zeigt beim Benutzen immer einen Fehler an. Das Gerät wurde nicht repariert.	
+172927	problem	Das Diodenkabel hatte einen losen Stecker. Der Stecker wurde neu angelötet. Konnte repariert werden.		Die Lichterkette hatte einen losen Stecker. Der Stecker wurde neu angelötet. Konnte repariert werden.	
+172928	problem	Die Radioanlage rauschte durch eine andere Antenne. Das Problem konnte behoben werden.		Die Radioanlage rauschte, seitdem eine andere Antenne angebaut wurde. Das Problem konnte behoben werden.	
+172931	problem	Das Kabel der Föhn hat einen Bruch. Das Kabel wurde gekürzt, daher konnte der Föhn repariert werden.		Das Kabel des Föhns hat einen Bruch. Das Kabel wurde gekürzt. Damit konnte der Föhn repariert werden.	
+173021	problem	Das Einstellrädchen für die Längenverstellung des Barttrimmers hat sich gelöst, ein kleiner Metallhaken zur Arretierung ist herausgerutscht. Es gibt keine Notiz über eine durchgeführte Reparatur. Das Gerät wurde nicht repariert.		Das Einstellrädchen für die Längenverstellung des Barttrimmers hat sich gelöst, ein kleiner Metallhaken zur Arretierung ist herausgerutscht. Das Gerät wurde nicht repariert.	
+173095	problem	Die Auto-Endstufe schaltet nicht mehr ein. Es gibt keine weiteren Angaben zum Ergebnis der Reparatur.		Die Auto-Endstufe schaltet nicht mehr ein. Es gibt keine weiteren Angaben zum Befund der Reparatur.	
+173122	problem	Ergebnis nicht bekannt.		Reparatur gelungen.	
+173123	problem			Reparatur gelungen.	
+173129	problem			Es konnte nicht herausgefunden werden, was mit dem Handy nicht stimmt, daher wurde es nicht repariert.	

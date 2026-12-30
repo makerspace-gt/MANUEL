@@ -108,7 +108,49 @@ image::../../docs/grafiken/einordnung-verfahren-hell.svg[Trefferquote der Verfah
 * Weil Makro und Trigger mehrere Agenten gleichzeitig starten, steuert seit dem 28.12.2026 ein Workflow in n8n die Reihenfolge. Erst die Details, dann die Websuche, danach noch einmal die Details mit den Treffern, dann die Art und zuletzt der Befund <<adr-0090>>.
 * Werte, die schon falsch im Ticket stehen, berichtigt ein zweiter Agent auf Klick oder für einen ganzen Termin. Er darf überschreiben und leeren und legt dafür je geändertem Feld einen Eintrag in der Checkliste an. Für den Befund gibt es einen eigenen <<adr-0089>>.
 * Den Lauf am Satz eines Termins startet ein Workflow in n8n von Hand mit dem Tag. Die Schritte in Zammad laufen per SSH über ein festes Skript ohne Trigger, auch die Websuche, die je Marke und Bezeichnung nur einmal läuft. Die Agenten dürfen dabei einmalig überschreiben, jede Änderung bekommt einen Eintrag in der Checkliste <<adr-0091>>.
-* Die Kontrolle der drei Termine aus dem ersten Quartal 2025 zeigte, was am häufigsten von Hand nachkam. Die Stromversorgung fehlte bei offensichtlichen Geräten wie Nähmaschine oder Handy, weil der Agent sie nicht aus der Art schließen durfte. Seitdem trägt er die übliche ein, Geräte am Fahrrad oder im Auto mit Netzteil. Der Categorizer wählte oft das defekte Teil oder einen Oberbegriff und sieht seitdem auch Marke und Bezeichnung. Im Befund fallen Sätze über fehlende Angaben weg <<adr-0092>>. Die Websuche sucht seitdem auch bei einer Marke ohne Bezeichnung, um Schreibfehler wie Chivo für Tchibo zu finden, und trägt die Markteinführung auch als Baujahr ein <<adr-0087>>.
+* Der erste Lauf über den Rest von 2025 brach nach 3:40 Stunden ab, weil Watchtower nachts ein neues Image von Zammad zog und den Railsserver mitten in einem Schritt ersetzte. Seitdem wartet das Skript auf unseven auf einen gesunden Railsserver und wiederholt einen abgebrochenen Schritt bis zu dreimal. Ein neuer Start überspringt die Tickets, die schon fertig sind <<adr-0091>>.
+
+=== Agenten nachschärfen
+
+Die Agenten werden nicht am Schreibtisch verbessert, sondern an echten Terminen. Jede Runde folgt demselben Kreislauf.
+
+. Ein Workflow in n8n lässt alle Geräte eines Satzes von Terminen durch Details, Websuche, Art und Befund laufen <<adr-0091>>.
+. Michael Prange prüft jedes Ticket in Zammad und berichtigt, was falsch ist oder fehlt.
+. Ein zweiter Workflow schreibt die Kontrolltabelle, je Feld mit dem letzten Wert der KI aus der Historie und dem heutigen Wert. Als Wert der KI zählen Agenten, Websuche und die Vorschläge aus dem Katalog. Beim Befund zählt nur, ob danach jemand geändert hat, weil Zammad lange Werte in der Historie kürzt.
+. Ein Skript in R zählt je Feld, wie oft der Wert stehen blieb, geändert oder gelöscht wurde oder fehlte, und zeichnet daraus Präzision und Trefferquote <<adr-0049>>. Präzision ist der Anteil der Werte von MANUEL, die stehen blieben. Trefferquote ist der Anteil der richtigen Werte, die MANUEL selbst gefunden hat.
+. Aus den Korrekturen entstehen neue Regeln für die Prompts, jede als ADR. Danach kommt der nächste Satz, denn ein neuer Lauf auf denselben Tickets würde die Korrekturen von Hand überschreiben.
+
+*Runde 1, zehn Termine von 2024.* Die Kontrolle vom 29.12.2026 umfasste 166 Geräte.
+
+* Das Alter aus der Websuche war um zwei Jahre zu hoch, weil vom aktuellen Jahr statt vom Jahr des Termins gerechnet wurde. Außerdem stand es als „mindestens“ da, obwohl ein Gerät höchstens so alt ist wie sein Modell <<adr-0087>>.
+* Im Befund standen Personen, das Ergebnis doppelt und Sätze wie „Keine Details zum Defekt bekannt“. Seitdem steht er unpersönlich, das Ergebnis genau einmal <<adr-0088>>.
+* Die Vorschläge aus dem Katalog trug Zammad als Benutzer System ein. Sie zählen seitdem als Wert der KI, sonst wäre die Stromversorgung zu schlecht weggekommen <<adr-0091>>.
+
+*Runde 2, drei Termine aus dem ersten Quartal 2025.* Die Kontrolle vom 30.12.2026 umfasste 67 Geräte, schon mit den Regeln aus Runde 1. Alle sechs Altersangaben blieben stehen.
+
+* Die Stromversorgung fehlte bei offensichtlichen Geräten wie Nähmaschine oder Handy, weil der Agent sie nicht aus der Art schließen durfte. Seitdem trägt er die übliche ein, Geräte am Fahrrad oder im Auto mit Netzteil.
+* Der Categorizer wählte oft das defekte Teil oder einen Oberbegriff, etwa Platine statt Kaffeevollautomat. Er sieht seitdem auch Marke und Bezeichnung und soll den genauesten Eintrag wählen. Drei der neun Korrekturen waren C-Einträge, die er gar nicht wählen konnte, sie bleiben Sache von <<adr-0084>>.
+* Im Befund fallen Sätze darüber weg, dass im Ticket etwas fehlt. Fehlende Reparaturinformationen vom Hersteller, etwa ein Schaltplan, bleiben dagegen als Grund stehen <<adr-0092>>. Nennt das Ticket keinen Defekt, steht nur das Ergebnis da, damit das Gerät in der Statistik landet <<adr-0088>>.
+* Die Websuche sucht seitdem auch bei einer Marke ohne Bezeichnung, um Schreibfehler wie Chivo für Tchibo zu finden, und trägt die Markteinführung auch als Baujahr ein. Das Baujahr hat Michael Prange in beiden Runden jedes Mal von Hand nachgetragen <<adr-0087>>.
+
+.Präzision und Trefferquote je Feld in den beiden Kontrollen
+[cols="3,2,2,2,2",options="header"]
+|===
+|Feld |Präzision 2024 |Trefferquote 2024 |Präzision 2025 Q1 |Trefferquote 2025 Q1
+|Art des Geräts |93 % |93 % |88 % |87 %
+|Stromversorgung |92 % |66 % |89 % |62 %
+|Befund |89 % |91 % |82 % |79 %
+|Alter in Jahren |30 % |23 % |100 % |100 %
+|Baujahr |– |0 % |– |0 %
+|===
+
+Die beiden Runden sind nicht direkt vergleichbar. Es sind andere Geräte, Runde 2 lief schon mit den Regeln aus Runde 1, und beim Befund zählt jede Änderung als falsch, auch eine kleine. Die Summen liegen unter {repo}/eval/results/control-2024/totals.tsv[control-2024] und {repo}/eval/results/control-2025-q1/totals.tsv[control-2025-q1], je Eintrag des Katalogs in `counts.tsv` daneben.
+
+.Kontrolle der zehn Termine von 2024
+image::../../docs/grafiken/kontrolle-2024-hell.svg[Wie oft MANUEL 2024 richtig lag,width=100%]
+
+.Kontrolle der drei Termine aus dem ersten Quartal 2025
+image::../../docs/grafiken/kontrolle-2025-q1-hell.svg[Wie oft MANUEL 2025 Q1 richtig lag,width=100%]
 
 === Wirkung der Aufbereitung
 

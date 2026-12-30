@@ -1,0 +1,7 @@
+field	tickets	both_empty	true_positive	changed	added	removed	false_positive	false_negative	precision	recall
+device_type	67	0	58	8	1	0	8	9	0.88	0.87
+power_supply	67	11	34	3	18	1	4	21	0.89	0.62
+product_age_qualifier	67	61	6	0	0	0	0	0	1	1
+product_age	67	61	6	0	0	0	0	0	1	1
+year_of_manufacture	67	63	0	0	4	0	0	4		0
+problem	67	0	53	12	2	0	12	14	0.82	0.79

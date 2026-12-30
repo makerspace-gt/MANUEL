@@ -1,0 +1,107 @@
+field	value	name	occurs	true_positive	false_positive	false_negative	precision	recall
+device_type	16.16.406	Laptop / Notebook	5	5	2	0	0.71	1
+device_type	13.30.436	CD-Player	4	2	0	2	1	0.5
+device_type	40.9.879	Steamer	2	0	0	2		0
+device_type	33.34.435	DVD-/Blu-ray-Player	0	0	2	0	0	
+device_type	34.45.402	Staubsauger	11	10	0	1	1	0.91
+device_type	15.40.889	Tischlampe	3	2	0	1	1	0.67
+device_type	102.50.925	Personenwaage	1	0	0	1		0
+device_type	11.24.459.1	Kopfhörer, In-Ear	1	0	0	1		0
+device_type	14.39.401	Wasserkocher	1	1	1	0	0.5	1
+device_type	15.40.1584	Kerze, elektrisch	1	0	0	1		0
+device_type	15.40.399	Lampe	1	1	1	0	0.5	1
+device_type	15.40.539	LED-Licht/LED-Leuchte	1	1	1	0	0.5	1
+device_type	17.46.1843	Lattenrost, elektrisch	1	0	0	1		0
+device_type	29.42.923	Küchenwaage	1	0	0	1		0
+device_type	32.44.1549	Interaktives Lernspielzeug	1	0	0	1		0
+device_type	101.49.552	Puppe	0	0	1	0	0	
+device_type	11.24.459	Kopfhörer	0	0	1	0	0	
+device_type	28.46.1130	Funkfernbedienung	0	0	1	0	0	
+device_type	28.46.467	Waage, elektrisch	0	0	1	0	0	
+device_type	34.45.1045	Handstaubsauger	0	0	1	0	0	
+device_type	23.32.404	Radio	7	7	0	0	1	1
+device_type	36.10.431	Kaffeevollautomat	7	7	0	0	1	1
+device_type	12.29.881	Musikanlage	6	6	0	0	1	1
+device_type	31.43.432	Toaster	6	6	0	0	1	1
+device_type	36.10.430	Kaffeemaschine	6	6	0	0	1	1
+device_type	29.42.426	Waffeleisen	5	5	0	0	1	1
+device_type	27.8.420	Nähmaschine	4	4	0	0	1	1
+device_type	25.20.445	Tintenstrahldrucker	3	3	0	0	1	1
+device_type	37.42.425	Handmixer	3	3	0	0	1	1
+device_type	15.40.1198	Stehlampe	2	2	0	0	1	1
+device_type	21.18.593	Aktenvernichter	2	2	0	0	1	1
+device_type	24.41.492	Heckenschere	2	2	0	0	1	1
+device_type	24.41.820	Rasentrimmer	2	2	0	0	1	1
+device_type	26.33.902	Diaprojektor	2	2	0	0	1	1
+device_type	28.46.422	Telefon	2	2	0	0	1	1
+device_type	28.46.594	Schreibmaschine	2	2	0	0	1	1
+device_type	29.42.597	Raclette	2	2	0	0	1	1
+device_type	33.34.448	Fernbedienung	2	2	0	0	1	1
+device_type	33.34.852	Soundbar	2	2	0	0	1	1
+device_type	35.7.478	Wecker	2	2	0	0	1	1
+device_type	35.7.622	Uhr	2	2	0	0	1	1
+device_type	37.42.424	Stabmixer / Pürierstab	2	2	0	0	1	1
+device_type	37.42.429	Küchenmaschine	2	2	0	0	1	1
+device_type	39.38.663	Föhn	2	2	0	0	1	1
+device_type	40.9.466	Bügeleisen	2	2	0	0	1	1
+device_type	9.38.474	Elektrorasierer	2	2	0	0	1	1
+device_type	1.35.601	Luftentfeuchter	1	1	0	0	1	1
+device_type	10.23.648	Gameboy	1	1	0	0	1	1
+device_type	102.50.886	Standuhr/Regulator	1	1	0	0	1	1
+device_type	103.48.724	Luftpumpe	1	1	0	0	1	1
+device_type	13.30.441	Lautsprecher(boxen)	1	1	0	0	1	1
+device_type	13.30.931	CD Wechsler	1	1	0	0	1	1
+device_type	15.40.829	Deckenbeleuchtung / Deckenfluter	1	1	0	0	1	1
+device_type	17.46.729	Wäschetrockner	1	1	0	0	1	1
+device_type	17.46.748	Dunstabzugshaube	1	1	0	0	1	1
+device_type	18.46.778	Mikroskop	1	1	0	0	1	1
+device_type	18.46.817	Bewegungsmelder	1	1	0	0	1	1
+device_type	19.25.407	Handy	1	1	0	0	1	1
+device_type	2.46.1131	Ladegerät E-Bike	1	1	0	0	1	1
+device_type	2.46.673	Ladegerät	1	1	0	0	1	1
+device_type	24.41.476	Bohrmaschine	1	1	0	0	1	1
+device_type	24.41.546	Schleifgerät / Schleifer	1	1	0	0	1	1
+device_type	24.41.571	Stichsäge	1	1	0	0	1	1
+device_type	24.41.620	Dampfreiniger	1	1	0	0	1	1
+device_type	24.41.692	Dremel	1	1	0	0	1	1
+device_type	24.41.776	Kappsäge	1	1	0	0	1	1
+device_type	24.41.808	Winkelschleifer	1	1	0	0	1	1
+device_type	24.41.868	Tauchpumpe	1	1	0	0	1	1
+device_type	24.41.944	Laubbläser	1	1	0	0	1	1
+device_type	25.20.873	Laserdrucker	1	1	0	0	1	1
+device_type	28.46.475	Heizdecke / Heizkissen	1	1	0	0	1	1
+device_type	28.46.496	Blutdruckmessgerät	1	1	0	0	1	1
+device_type	28.46.527	Massagegerät	1	1	0	0	1	1
+device_type	28.46.547	Multimeter	1	1	0	0	1	1
+device_type	28.46.558	Babyphone	1	1	0	0	1	1
+device_type	28.46.636	Ultraschallreiniger	1	1	0	0	1	1
+device_type	28.46.877	Elektroheizung	1	1	0	0	1	1
+device_type	29.42.1181	Elektromesser	1	1	0	0	1	1
+device_type	29.42.1209	Elektrogrill	1	1	0	0	1	1
+device_type	29.42.1223	Heißluftfritteuse	1	1	0	0	1	1
+device_type	29.42.703	Allesschneider	1	1	0	0	1	1
+device_type	3.36.1159	Weihnachtsbeleuchtung	1	1	0	0	1	1
+device_type	3.36.557	Lichterkette	1	1	0	0	1	1
+device_type	3.36.831	Schwibbogen	1	1	0	0	1	1
+device_type	30.26.409	Tablet	1	1	0	0	1	1
+device_type	30.26.483	Navigationsgerät	1	1	0	0	1	1
+device_type	31.43.1141	Sandwichtoaster	1	1	0	0	1	1
+device_type	32.44.1357	Modelleisenbahn	1	1	0	0	1	1
+device_type	33.34.843	Festplattenrekorder	1	1	0	0	1	1
+device_type	35.7.793	Armbanduhr	1	1	0	0	1	1
+device_type	36.10.911	Pad-/Kapsel-Kaffeemaschine	1	1	0	0	1	1
+device_type	36.10.942	Siebträgermaschine	1	1	0	0	1	1
+device_type	37.42.423	Standmixer	1	1	0	0	1	1
+device_type	37.42.427	Kaffeemühle	1	1	0	0	1	1
+device_type	7.37.473	Heizlüfter	1	1	0	0	1	1
+device_type	9.38.417	Zahnbürste, elektrisch	1	1	0	0	1	1
+device_type	9.38.624	Haarschneidemaschine	1	1	0	0	1	1
+power_supply	mains	230 V	100	73	1	27	0.99	0.73
+power_supply	battery	Batterie	12	5	2	7	0.71	0.42
+power_supply	rechargeable	Akku	13	7	1	6	0.88	0.54
+power_supply	adapter	mit Netzteil	4	0	1	4	0	0
+power_supply	none	ohne Kabel (Mechanik)	4	3	3	1	0.5	0.75
+product_age_qualifier	about	etwa	7	1	0	6	1	0.14
+product_age_qualifier	at_least	mindestens	1	1	3	0	0.25	1
+product_age_qualifier	at_most	höchstens	4	4	1	0	0.8	1
+product_age_qualifier	exact	genau	1	0	0	1		0

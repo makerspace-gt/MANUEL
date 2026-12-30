@@ -24,7 +24,8 @@ if (!file.exists(totals_file)) stop("Zuerst eval/fields/control_counts.R laufen 
 
 dates <- sort(as.Date(strsplit(args[[2]], ",")[[1]]))
 if (anyNA(dates)) stop("Tags müssen Datums-Tags wie 2024-01-06 sein")
-stamp <- regmatches(basename(input), regexpr("\\d{4}-\\d{2}-\\d{2}", basename(input)))
+# The date after "control-" is when n8n wrote the table, the tags in front of it are dates too
+stamp <- sub("^control-", "", regmatches(basename(input), regexpr("control-\\d{4}-\\d{2}-\\d{2}", basename(input))))
 stamp <- if (length(stamp) == 1) format(as.Date(stamp), "%d.%m.%Y") else format(Sys.Date(), "%d.%m.%Y")
 
 FIELDS <- c(device_type = "Art des Geräts", power_supply = "Stromversorgung", problem = "Befund")
@@ -45,6 +46,8 @@ parts <- bind_rows(
 ) |>
   mutate(part = factor(part, levels = rev(names(PARTS))))
 stopifnot(all(summarise(parts, s = sum(n), .by = label)$s == tickets))
+# Parts without devices would be rectangles of width 0, which asciidoctor-pdf rejects in the case study
+parts <- filter(parts, n > 0)
 
 de <- function(x) format(x, big.mark = ".", decimal.mark = ",", trim = TRUE)
 pct <- function(x) ifelse(is.na(x), "–", paste0(de(round(100 * x)), " %"))
@@ -74,7 +77,7 @@ plot <- ggplot(parts, aes(x = n, y = label, fill = part)) +
             colour = light[["secondary"]], size = 3.6) +
   geom_text(data = rates, aes(x = tickets, y = label, label = text), inherit.aes = FALSE,
             hjust = 0, nudge_x = tickets * 0.02, colour = light[["primary"]], size = 3.6, lineheight = 1.05) +
-  scale_fill_manual(values = COLOURS, labels = PARTS, breaks = names(PARTS)) +
+  scale_fill_manual(values = COLOURS, labels = PARTS, breaks = names(PARTS), drop = FALSE) +
   scale_x_continuous(limits = c(0, tickets * 1.28), breaks = seq(0, tickets, by = if (tickets > 100) 25 else 10),
                      expand = expansion(mult = c(0, 0))) +
   labs(title = "Wie oft MANUEL richtig lag", subtitle = subtitle, caption = caption, x = "Geräte", y = NULL) +

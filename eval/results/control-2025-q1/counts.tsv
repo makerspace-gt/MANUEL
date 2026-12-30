@@ -1,0 +1,60 @@
+field	value	name	occurs	true_positive	false_positive	false_negative	precision	recall
+device_type	2.46.578	Kabel	0	0	2	0	0	
+device_type	37.42.425	Handmixer	2	1	0	1	1	0.5
+device_type	18.46.1848	Schuhputzgerät	1	0	0	1		0
+device_type	19.25.407	Handy	1	0	0	1		0
+device_type	2.46.926	Verlängerungskabel	1	0	0	1		0
+device_type	24.41.571	Stichsäge	1	0	0	1		0
+device_type	26.33.1753	Space-Projektor	1	0	0	1		0
+device_type	26.33.570	Beamer	1	1	1	0	0.5	1
+device_type	29.42.470	Milchaufschäumer	1	1	1	0	0.5	1
+device_type	29.42.841	Crepesgerät	1	0	0	1		0
+device_type	3.36.557	Lichterkette	1	0	0	1		0
+device_type	36.10.431	Kaffeevollautomat	1	0	0	1		0
+device_type	18.46.1238	Platine	0	0	1	0	0	
+device_type	24.41.577	Kettensäge	0	0	1	0	0	
+device_type	28.46.1267	Haushaltsgerät	0	0	1	0	0	
+device_type	29.42.1242	Küchengerät	0	0	1	0	0	
+device_type	34.45.402	Staubsauger	7	7	0	0	1	1
+device_type	23.32.404	Radio	5	5	0	0	1	1
+device_type	39.38.663	Föhn	5	5	0	0	1	1
+device_type	14.39.401	Wasserkocher	2	2	0	0	1	1
+device_type	15.40.1198	Stehlampe	2	2	0	0	1	1
+device_type	16.16.406	Laptop / Notebook	2	2	0	0	1	1
+device_type	27.8.420	Nähmaschine	2	2	0	0	1	1
+device_type	36.10.911	Pad-/Kapsel-Kaffeemaschine	2	2	0	0	1	1
+device_type	11.24.459	Kopfhörer	1	1	0	0	1	1
+device_type	12.29.881	Musikanlage	1	1	0	0	1	1
+device_type	13.30.433	Kassettenrekorder	1	1	0	0	1	1
+device_type	13.30.436	CD-Player	1	1	0	0	1	1
+device_type	13.30.443	Plattenspieler	1	1	0	0	1	1
+device_type	13.30.544	Verstärker	1	1	0	0	1	1
+device_type	15.40.399	Lampe	1	1	0	0	1	1
+device_type	21.18.593	Aktenvernichter	1	1	0	0	1	1
+device_type	24.41.944	Laubbläser	1	1	0	0	1	1
+device_type	26.33.902	Diaprojektor	1	1	0	0	1	1
+device_type	29.42.1018	Brotbackautomat	1	1	0	0	1	1
+device_type	29.42.923	Küchenwaage	1	1	0	0	1	1
+device_type	3.36.1159	Weihnachtsbeleuchtung	1	1	0	0	1	1
+device_type	3.36.712	Fahrradlicht	1	1	0	0	1	1
+device_type	32.44.1357	Modelleisenbahn	1	1	0	0	1	1
+device_type	33.34.1026	DVD-Recorder	1	1	0	0	1	1
+device_type	33.34.435	DVD-/Blu-ray-Player	1	1	0	0	1	1
+device_type	33.34.484	Receiver (Sat, Kabel, Antenne, Audio)	1	1	0	0	1	1
+device_type	34.45.1045	Handstaubsauger	1	1	0	0	1	1
+device_type	36.10.430	Kaffeemaschine	1	1	0	0	1	1
+device_type	37.42.1534	Mixer	1	1	0	0	1	1
+device_type	37.42.429	Küchenmaschine	1	1	0	0	1	1
+device_type	37.42.916	Zerkleinerer	1	1	0	0	1	1
+device_type	40.9.466	Bügeleisen	1	1	0	0	1	1
+device_type	40.9.501	Bügelstation	1	1	0	0	1	1
+device_type	5.21.419	Digitalkamera	1	1	0	0	1	1
+device_type	9.38.417	Zahnbürste, elektrisch	1	1	0	0	1	1
+device_type	9.38.474	Elektrorasierer	1	1	0	0	1	1
+power_supply	mains	230 V	42	30	2	12	0.94	0.71
+power_supply	adapter	mit Netzteil	6	2	0	4	1	0.33
+power_supply	rechargeable	Akku	6	2	0	4	1	0.33
+power_supply	none	ohne Kabel (Mechanik)	0	0	2	0	0	
+power_supply	battery	Batterie	1	0	0	1		0
+product_age_qualifier	at_most	höchstens	4	4	0	0	1	1
+product_age_qualifier	exact	genau	2	2	0	0	1	1

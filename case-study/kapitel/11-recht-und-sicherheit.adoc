@@ -47,7 +47,8 @@ Dieses Kapitel steht noch in Stichpunkten. Es gibt einen Überblick und ist kein
 
 * Einordnung von MANUEL nach Risiko cite:[eu-2024-1689]
 * Pflicht zur KI-Kompetenz nach Artikel 4, sie gilt seit dem 2. Februar 2025.
-* Transparenzpflichten nach Artikel 50 gelten ab dem 2. August 2026.
+* Transparenzpflichten nach Artikel 50 gelten seit dem 2. August 2026. Für Systeme, die vorher in Verkehr kamen, lief die Frist zur maschinenlesbaren Kennzeichnung nach dem Digital Omnibus bis zum 2. Dezember 2026. Der Verein ist Anbieter, weil er MANUEL selbst entwickelt und unter eigenem Namen nutzt.
+* Laut den Leitlinien der Kommission vom 5.11.2026 sind Zusammenfassungen von Text zu kennzeichnen, kurze Werte wie Art, Marke oder Stromversorgung nicht. Jeder Befund, den ein Agent schreibt, endet deshalb mit „[KI-unterstützt erstellt gemäß Art. 50 Abs. 2 KI-VO]“. Den Zusatz hängt der Code an, nicht das Modell, so geht er auch mit dem Export an Restarters mit. Ältere Befunde bekommen ihn per Skript, wenn zuletzt eine KI sie geschrieben hat. Nach außen gehen nur Befunde, die ein Mensch inhaltlich geprüft hat, damit entfällt auch die sichtbare Offenlegung nach Absatz 4 <<adr-0093>>.
 * Transparenz, MANUEL schreibt nur interne Notizen und nie an Gäste <<adr-0017>>
 
 === Schutz vor Missbrauch
@@ -75,7 +76,7 @@ Dieses Kapitel steht noch in Stichpunkten. Es gibt einen Überblick und ist kein
 ****
 * Grundsätze und Gedanken für die Prompts im {repo}/PLAN.md[PLAN]
 * Erfundene Tickets mit Angriffen in {repo}/eval/decision/tickets.tsv[tickets.tsv]
-* Entscheidungen <<adr-0002>>, <<adr-0017>>, <<adr-0020>>, <<adr-0034>>, <<adr-0035>>
+* Entscheidungen <<adr-0002>>, <<adr-0017>>, <<adr-0020>>, <<adr-0034>>, <<adr-0035>>, <<adr-0093>>
 ****
 
 [NOTE]
@@ -83,5 +84,6 @@ Dieses Kapitel steht noch in Stichpunkten. Es gibt einen Überblick und ist kein
 ====
 * cite:[eu-2016-679], cite:[eu-2024-1689], cite:[dsk-2024], cite:[owasp-llm-2025], cite:[searxng], cite:[din-vde-0701-0702]
 * Noch zu suchen sind das Papier des BSI zu generativen KI-Modellen und Hinweise zu Haftung in Reparatur-Initiativen.
-* Offen sind die Rechtsgrundlage im Detail und die Frage, welche Pflichten der KI-Verordnung für MANUEL tatsächlich gelten. Laut Fachpresse hat der Digital Omnibus 2026 Fristen geändert, die geltende Fassung ist auf EUR-Lex zu prüfen.
+* Offen ist die Rechtsgrundlage im Detail. Die Pflichten nach Artikel 50 sind seit dem 30.12.2026 eingeordnet <<adr-0093>>.
+* Die Leitlinien der Kommission zu Artikel 50 und der Verhaltenskodex zur Kennzeichnung sind gelesen, aber noch nicht in Zotero. Danach werden sie hier und in ADR 93 mit `cite` zitiert.
 ====

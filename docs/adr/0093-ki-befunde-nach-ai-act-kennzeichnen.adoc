@@ -1,0 +1,89 @@
+ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
+[[adr-0093]]
+= 0093 KI-Befunde nach der KI-Verordnung kennzeichnen
+
+[horizontal]
+Status:: angenommen
+Datum:: 2026-12-30
+Beteiligte:: Michael Prange
+
+== Kontext und Problem
+
+Seit xref:0088-defekt-und-loesung-im-feld-befund-zusammenfassen.adoc[ADR 88] fasst ein Agent Defekt, Maßnahme und Ergebnis im Feld Befund zusammen. Die Befunde sollen nach xref:0036-reparaturen-ab-2024-an-restarters-nachmelden.adoc[ADR 36] an Restarters.net und damit in die offenen Daten der Open Repair Alliance gehen. Bisher ist noch keiner gesendet.
+
+Artikel 50 Absatz 2 der KI-Verordnung verlangt von Anbietern von KI-Systemen, die synthetische Texte erzeugen, „dass die Ausgaben des KI-Systems in einem maschinenlesbaren Format gekennzeichnet und als künstlich erzeugt oder manipuliert erkennbar sind“. Artikel 50 gilt seit dem 2. August 2026. Für Systeme, die vorher in Verkehr gebracht wurden, lief die Frist nach dem Digital Omnibus bis zum 2. Dezember 2026 (Artikel 111). MANUEL bedient Zammad seit dem 17.12.2026, die Pflicht gilt also von Anfang an.
+
+Die Leitlinien der Kommission zu Artikel 50 vom 5.11.2026 klären drei Punkte.
+
+* *Der Verein ist Anbieter.* Als Beispiel nennen sie eine Organisation, die ein System selbst entwickelt hat und es „for its own use and under its name or trademark“ in Betrieb nimmt. Ob unentgeltlich, spielt keine Rolle.
+* *Befunde brauchen die Kennzeichnung.* Unter den Beispielen, die gekennzeichnet werden müssen, stehen „AI-generated summaries of text; paraphrasing or rewriting text that changes style, structure and meaning“ (Rn. 92). Die Ausnahme für Standardbearbeitung umfasst nur Grammatik, Rechtschreibung, Übersetzung, Transkription und Ähnliches (Rn. 90 bis 92). Die Ausnahme für rein interne, technische Ausgaben verlangt, dass nichts nach außen geht (Rn. 87). Beides trifft auf die Befunde nicht zu.
+* *Kurze Werte brauchen sie nicht.* Art, Stromversorgung, Marke, Bezeichnung und Baujahr sind „short sequence of numbers, symbols or letters (e.g. single words … and other data labels)“ (Rn. 68), Details werden nur aus dem Ticket herausgezogen und geordnet (Rn. 65).
+
+Die Historie von Zammad hält schon fest, dass ein Agent den Befund geschrieben hat. Protokollieren ist zwar eine der Techniken aus Erwägungsgrund 133, der Verhaltenskodex hält es allein aber nicht für ausreichend („relying on fingerprinting or logging alone is not considered sufficient“). Vor allem geht die Historie beim Export verloren. Ein Wasserzeichen verlangt der Kodex erst für Text über 200 Token, Befunde sind kürzer.
+
+Artikel 50 Absatz 4 verlangt außerdem eine sichtbare Offenlegung bei Texten, die veröffentlicht werden, um die Öffentlichkeit über Angelegenheiten von öffentlichem Interesse zu informieren. Die Leitlinien zählen dazu auch Umweltschutz (Rn. 131), ob offene Reparaturdaten darunter fallen, bleibt offen. Die Pflicht entfällt, wenn ein Mensch den Text inhaltlich geprüft hat, mit Faktencheck als Mindestmaß, und jemand die redaktionelle Verantwortung trägt (Rn. 133 bis 135).
+
+Wie werden die Befunde gekennzeichnet, sodass die Kennzeichnung den Export übersteht?
+
+== Entscheidungskriterien
+
+* Erfüllt Artikel 50 Absatz 2 auch nach dem Export an Restarters
+* Hängt nicht vom Sprachmodell ab
+* Wenig Aufwand für das Team, kein neues Feld
+
+== Betrachtete Optionen
+
+* Nur die Historie in Zammad
+* Zusatz erst beim Export, wenn laut Historie zuletzt eine KI geschrieben hat
+* Eigenes Feld „Befund von KI“ in Zammad
+* Zusatz am Ende des Befunds im Feld selbst
+
+== Entscheidung
+
+Gewählt wurde „Zusatz am Ende des Befunds im Feld selbst“.
+
+* Jeder Befund, den ein Agent von MANUEL schreibt, endet mit „[KI-unterstützt erstellt gemäß Art. 50 Abs. 2 KI-VO]“. Die eckigen Klammern trennen ihn vom Text und machen ihn maschinell erkennbar.
+* Den Zusatz hängt der Code an, nicht das Modell. {repo}/zammad/agent_guard.rb[agent_guard.rb] entfernt ihn aus der Antwort, falls das Modell ihn mitschreibt, und setzt ihn genau einmal ans Ende. Das gilt beim Klick, beim Berichtigen nach xref:0089-felder-mit-einem-zweiten-agenten-berichtigen.adoc[ADR 89] und bei Läufen am Satz nach xref:0091-laeufe-am-satz-aus-n8n-per-ssh-starten.adoc[ADR 91]. Ein unveränderter Befund wird beim Berichtigen nicht neu geschrieben.
+* Die Prompts für den Befund sagen, dass der Zusatz automatisch kommt und beim Bewerten nicht zählt.
+* Befunde von vor dieser Entscheidung bekommen den Zusatz einmalig mit {repo}/zammad/mark_problems.rb[mark_problems.rb], wenn laut Historie zuletzt ein Agent, System oder n8n das Feld geschrieben hat. Was ein Mensch zuletzt geändert hat, bleibt unverändert.
+* Der Zusatz geht mit dem Text an Restarters und in die offenen Daten.
+* Wer einen Befund von Hand neu schreibt, darf den Zusatz löschen.
+* Für Absatz 4 gehen nur Befunde nach außen, die ein Mensch bei einer Kontrolle inhaltlich geprüft hat. Der Verein trägt die Verantwortung für die Veröffentlichung.
+
+== Konsequenzen
+
+* Gut, weil die Kennzeichnung im Text steckt und jeden Export übersteht.
+* Gut, weil sie nicht vom Modell abhängt und keinen neuen Wert in Zammad braucht.
+* Schlecht, weil der Zusatz Platz im Befund kostet und in der Statistik mitgelesen wird. Wer die Texte auswertet, muss ihn abschneiden.
+* Schlecht, weil der Guard ein Initializer ist. Die Änderung wirkt erst nach einem Neustart des Railsservers.
+* Schlecht, weil das Nachtragen viele Tickets auf einmal als System ändert. Der Filter „skip tickets done since“ in n8n zählt diese Tickets danach als erledigt.
+* Die Einschätzung ist keine Rechtsberatung. Ändern sich Leitlinien oder Kodex, ist sie neu zu prüfen.
+
+== Vor- und Nachteile der Optionen
+
+=== Nur die Historie in Zammad
+
+* Gut, weil nichts zu tun ist.
+* Schlecht, weil die Kennzeichnung beim Export verloren geht und Protokollieren allein laut Kodex nicht reicht.
+
+=== Zusatz erst beim Export
+
+* Gut, weil der Text in Zammad sauber bleibt.
+* Schlecht, weil die Herkunft in Zammad nur in der Historie steht und jeder Export die Historie auswerten muss.
+
+=== Eigenes Feld „Befund von KI“
+
+* Gut, weil Mensch und Maschine die Herkunft getrennt vom Text sehen.
+* Schlecht, weil ein weiteres Feld gepflegt und mit exportiert werden muss, und die Schnittstelle von Restarters dafür kein Feld hat.
+
+=== Zusatz am Ende des Befunds
+
+* Gut, weil er überall mitgeht, wo der Text hingeht.
+* Schlecht, weil er den Befund verlängert.
+
+== Quellen
+
+* cite:[eu-2024-1689], Artikel 3 Nr. 3, Artikel 50, Artikel 111 und Erwägungsgründe 133 und 134, gelesen in der Gruppe in Zotero am 30.12.2026
+* https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems[Europäische Kommission, Guidelines on the implementation of the transparency obligations for certain AI systems under Article 50 of Regulation (EU) 2024/1689, C(2026) 7702 final, 5.11.2026], abgerufen am 30.12.2026
+* https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content[Code of Practice on Transparency of AI-Generated Content, Juni 2026], abgerufen am 30.12.2026
+* https://artificialintelligenceact.eu/de/article/111/[Artikel 111 in der Fassung nach dem Digital Omnibus], abgerufen am 30.12.2026

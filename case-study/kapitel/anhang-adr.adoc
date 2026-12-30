@@ -189,5 +189,7 @@ include::../../docs/adr/0091-laeufe-am-satz-aus-n8n-per-ssh-starten.adoc[]
 
 include::../../docs/adr/0092-agenten-nach-der-kontrolle-von-2025-q1-nachschaerfen.adoc[]
 
+include::../../docs/adr/0093-ki-befunde-nach-ai-act-kennzeichnen.adoc[]
+
 :leveloffset: -2
 :sectnums:

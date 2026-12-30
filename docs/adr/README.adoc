@@ -108,6 +108,7 @@ Hier halten wir jede wichtige Entscheidung zu MANUEL als Architecture Decision R
 |90 |xref:0090-agenten-und-websuche-als-kette-aus-n8n-starten.adoc[Agenten und Websuche als Kette aus n8n starten] |angenommen |2026-12-28
 |91 |xref:0091-laeufe-am-satz-aus-n8n-per-ssh-starten.adoc[Läufe am Satz eines Termins aus n8n per SSH starten] |angenommen |2026-12-28
 |92 |xref:0092-agenten-nach-der-kontrolle-von-2025-q1-nachschaerfen.adoc[Agenten nach der Kontrolle von 2025 Q1 nachschärfen] |angenommen |2026-12-30
+|93 |xref:0093-ki-befunde-nach-ai-act-kennzeichnen.adoc[KI-Befunde nach der KI-Verordnung kennzeichnen] |angenommen |2026-12-30
 |===
 
 Die ADRs 16 bis 26 halten Entscheidungen fest, die vorher im PLAN standen. Sie wurden am 08.11.2026 nachgetragen und tragen das Datum, an dem die Entscheidung ins Repo kam.

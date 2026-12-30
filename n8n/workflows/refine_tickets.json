@@ -21,7 +21,8 @@
       "parameters": {
         "assignments": {
           "assignments": [
-            { "id": "b1a0c001-0000-4000-8000-0000000000a1", "name": "tags", "value": "[\"2025-01-04\", \"2025-02-01\", \"2025-03-01\"]", "type": "array" }
+            { "id": "b1a0c001-0000-4000-8000-0000000000a1", "name": "tags", "value": "[\"2025-04-05\", \"2025-05-03\", \"2025-06-07\", \"2025-07-05\", \"2025-07-19\", \"2025-08-02\", \"2025-08-16\", \"2025-09-06\", \"2025-09-20\", \"2025-10-18\", \"2025-11-15\", \"2025-12-06\", \"2025-12-20\"]", "type": "array" },
+            { "id": "b1a0c001-0000-4000-8000-0000000000a9", "name": "done_since", "value": "2026-12-29T23:35:00Z", "type": "string" }
           ]
         },
         "options": {}
@@ -154,6 +155,54 @@
             {
               "id": "b1a0c001-0000-4000-8000-0000000000a4",
               "leftValue": "={{ $('set tags').first().json.tags.includes($json.tags.filter(t => /^\\d{4}-\\d{2}-\\d{2}$/.test(t)).sort().at(-1)) }}",
+              "rightValue": "",
+              "operator": { "type": "boolean", "operation": "true", "singleValue": true }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-0000000000b1",
+      "name": "get history for done check",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [1540, 560],
+      "parameters": {
+        "url": "=https://helpdesk.makerspace-gt.de/api/v1/ticket_history/{{ $json.id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": { "batching": { "batch": { "batchSize": 10, "batchInterval": 500 } } }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "credentials": { "httpHeaderAuth": { "id": "manuelZammadApi0", "name": "Zammad API" } }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-0000000000b2",
+      "name": "merge ticket data with history for done check",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [1760, 560],
+      "parameters": { "mode": "combine", "combineBy": "combineByPosition", "options": {} }
+    },
+    {
+      "id": "b1a0c001-0000-4000-8000-0000000000b3",
+      "name": "skip tickets done since",
+      "notes": "Lässt Tickets weg, deren Befund seit done_since aus set tags von der KI geschrieben wurde, damit ein abgebrochener Lauf mit dem Rest weitermacht. Leer heißt alle.",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [1980, 560],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 4 },
+          "conditions": [
+            {
+              "id": "b1a0c001-0000-4000-8000-0000000000a8",
+              "leftValue": "={{ (since => !since || !($json.history ?? []).some(e => e.object === 'Ticket' && e.type === 'updated' && e.attribute === 'problem' && (e.sourceable_type === 'AI::Agent' || [3347, 1].includes(e.created_by_id)) && new Date(e.created_at) >= new Date(since)))($('set tags').first().json.done_since) }}",
               "rightValue": "",
               "operator": { "type": "boolean", "operation": "true", "singleValue": true }
             }
@@ -389,7 +438,15 @@
     },
     "get tags per ticket": { "main": [[{ "node": "merge ticket data with tags", "type": "main", "index": 0 }]] },
     "merge ticket data with tags": { "main": [[{ "node": "only keep latest tickets", "type": "main", "index": 0 }]] },
-    "only keep latest tickets": { "main": [[{ "node": "Loop Over Items", "type": "main", "index": 0 }]] },
+    "only keep latest tickets": {
+      "main": [[
+        { "node": "merge ticket data with history for done check", "type": "main", "index": 1 },
+        { "node": "get history for done check", "type": "main", "index": 0 }
+      ]]
+    },
+    "get history for done check": { "main": [[{ "node": "merge ticket data with history for done check", "type": "main", "index": 0 }]] },
+    "merge ticket data with history for done check": { "main": [[{ "node": "skip tickets done since", "type": "main", "index": 0 }]] },
+    "skip tickets done since": { "main": [[{ "node": "Loop Over Items", "type": "main", "index": 0 }]] },
     "Loop Over Items": {
       "main": [
         [{ "node": "get ticket for export", "type": "main", "index": 0 }],

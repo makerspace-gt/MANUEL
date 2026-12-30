@@ -5,7 +5,7 @@ ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
 [horizontal]
 Status:: angenommen
 Datum:: 2026-12-28
-Überarbeitet:: 2026-12-28, die Websuche läuft im Skript statt in Knoten von n8n und je Marke und Bezeichnung nur einmal, 2026-12-29 nur Tickets mit Ergebnis und eigener Workflow nur für die Tabelle
+Überarbeitet:: 2026-12-28, die Websuche läuft im Skript statt in Knoten von n8n und je Marke und Bezeichnung nur einmal, 2026-12-29 nur Tickets mit Ergebnis und eigener Workflow nur für die Tabelle, 2026-12-30 Schritte wiederholen nach Neustart von Zammad und erledigte Tickets überspringen
 Beteiligte:: Michael Prange
 
 == Kontext und Problem
@@ -42,6 +42,11 @@ Nach der Prüfung erzeugt der Workflow {repo}/n8n/workflows/control_table.json[K
 Die Schritte in Zammad macht {repo}/zammad/set_run.rb[set_run.rb] in der Rails-Konsole, mit ausgeschalteten Triggern und Benachrichtigungen. Ändert sich ein Titel, setzt das Skript ihn zurück und bricht ab. In diesem Lauf dürfen die Agenten einmalig überschreiben, wie die Agenten nach xref:0089-felder-mit-einem-zweiten-agenten-berichtigen.adoc[ADR 89]. Ein Wert aus der Antwort ersetzt den alten, eine leere Antwort lässt das Feld stehen, ungültige Werte verwirft {repo}/zammad/agent_guard.rb[agent_guard.rb]. Jedes geänderte Feld bekommt einen eigenen Eintrag in der Checkliste mit altem und neuem Wert, danach prüft ein Mensch jedes Ticket. Die Websuche füllt weiter nur leere Felder nach ADR 87, auch ihre Änderungen bekommen je Feld einen Eintrag. Im Alltag gilt für die Agenten der Kette nach ADR 90 weiter, dass sie nichts überschreiben. Jeder Schritt gibt die geänderten Felder als JSON zurück.
 
 Der Schlüssel von n8n steht in `authorized_keys` von unseven mit `restrict` und einem festen Befehl. Er startet nur das Skript `manuel-set-run`, das Schritt und Ticket-ID prüft und keine anderen Eingaben annimmt. `set_run.rb` nimmt nur Tickets aus Repairs an.
+
+Am 30.12.2026 brach der Lauf für den Rest von 2025 nach 3:40 Stunden ab. Watchtower hatte um 04:17 Uhr ein neues Image von Zammad 7.3.1 gezogen und den Railsserver mitten in einem Schritt ersetzt, der Schritt endete ohne Ergebnis und n8n beendete den ganzen Lauf. Seitdem gilt:
+
+* *Wiederholen.* `manuel-set-run` wartet vor jedem Schritt, bis der Railsserver als gesund gemeldet ist, höchstens 10 Minuten. Fehlt danach die Zeile `MANUEL_JSON`, startet es den Schritt nach 30 Sekunden neu, bis zu dreimal. Ein erneuter Schritt schadet nicht, die Agenten überschreiben ohnehin und die Websuche läuft je Suchwort nur einmal. Die Wiederholung in n8n selbst reicht dafür nicht. Der SSH-Knoten meldet keinen Fehler bei einem Exit-Code ungleich 0, und n8n wartet zwischen zwei Versuchen höchstens 5 Sekunden {repo}/it-infrastructure/upstream/n8n/packages/core/src/execution-engine/workflow-execute.ts?plain=1#L1850[(workflow-execute.ts, Zeile 1850)].
+* *Erledigte überspringen.* Im Knoten „set tags“ steht neben den Tags `done_since`. Ein Ticket, dessen Befund seit dieser Zeit von der KI geschrieben wurde, ist fertig, weil der Befund der letzte Schritt ist, und fällt vor der Schleife heraus. Nach einem Abbruch macht derselbe Lauf so mit dem Rest weiter. Die Kontrolltabelle am Ende enthält dann nur den Rest, die ganze erzeugt der Workflow Kontrolltabelle erzeugen.
 
 Für neue Anfragen gilt weiter ADR 90.
 

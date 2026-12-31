@@ -111,6 +111,7 @@ Hier halten wir jede wichtige Entscheidung zu MANUEL als Architecture Decision R
 |93 |xref:0093-ki-befunde-nach-ai-act-kennzeichnen.adoc[KI-Befunde nach der KI-Verordnung kennzeichnen] |angenommen |2026-12-30
 |94 |xref:0094-anhaenge-in-einem-eigenen-schritt-auswerten.adoc[Anhänge in einem eigenen Schritt auswerten] |angenommen |2026-12-31
 |95 |xref:0095-eingebettete-bilder-als-anhang-zeigen.adoc[Eingebettete Bilder als Anhang zeigen] |angenommen |2026-12-31
+|96 |xref:0096-agenten-nach-der-kontrolle-von-2025-nachschaerfen.adoc[Agenten nach der Kontrolle von 2025 nachschärfen] |angenommen |2026-12-31
 |===
 
 Die ADRs 16 bis 26 halten Entscheidungen fest, die vorher im PLAN standen. Sie wurden am 08.11.2026 nachgetragen und tragen das Datum, an dem die Entscheidung ins Repo kam.

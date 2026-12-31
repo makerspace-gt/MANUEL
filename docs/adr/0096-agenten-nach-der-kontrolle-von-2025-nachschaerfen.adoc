@@ -1,0 +1,71 @@
+ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
+[[adr-0096]]
+= 0096 Agenten nach der Kontrolle von 2025 nachschärfen
+
+[horizontal]
+Status:: angenommen
+Datum:: 2026-12-31
+Beteiligte:: Michael Prange
+
+== Kontext und Problem
+
+Vom 29. bis 30.12.2026 lief der Satz der übrigen 13 Termine von 2025, vom 05.04. bis 20.12., nach xref:0091-laeufe-am-satz-aus-n8n-per-ssh-starten.adoc[ADR 91] durch alle Schritte, schon mit den Regeln aus xref:0092-agenten-nach-der-kontrolle-von-2025-q1-nachschaerfen.adoc[ADR 92]. Michael Prange hat danach jedes Ticket in Zammad geprüft. Die Kontrolltabelle vom 31.12.2026 umfasst 212 Geräte. Die Stromversorgung fehlte deutlich seltener als in 2025 Q1, die Trefferquote stieg von 62 auf 81 Prozent. Alle Angaben zu Alter und Baujahr blieben stehen. Es bleiben vier Arten von Fehlern.
+
+* *Marke aus der Websuche zurückgesetzt.* Die Websuche fand für „Kanton“ die Marke Canton, die zweite Runde der Details schrieb wieder „Kanton“. Der Agent für die Details las nach xref:0075-geraet-und-defekt-auf-klick-erkennen.adoc[ADR 75] nur die Nachrichten des Gastes und ignorierte alle Notizen, auch die der Websuche nach xref:0090-agenten-und-websuche-als-kette-aus-n8n-starten.adoc[ADR 90]. Seine eigenen Felder sah er nicht, im Lauf durfte er überschreiben. Der Titel entsteht nach xref:0067-betreff-aus-marke-und-art-schreiben.adoc[ADR 67] aus Marke und Art und bleibt im Lauf eingefroren, „Kanton Verstärker“ lenkte also zusätzlich. Bei mehreren Geräten nahmen die Agenten verschiedene, einmal das erste zu reparierende, einmal das im Titel.
+* *Marke als Produktlinie oder erfunden.* Von 31 Marken der KI wurden 7 geändert, darunter Medion zu MEDION, Pari zu PARI und Senseo zu Philips. Für einen Airfryer stand „Stahlmanuela“ da, eine Marke, die weder im Ticket noch in der Websuche vorkam.
+* *Handauflegen wörtlich genommen.* „Handauflegen“ heißt im Repair Café, dass nichts gemacht wurde und das Gerät beim Termin ordnungsgemäß funktionierte. Der Agent schrieb daraus etwa „Die Heizwicklung wurde von Hand aufgelegt.“ oder „Nach dem Auflegen des Handhörers konnte das Gerät repariert werden.“, fünfmal in diesem Satz.
+* *Ergebnis im Satz der Maßnahme.* Die Regel aus xref:0088-defekt-und-loesung-im-feld-befund-zusammenfassen.adoc[ADR 88], das Ergebnis nur einmal zu nennen, zeigte als Beispiel „Der Schalter war defekt und wurde repariert.“. Daraus wurden Sätze wie „…, daher konnte das Gerät repariert werden.“, „…, sodass der Staubsauger konnte repariert werden.“ und doppelt „Die Mechanik wurde gereinigt und repariert. Konnte repariert werden.“. „daher konnte“ steht in 15 Befunden des Satzes.
+
+Seit dem 30.12.2026 endet ein Befund der KI außerdem mit einem Hinweis nach Artikel 50 Absatz 2 der KI-Verordnung, siehe xref:0093-ki-befunde-nach-ai-act-kennzeichnen.adoc[ADR 93]. Die Befunde von 2024 und 2025 haben ihn noch nicht.
+
+Wie werden die Agenten genauer, und wie kommen die älteren Befunde auf denselben Stand?
+
+== Entscheidungskriterien
+
+* Was Websuche und Menschen eingetragen haben, bleibt stehen, solange das Ticket nichts anderes sagt
+* Alle Agenten meinen dasselbe Gerät
+* Ein Befund liest sich wie ein Laufzettel, das Ergebnis eindeutig und genau einmal
+* Erneut prüfen muss das Team nur, was sich inhaltlich ändert
+
+== Betrachtete Optionen
+
+* Nur die Prompts ändern, ältere Befunde bleiben
+* Prompts ändern und alle Befunde der KI neu schreiben
+
+== Entscheidung
+
+Gewählt wurde „Prompts ändern und alle Befunde der KI neu schreiben“, festgelegt von Michael Prange am 30. und 31.12.2026.
+
+* *Details.* Der Agent liest alle Nachrichten, Transkripte und Notizen, auch die Notiz „Websuche zu Marke und Bezeichnung“. Eine Notiz vom Termin gilt vor der Anfrage. Er sieht die Art und seine eigenen Felder in {repo}/zammad/ai.rb[ai.rb]. Ist ein Feld schon gefüllt und das Ticket sagt nichts dagegen, antwortet er leer, der Wert bleibt. Das ändert ADR 75.
+* *Marke.* Die Marke ist der Hersteller, nicht die Produktlinie, in der Schreibweise des Herstellers, also Philips statt Senseo, AVM statt FRITZ!, MEDION und PARI. Zeigt die Websuche eine andere Schreibweise derselben Marke, gilt diese. Eine Marke, die weder Ticket noch Websuche nennen, darf kein Agent schreiben. Das gilt für Details, für das Berichtigen der Felder und für die Websuche in {repo}/zammad/set_run.rb[set_run.rb].
+* *Stromversorgung.* Die Prompts erklären die Werte. Netz heißt Stecker für 230 V, Netzteil ein externes Netzteil, „ohne Kabel (Mechanik)“ ein Gerät ganz ohne Strom wie ein Bürostuhl oder ein Wassersprudler. Die übliche Versorgung kommt aus der Art des Geräts.
+* *Titel und Gerät.* Alle Agenten von MANUEL bekommen denselben Satz. Der Titel nennt das Gerät, seine Wörter können veraltet oder falsch geschrieben sein, Werte kommen aus Nachrichten und Notizen. Bei mehreren Geräten gilt das im Titel, sonst das erste, das repariert werden soll.
+* *Ergebnis als eigener Satz.* Der Satz zur Maßnahme sagt nie „repariert“, das Ergebnis folgt als eigener Satz, etwa „Die Mechanik wurde gereinigt. Konnte repariert werden.“. „daher“ bleibt für Gründe, warum nicht repariert wurde. Die Beispiele im Prompt sind entsprechend umgeschrieben. Das ändert ADR 88.
+* *Handauflegen.* Steht „Handauflegen“ als Lösung oder in einer Notiz, nennt der Befund den gemeldeten Defekt und dann „Beim Termin war kein Fehler zu finden, er funktionierte ordnungsgemäß.“. Das geht vor dem Ergebnis, auch bei „Fixed“.
+* *Ältere Befunde.* Alle Befunde der KI von 2024 und 2025 werden nach diesen Regeln neu geschrieben, auch die von Hand berichtigten. Bei denen bleibt der Inhalt der Berichtigung, nur der Wortlaut folgt den Regeln. Dafür gibt es einen eigenen Workflow in n8n, der eine eigene Datei mit dem Befund vorher und nachher schreibt. Erneut geprüft werden nur Befunde, die sich über den Hinweis nach ADR 93 hinaus ändern. Was der Lauf nicht neu schreibt, bekommt den Hinweis mit {repo}/zammad/mark_problems.rb[mark_problems.rb].
+
+=== Konsequenzen
+
+* Gut, weil die Werte der Websuche und von Menschen nicht mehr von einer zweiten Runde überschrieben werden.
+* Gut, weil alle Befunde gleich klingen und für die Statistik eindeutig sind, ob repariert wurde.
+* Gut, weil das Team nur die Befunde erneut prüft, die sich wirklich ändern.
+* Schlecht, weil ein neu geschriebener Befund eine Berichtigung von Hand verfälschen kann. Die Datei mit vorher und nachher zeigt das.
+* Schlecht, weil der Prompt der Details länger wird.
+* Ob es wirkt, zeigen das Umschreiben und der nächste Satz, 2026 Q1.
+
+== Vor- und Nachteile der Optionen
+
+=== Nur die Prompts ändern
+
+* Gut, weil keine Berichtigung von Hand angefasst wird.
+* Schlecht, weil ältere Befunde im alten Wortlaut und ohne Hinweis nach ADR 93 bleiben.
+
+=== Prompts ändern und alle Befunde neu schreiben
+
+* Gut, weil alle Befunde denselben Regeln folgen.
+* Schlecht, weil der Lauf alle Tickets von 2024 und 2025 braucht und eine weitere Kontrolle.
+
+== Quellen
+
+* Kontrolle der Tickets vom 05.04. bis 20.12.2025 durch Michael Prange, 31.12.2026, Tabellen unter {repo}/eval/results/control-2025[eval/results/control-2025]
+* Festlegungen von Michael Prange am 30. und 31.12.2026

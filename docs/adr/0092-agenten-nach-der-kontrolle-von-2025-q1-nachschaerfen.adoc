@@ -44,7 +44,7 @@ Die Websuche ändert sich am selben Tag nach ADR 87, sie sucht auch bei Tickets 
 * Gut, weil Marke und Bezeichnung die Art oft eindeutig machen.
 * Schlecht, weil die übliche Versorgung im Einzelfall falsch sein kann, etwa ein Radio mit Batterie. Der Eintrag in der Checkliste nach xref:0082-checklisten-je-aktion-der-ki.adoc[ADR 82] verlangt die Prüfung.
 * Schlecht, weil die eigene Anweisung des Categorizer bei einem Update von Zammad nicht mitwächst. Ändert Zammad seine, muss sie hier nachgezogen werden.
-* Ob es wirkt, zeigt erst der nächste Satz, denn ein erneuter Lauf auf 2025 Q1 würde die Korrekturen von Hand überschreiben.
+* Ob es wirkt, zeigt erst der nächste Satz, denn ein erneuter Lauf auf 2025 Q1 würde die Korrekturen von Hand überschreiben. Die Kontrolle der übrigen Termine von 2025 und die Regeln danach stehen in xref:0096-agenten-nach-der-kontrolle-von-2025-nachschaerfen.adoc[ADR 96].
 
 == Vor- und Nachteile der Optionen
 

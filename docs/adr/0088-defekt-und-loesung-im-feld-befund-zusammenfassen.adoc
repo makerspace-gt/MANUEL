@@ -5,7 +5,7 @@ ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
 [horizontal]
 Status:: angenommen
 Datum:: 2026-12-28
-Überarbeitet:: 2026-12-28, zwei Agenten für den Befund nach ADR 89 und 90, beide lesen die alten Felder, ganze Sätze mit Art des Geräts und Ergebnis, 2026-12-29 ohne Personen, Ergebnis genau einmal und leer ohne Angabe zum Defekt, 2026-12-30 keine Sätze über fehlende Angaben nach ADR 92 und ohne Defekt nur das Ergebnis
+Überarbeitet:: 2026-12-28, zwei Agenten für den Befund nach ADR 89 und 90, beide lesen die alten Felder, ganze Sätze mit Art des Geräts und Ergebnis, 2026-12-29 ohne Personen, Ergebnis genau einmal und leer ohne Angabe zum Defekt, 2026-12-30 keine Sätze über fehlende Angaben nach ADR 92 und ohne Defekt nur das Ergebnis, 2026-12-31 Ergebnis als eigener Satz und Handauflegen nach ADR 96
 Beteiligte:: Michael Prange
 
 == Kontext und Problem

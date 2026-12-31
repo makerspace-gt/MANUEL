@@ -195,5 +195,7 @@ include::../../docs/adr/0094-anhaenge-in-einem-eigenen-schritt-auswerten.adoc[]
 
 include::../../docs/adr/0095-eingebettete-bilder-als-anhang-zeigen.adoc[]
 
+include::../../docs/adr/0096-agenten-nach-der-kontrolle-von-2025-nachschaerfen.adoc[]
+
 :leveloffset: -2
 :sectnums:

@@ -1,0 +1,500 @@
+{
+  "id": "manuelRewrite001",
+  "name": "Repair Café: Befunde umschreiben",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "pinData": {},
+  "nodes": [
+    {
+      "id": "b1a0c003-0000-4000-8000-000000000001",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 300],
+      "parameters": {}
+    },
+    {
+      "id": "b1a0c003-0000-4000-8000-000000000002",
+      "name": "set tags",
+      "notes": "Alle Termine von 2024 und 2025, ADR 96. done_since leer heißt alle Tickets. Nach einem Abbruch die Startzeit des Laufs eintragen, dann macht er mit dem Rest weiter.",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [220, 300],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b1a0c003-0000-4000-8000-0000000000a1",
+              "name": "tags",
+              "value": "[\"2024-01-06\", \"2024-02-03\", \"2024-03-02\", \"2024-08-03\", \"2024-09-07\", \"2024-09-14\", \"2024-10-05\", \"2024-10-19\", \"2024-11-02\", \"2024-12-07\", \"2025-01-04\", \"2025-02-01\", \"2025-03-01\", \"2025-04-05\", \"2025-05-03\", \"2025-06-07\", \"2025-07-05\", \"2025-07-19\", \"2025-08-02\", \"2025-08-16\", \"2025-09-06\", \"2025-09-20\", \"2025-10-18\", \"2025-11-15\", \"2025-12-06\", \"2025-12-20\"]",
+              "type": "array"
+            },
+            {
+              "id": "b1a0c003-0000-4000-8000-0000000000a2",
+              "name": "done_since",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b1a0c003-0000-4000-8000-000000000003",
+      "name": "get tickets with tags",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [440, 300],
+      "parameters": {
+        "url": "https://helpdesk.makerspace-gt.de/api/v1/tickets/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "={{ 'tags:(' + $json.tags.map(t => '\"' + t + '\"').join(' OR ') + ')' }}"
+            },
+            {
+              "name": "expand",
+              "value": "true"
+            },
+            {
+              "name": "per_page",
+              "value": "200"
+            }
+          ]
+        },
+        "options": {
+          "pagination": {
+            "pagination": {
+              "parameters": {
+                "parameters": [
+                  {
+                    "type": "qs",
+                    "name": "page",
+                    "value": "={{ $pageCount + 1 }}"
+                  }
+                ]
+              },
+              "paginationCompleteWhen": "responseIsEmpty"
+            }
+          }
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "manuelZammadApi0",
+          "name": "Zammad API"
+        }
+      }
+    },
+    {
+      "id": "b1a0c003-0000-4000-8000-000000000004",
+      "name": "keep only tickets from group Repairs",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [660, 300],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "b1a0c003-0000-4000-8000-0000000000a3",
+              "leftValue": "={{ $json.group }}",
+              "rightValue": "Repairs",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b1a0c003-0000-4000-8000-000000000005",
+      "name": "drop No-Show Tickets",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [880, 300],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "b1a0c003-0000-4000-8000-0000000000a4",
+              "leftValue": "={{ $json.repair_result ?? '' }}",
+              "rightValue": "No-show",
+              "operator": {
+                "type": "string",
+                "operation": "notStartsWith"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b1a0c003-0000-4000-8000-000000000006",
+      "name": "get tags per ticket",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [1100, 200],
+      "parameters": {
+        "url": "https://helpdesk.makerspace-gt.de/api/v1/tags",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "object",
+              "value": "Ticket"
+            },
+            {
+              "name": "o_id",
+              "value": "={{ $json.id }}"
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 5,
+              "batchInterval": 1000
+            }
+          }
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "manuelZammadApi0",
+          "name": "Zammad API"
+        }
+      }
+    },
+    {
+      "id": "b1a0c003-0000-4000-8000-000000000007",
+      "name": "merge ticket data with tags",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [1320, 300],
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      }
+    },
+    {
+      "id": "b1a0c003-0000-4000-8000-000000000008",
+      "name": "only keep latest tickets",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [1540, 300],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "b1a0c003-0000-4000-8000-0000000000a6",
+              "leftValue": "={{ $('set tags').first().json.tags.includes($json.tags.filter(t => /^\\d{4}-\\d{2}-\\d{2}$/.test(t)).sort().at(-1)) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b1a0c003-0000-4000-8000-000000000009",
+      "name": "get history for done check",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [1760, 200],
+      "parameters": {
+        "url": "=https://helpdesk.makerspace-gt.de/api/v1/ticket_history/{{ $json.id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 5,
+              "batchInterval": 1000
+            }
+          }
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "manuelZammadApi0",
+          "name": "Zammad API"
+        }
+      }
+    },
+    {
+      "id": "b1a0c003-0000-4000-8000-000000000010",
+      "name": "merge ticket data with history for done check",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [1980, 300],
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      }
+    },
+    {
+      "id": "b1a0c003-0000-4000-8000-000000000011",
+      "name": "skip tickets done since",
+      "notes": "Lässt Tickets weg, deren Befund seit done_since aus set tags von der KI geschrieben wurde, damit ein abgebrochener Lauf mit dem Rest weitermacht. Leer heißt alle.",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [2200, 300],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "b1a0c003-0000-4000-8000-0000000000a7",
+              "leftValue": "={{ (since => !since || !($json.history ?? []).some(e => e.object === 'Ticket' && e.type === 'updated' && e.attribute === 'problem' && (e.sourceable_type === 'AI::Agent' || [3347, 1].includes(e.created_by_id)) && new Date(e.created_at) >= new Date(since)))($('set tags').first().json.done_since) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b1a0c003-0000-4000-8000-000000000012",
+      "name": "only the ticket id",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2420, 300],
+      "parameters": {
+        "jsCode": "// Die Schleife braucht nur die ID, die Historie wäre sonst bei jedem Schritt dabei\nreturn $input.all().map(item => ({ json: { id: item.json.id } }));"
+      }
+    },
+    {
+      "id": "b1a0c003-0000-4000-8000-000000000013",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [2640, 300],
+      "parameters": {
+        "options": {}
+      }
+    },
+    {
+      "id": "b1a0c003-0000-4000-8000-000000000019",
+      "name": "review",
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [2860, 400],
+      "parameters": {
+        "authentication": "privateKey",
+        "command": "=review {{ $json.id }}"
+      },
+      "credentials": {
+        "sshPrivateKey": {
+          "id": "mgzHsiAzf7hOo7Yl",
+          "name": "n8n to zammad"
+        }
+      }
+    },
+    {
+      "id": "b1a0c003-0000-4000-8000-000000000020",
+      "name": "read review",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [3080, 400],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const out = $json.stdout ?? '';\nconst line = out.split('\\n').find(l => l.startsWith('MANUEL_JSON '));\nif (!line) throw new Error(($json.stderr || out).slice(-500));\nconst result = JSON.parse(line.slice('MANUEL_JSON '.length));\nif (result.error) throw new Error(`${result.number ?? result.id}: ${result.error}`);\nreturn { json: result };"
+      }
+    },
+    {
+      "id": "b1a0c003-0000-4000-8000-000000000014",
+      "name": "rewrite",
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [3300, 400],
+      "parameters": {
+        "authentication": "privateKey",
+        "command": "=rewrite {{ $json.id }}"
+      },
+      "credentials": {
+        "sshPrivateKey": {
+          "id": "mgzHsiAzf7hOo7Yl",
+          "name": "n8n to zammad"
+        }
+      }
+    },
+    {
+      "id": "b1a0c003-0000-4000-8000-000000000015",
+      "name": "read rewrite",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [3520, 400],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const out = $json.stdout ?? '';\nconst line = out.split('\\n').find(l => l.startsWith('MANUEL_JSON '));\nif (!line) throw new Error(($json.stderr || out).slice(-500));\nconst result = JSON.parse(line.slice('MANUEL_JSON '.length));\nif (result.error) throw new Error(`${result.number ?? result.id}: ${result.error}`);\n// Das Ergebnis von review gehört zur Zeile dazu, seine Werte vorher sind die vor dem ganzen Lauf\nresult.review = $('read review').item.json;\nreturn { json: result };"
+      }
+    },
+    {
+      "id": "b1a0c003-0000-4000-8000-000000000016",
+      "name": "one row per ticket",
+      "notes": "Die Schleife gibt am Ende alle Ergebnisse von read rewrite zurück, mit dem von read review darin. fields_changed nennt die Felder, die review geändert hat, reworded true heißt, beim Befund hat sich mehr als der Hinweis nach ADR 93 geändert. Nur diese Zeilen werden geprüft.",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2860, 200],
+      "parameters": {
+        "jsCode": "// Eine Zeile je Ticket mit allen Werten vor review und nach rewrite, ADR 96\nconst FIELDS = ['device_type', 'brand', 'device_model', 'power_supply', 'year_of_manufacture', 'product_age',\n                'product_age_qualifier', 'problem'];\nconst text = value => String(value ?? '').replace(/[\\t\\r\\n]+/g, ' ');\nreturn $input.all().map(({ json: r }) => {\n  const before = r.review?.values_before ?? r.values_before ?? {};\n  const after = r.values_after ?? {};\n  const changed = FIELDS.filter(f => f !== 'problem' && text(before[f]) !== text(after[f]));\n  const row = {\n    number: r.number,\n    link: `https://helpdesk.makerspace-gt.de/#ticket/zoom/${r.id}`,\n    title: r.title ?? '',\n    fields_changed: changed.join(', '),\n    reworded: r.reworded === undefined ? '' : String(r.reworded),\n    skipped: [r.review?.skipped, r.skipped].filter(Boolean).join(', '),\n  };\n  for (const f of FIELDS) {\n    row[`${f}_before`] = text(before[f]);\n    row[`${f}_after`] = text(after[f]);\n  }\n  return { json: row };\n});"
+      }
+    },
+    {
+      "id": "b1a0c003-0000-4000-8000-000000000017",
+      "name": "Convert to File",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [3080, 200],
+      "parameters": {
+        "options": {
+          "delimiter": "={{ \"\\t\" }}",
+          "headerRow": true
+        }
+      }
+    },
+    {
+      "id": "b1a0c003-0000-4000-8000-000000000018",
+      "name": "Read/Write Files from Disk",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [3300, 200],
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/home/node/.n8n-files/evaluations/befunde-2024-2025_{{ $now.toFormat(\"yyyy-LL-dd'T'HHmm\") }}.tsv",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [[{ "node": "set tags", "type": "main", "index": 0 }]]
+    },
+    "set tags": {
+      "main": [[{ "node": "get tickets with tags", "type": "main", "index": 0 }]]
+    },
+    "get tickets with tags": {
+      "main": [[{ "node": "keep only tickets from group Repairs", "type": "main", "index": 0 }]]
+    },
+    "keep only tickets from group Repairs": {
+      "main": [[{ "node": "drop No-Show Tickets", "type": "main", "index": 0 }]]
+    },
+    "drop No-Show Tickets": {
+      "main": [[
+        { "node": "merge ticket data with tags", "type": "main", "index": 1 },
+        { "node": "get tags per ticket", "type": "main", "index": 0 }
+      ]]
+    },
+    "get tags per ticket": {
+      "main": [[{ "node": "merge ticket data with tags", "type": "main", "index": 0 }]]
+    },
+    "merge ticket data with tags": {
+      "main": [[{ "node": "only keep latest tickets", "type": "main", "index": 0 }]]
+    },
+    "only keep latest tickets": {
+      "main": [[
+        { "node": "merge ticket data with history for done check", "type": "main", "index": 1 },
+        { "node": "get history for done check", "type": "main", "index": 0 }
+      ]]
+    },
+    "get history for done check": {
+      "main": [[{ "node": "merge ticket data with history for done check", "type": "main", "index": 0 }]]
+    },
+    "merge ticket data with history for done check": {
+      "main": [[{ "node": "skip tickets done since", "type": "main", "index": 0 }]]
+    },
+    "skip tickets done since": {
+      "main": [[{ "node": "only the ticket id", "type": "main", "index": 0 }]]
+    },
+    "only the ticket id": {
+      "main": [[{ "node": "Loop Over Items", "type": "main", "index": 0 }]]
+    },
+    "Loop Over Items": {
+      "main": [
+        [{ "node": "one row per ticket", "type": "main", "index": 0 }],
+        [{ "node": "review", "type": "main", "index": 0 }]
+      ]
+    },
+    "review": {
+      "main": [[{ "node": "read review", "type": "main", "index": 0 }]]
+    },
+    "read review": {
+      "main": [[{ "node": "rewrite", "type": "main", "index": 0 }]]
+    },
+    "rewrite": {
+      "main": [[{ "node": "read rewrite", "type": "main", "index": 0 }]]
+    },
+    "read rewrite": {
+      "main": [[{ "node": "Loop Over Items", "type": "main", "index": 0 }]]
+    },
+    "one row per ticket": {
+      "main": [[{ "node": "Convert to File", "type": "main", "index": 0 }]]
+    },
+    "Convert to File": {
+      "main": [[{ "node": "Read/Write Files from Disk", "type": "main", "index": 0 }]]
+    }
+  }
+}

@@ -19,7 +19,7 @@
     {
       "id": "b1a0c003-0000-4000-8000-000000000002",
       "name": "set tags",
-      "notes": "Alle Termine von 2024 und 2025, ADR 96. done_since leer heißt alle Tickets. Nach einem Abbruch die Startzeit des Laufs eintragen, dann macht er mit dem Rest weiter. original_since: Werte vor der ersten Änderung seit dann gelten in der Datei als vorher, damit auch Probeläufe und abgebrochene Läufe mit dem ursprünglichen Wert erscheinen.",
+      "notes": "Alle Termine von 2024 und 2025, ADR 96. since ist der Beginn des Laufs. Hat die KI den Befund seit dann geschrieben, fragt set_run.rb kein Modell mehr, und in der Datei steht jeder Wert vor seiner ersten Änderung seit dann. Nach einem Abbruch einfach noch einmal starten.",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [220, 300],
@@ -34,13 +34,7 @@
             },
             {
               "id": "b1a0c003-0000-4000-8000-0000000000a2",
-              "name": "done_since",
-              "value": "",
-              "type": "string"
-            },
-            {
-              "id": "b1a0c003-0000-4000-8000-0000000000a8",
-              "name": "original_since",
+              "name": "since",
               "value": "2026-12-31T11:00:00Z",
               "type": "string"
             }
@@ -250,86 +244,13 @@
       }
     },
     {
-      "id": "b1a0c003-0000-4000-8000-000000000009",
-      "name": "get history for done check",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.5,
-      "position": [1760, 200],
-      "parameters": {
-        "url": "=https://helpdesk.makerspace-gt.de/api/v1/ticket_history/{{ $json.id }}",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "options": {
-          "batching": {
-            "batch": {
-              "batchSize": 5,
-              "batchInterval": 1000
-            }
-          }
-        }
-      },
-      "retryOnFail": true,
-      "maxTries": 5,
-      "waitBetweenTries": 5000,
-      "credentials": {
-        "httpHeaderAuth": {
-          "id": "manuelZammadApi0",
-          "name": "Zammad API"
-        }
-      }
-    },
-    {
-      "id": "b1a0c003-0000-4000-8000-000000000010",
-      "name": "merge ticket data with history for done check",
-      "type": "n8n-nodes-base.merge",
-      "typeVersion": 3.3,
-      "position": [1980, 300],
-      "parameters": {
-        "mode": "combine",
-        "combineBy": "combineByPosition",
-        "options": {}
-      }
-    },
-    {
-      "id": "b1a0c003-0000-4000-8000-000000000011",
-      "name": "skip tickets done since",
-      "notes": "Lässt Tickets weg, deren Befund seit done_since aus set tags von der KI geschrieben wurde, damit ein abgebrochener Lauf mit dem Rest weitermacht. Leer heißt alle.",
-      "type": "n8n-nodes-base.filter",
-      "typeVersion": 2.4,
-      "position": [2200, 300],
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict",
-            "version": 4
-          },
-          "conditions": [
-            {
-              "id": "b1a0c003-0000-4000-8000-0000000000a7",
-              "leftValue": "={{ (since => !since || !($json.history ?? []).some(e => e.object === 'Ticket' && e.type === 'updated' && e.attribute === 'problem' && (e.sourceable_type === 'AI::Agent' || [3347, 1].includes(e.created_by_id)) && new Date(e.created_at) >= new Date(since)))($('set tags').first().json.done_since) }}",
-              "rightValue": "",
-              "operator": {
-                "type": "boolean",
-                "operation": "true",
-                "singleValue": true
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      }
-    },
-    {
       "id": "b1a0c003-0000-4000-8000-000000000012",
       "name": "only the ticket id",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [2420, 300],
+      "position": [1760, 300],
       "parameters": {
-        "jsCode": "// Die Schleife braucht nur die ID, die Historie wäre sonst bei jedem Schritt dabei\nreturn $input.all().map(item => ({ json: { id: item.json.id } }));"
+        "jsCode": "// Die Schleife braucht nur ID und Startzeit, die Ticketdaten wären sonst bei jedem Schritt dabei\nconst since = $('set tags').first().json.since ?? '';\nreturn $input.all().map(item => ({ json: { id: item.json.id, since } }));"
       }
     },
     {
@@ -337,7 +258,7 @@
       "name": "Loop Over Items",
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
-      "position": [2640, 300],
+      "position": [1980, 300],
       "parameters": {
         "options": {}
       }
@@ -347,10 +268,10 @@
       "name": "review",
       "type": "n8n-nodes-base.ssh",
       "typeVersion": 1,
-      "position": [2860, 400],
+      "position": [2200, 400],
       "parameters": {
         "authentication": "privateKey",
-        "command": "=review {{ $json.id }}"
+        "command": "=review {{ $json.id }} {{ $json.since }}"
       },
       "credentials": {
         "sshPrivateKey": {
@@ -364,7 +285,7 @@
       "name": "read review",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [3080, 400],
+      "position": [2420, 400],
       "parameters": {
         "mode": "runOnceForEachItem",
         "jsCode": "const out = $json.stdout ?? '';\nconst line = out.split('\\n').find(l => l.startsWith('MANUEL_JSON '));\nif (!line) throw new Error(($json.stderr || out).slice(-500));\nconst result = JSON.parse(line.slice('MANUEL_JSON '.length));\nif (result.error) throw new Error(`${result.number ?? result.id}: ${result.error}`);\nreturn { json: result };"
@@ -375,10 +296,10 @@
       "name": "rewrite",
       "type": "n8n-nodes-base.ssh",
       "typeVersion": 1,
-      "position": [3300, 400],
+      "position": [2640, 400],
       "parameters": {
         "authentication": "privateKey",
-        "command": "=rewrite {{ $json.id }}"
+        "command": "=rewrite {{ $json.id }} {{ $('set tags').first().json.since }}"
       },
       "credentials": {
         "sshPrivateKey": {
@@ -392,21 +313,21 @@
       "name": "read rewrite",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [3520, 400],
+      "position": [2860, 400],
       "parameters": {
         "mode": "runOnceForEachItem",
-        "jsCode": "const out = $json.stdout ?? '';\nconst line = out.split('\\n').find(l => l.startsWith('MANUEL_JSON '));\nif (!line) throw new Error(($json.stderr || out).slice(-500));\nconst result = JSON.parse(line.slice('MANUEL_JSON '.length));\nif (result.error) throw new Error(`${result.number ?? result.id}: ${result.error}`);\n// Das Ergebnis von review gehört zur Zeile dazu, seine Werte vorher sind die vor dem ganzen Lauf\nresult.review = $('read review').item.json;\nreturn { json: result };"
+        "jsCode": "const out = $json.stdout ?? '';\nconst line = out.split('\\n').find(l => l.startsWith('MANUEL_JSON '));\nif (!line) throw new Error(($json.stderr || out).slice(-500));\nconst result = JSON.parse(line.slice('MANUEL_JSON '.length));\nif (result.error) throw new Error(`${result.number ?? result.id}: ${result.error}`);\n// Von review nur, was die Zeile braucht: die Werte vor dem ganzen Lauf und ob übersprungen\nconst review = $('read review').item.json;\nresult.review = { values_before: review.values_before, skipped: review.skipped };\nreturn { json: result };"
       }
     },
     {
       "id": "b1a0c003-0000-4000-8000-000000000016",
       "name": "one row per ticket",
-      "notes": "Die Schleife gibt am Ende alle Ergebnisse von read rewrite zurück, mit dem von read review darin. fields_changed nennt die Felder, die review geändert hat, reworded true heißt, beim Befund hat sich mehr als der Hinweis nach ADR 93 geändert. Nur diese Zeilen werden geprüft.",
+      "notes": "Die Schleife gibt am Ende alle Ergebnisse von read rewrite zurück. fields_changed nennt die Felder, die seit since geändert wurden, reworded true heißt, beim Befund hat sich mehr als der Hinweis nach ADR 93 geändert. Nur diese Zeilen werden geprüft.",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [2860, 200],
+      "position": [2200, 200],
       "parameters": {
-        "jsCode": "// Eine Zeile je Ticket mit allen Werten vor review und nach rewrite, ADR 96\nconst FIELDS = ['device_type', 'brand', 'device_model', 'power_supply', 'year_of_manufacture', 'product_age',\n                'product_age_qualifier', 'problem'];\nconst MARK = '[KI-unterstützt erstellt gemäß Art. 50 Abs. 2 KI-VO]';\nconst text = value => String(value ?? '').replace(/[\\t\\r\\n]+/g, ' ');\nconst unmarked = value => text(value).split(MARK).join('').trim();\n// Wurde ein Feld seit original_since schon geändert, etwa im Probelauf, gilt der Wert davor als vorher.\n// Zammad kürzt Werte in der Historie auf 500 Zeichen\nconst since = $('set tags').first().json.original_since;\nconst history = new Map($('merge ticket data with history for done check').all().map(i => [i.json.id, i.json.history ?? []]));\nconst original = (id, field) => {\n  if (!since) return undefined;\n  const first = (history.get(id) ?? []).find(e => e.object === 'Ticket' && e.type === 'updated' && e.attribute === field\n    && new Date(e.created_at) >= new Date(since));\n  return first ? first.value_from ?? '' : undefined;\n};\nreturn $input.all().map(({ json: r }) => {\n  const before = { ...(r.review?.values_before ?? r.values_before ?? {}) };\n  for (const f of FIELDS) {\n    const value = original(r.id, f);\n    if (value !== undefined) before[f] = value;\n  }\n  const after = r.values_after ?? {};\n  const changed = FIELDS.filter(f => f !== 'problem' && text(before[f]) !== text(after[f]));\n  const ran = r.reworded !== undefined;\n  const row = {\n    number: r.number,\n    link: `https://helpdesk.makerspace-gt.de/#ticket/zoom/${r.id}`,\n    title: r.title ?? '',\n    fields_changed: changed.join(', '),\n    reworded: ran || original(r.id, 'problem') !== undefined ? String(unmarked(before.problem) !== unmarked(after.problem)) : '',\n    skipped: [r.review?.skipped, r.skipped].filter(Boolean).join(', '),\n  };\n  for (const f of FIELDS) {\n    row[`${f}_before`] = text(before[f]);\n    row[`${f}_after`] = text(after[f]);\n  }\n  return { json: row };\n});"
+        "jsCode": "// Eine Zeile je Ticket mit allen Werten vor dem Lauf und danach, ADR 96\nconst FIELDS = ['device_type', 'brand', 'device_model', 'power_supply', 'year_of_manufacture', 'product_age',\n                'product_age_qualifier', 'problem'];\nconst text = value => String(value ?? '').replace(/[\\t\\r\\n]+/g, ' ');\nreturn $input.all().map(({ json: r }) => {\n  const before = r.review?.values_before ?? r.values_before ?? {};\n  const after = r.values_after ?? {};\n  const changed = FIELDS.filter(f => f !== 'problem' && text(before[f]) !== text(after[f]));\n  const row = {\n    number: r.number,\n    link: `https://helpdesk.makerspace-gt.de/#ticket/zoom/${r.id}`,\n    title: r.title ?? '',\n    fields_changed: changed.join(', '),\n    reworded: r.reworded === undefined ? '' : String(r.reworded),\n    skipped: [...new Set([r.review?.skipped, r.skipped].filter(Boolean))].join(', '),\n  };\n  for (const f of FIELDS) {\n    row[`${f}_before`] = text(before[f]);\n    row[`${f}_after`] = text(after[f]);\n  }\n  return { json: row };\n});"
       }
     },
     {
@@ -414,7 +335,7 @@
       "name": "Convert to File",
       "type": "n8n-nodes-base.convertToFile",
       "typeVersion": 1.2,
-      "position": [3080, 200],
+      "position": [2420, 200],
       "parameters": {
         "options": {
           "delimiter": "={{ \"\\t\" }}",
@@ -427,7 +348,7 @@
       "name": "Read/Write Files from Disk",
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1.1,
-      "position": [3300, 200],
+      "position": [2640, 200],
       "parameters": {
         "operation": "write",
         "fileName": "=/home/node/.n8n-files/evaluations/befunde-2024-2025_{{ $now.toFormat(\"yyyy-LL-dd'T'HHmm\") }}.tsv",
@@ -461,18 +382,6 @@
       "main": [[{ "node": "only keep latest tickets", "type": "main", "index": 0 }]]
     },
     "only keep latest tickets": {
-      "main": [[
-        { "node": "merge ticket data with history for done check", "type": "main", "index": 1 },
-        { "node": "get history for done check", "type": "main", "index": 0 }
-      ]]
-    },
-    "get history for done check": {
-      "main": [[{ "node": "merge ticket data with history for done check", "type": "main", "index": 0 }]]
-    },
-    "merge ticket data with history for done check": {
-      "main": [[{ "node": "skip tickets done since", "type": "main", "index": 0 }]]
-    },
-    "skip tickets done since": {
       "main": [[{ "node": "only the ticket id", "type": "main", "index": 0 }]]
     },
     "only the ticket id": {

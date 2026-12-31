@@ -254,6 +254,17 @@
       }
     },
     {
+      "id": "b1a0c003-0000-4000-8000-000000000021",
+      "name": "count tickets",
+      "notes": "Zeigt gleich nach dem Start, wie viele Tickets der Lauf bearbeitet.",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1980, 500],
+      "parameters": {
+        "jsCode": "// Anzahl der Tickets, die der Lauf bearbeitet, mit den Terminen aus set tags\nconst tags = $('set tags').first().json.tags;\nreturn [{ json: { tickets: $input.all().length, events: tags.length, first: tags[0], last: tags.at(-1) } }];"
+      }
+    },
+    {
       "id": "b1a0c003-0000-4000-8000-000000000013",
       "name": "Loop Over Items",
       "type": "n8n-nodes-base.splitInBatches",
@@ -385,7 +396,10 @@
       "main": [[{ "node": "only the ticket id", "type": "main", "index": 0 }]]
     },
     "only the ticket id": {
-      "main": [[{ "node": "Loop Over Items", "type": "main", "index": 0 }]]
+      "main": [[
+        { "node": "count tickets", "type": "main", "index": 0 },
+        { "node": "Loop Over Items", "type": "main", "index": 0 }
+      ]]
     },
     "Loop Over Items": {
       "main": [

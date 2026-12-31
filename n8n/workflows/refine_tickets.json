@@ -224,6 +224,17 @@
       }
     },
     {
+      "id": "b1a0c001-0000-4000-8000-0000000000b5",
+      "name": "count tickets",
+      "notes": "Zeigt gleich nach dem Start, wie viele Tickets der Lauf bearbeitet und wie viele schon erledigt sind.",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1980, 700],
+      "parameters": {
+        "jsCode": "// Anzahl der Tickets, die der Lauf bearbeitet, dazu alle des Satzes und die seit done_since erledigten\nconst all = $('only keep latest tickets').all().length;\nconst todo = $input.all().length;\nreturn [{ json: { tickets: todo, in_set: all, done: all - todo, events: $('set tags').first().json.tags.length } }];"
+      }
+    },
+    {
       "id": "b1a0c001-0000-4000-8000-000000000009",
       "name": "Loop Over Items",
       "type": "n8n-nodes-base.splitInBatches",
@@ -457,7 +468,7 @@
     },
     "get history for done check": { "main": [[{ "node": "merge ticket data with history for done check", "type": "main", "index": 0 }]] },
     "merge ticket data with history for done check": { "main": [[{ "node": "skip tickets done since", "type": "main", "index": 0 }]] },
-    "skip tickets done since": { "main": [[{ "node": "Loop Over Items", "type": "main", "index": 0 }]] },
+    "skip tickets done since": { "main": [[{ "node": "count tickets", "type": "main", "index": 0 }, { "node": "Loop Over Items", "type": "main", "index": 0 }]] },
     "all tickets for export": { "main": [[{ "node": "get ticket for export", "type": "main", "index": 0 }]] },
     "Loop Over Items": {
       "main": [

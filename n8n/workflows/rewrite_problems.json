@@ -256,12 +256,12 @@
     {
       "id": "b1a0c003-0000-4000-8000-000000000021",
       "name": "count tickets",
-      "notes": "Zeigt gleich nach dem Start, wie viele Tickets der Lauf bearbeitet.",
+      "notes": "Zeigt nach jedem Ticket den Stand des Laufs: done von of bearbeitet, to_check davon mit geänderten Feldern oder umformuliertem Befund. Diese Zeilen der Datei werden kontrolliert.",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [1980, 500],
+      "position": [3080, 400],
       "parameters": {
-        "jsCode": "// Anzahl der Tickets, die der Lauf bearbeitet, mit den Terminen aus set tags\nconst tags = $('set tags').first().json.tags;\nreturn [{ json: { tickets: $input.all().length, events: tags.length, first: tags[0], last: tags.at(-1) } }];"
+        "jsCode": "// Stand des Laufs aus allen bisherigen Durchläufen von read rewrite, gezählt wie in one row per ticket\nconst FIELDS = ['device_type', 'brand', 'device_model', 'power_supply', 'year_of_manufacture', 'product_age',\n                'product_age_qualifier'];\nconst text = value => String(value ?? '').replace(/[\\t\\r\\n]+/g, ' ');\nconst progress = { done: 0, of: $('only the ticket id').all().length, to_check: 0, fields_changed: 0, reworded: 0, skipped: 0 };\nfor (let run = 0; run <= $runIndex; run++) {\n  for (const { json: r } of $('read rewrite').all(0, run)) {\n    const before = r.review?.values_before ?? r.values_before ?? {};\n    const after = r.values_after ?? {};\n    const changed = FIELDS.some(f => text(before[f]) !== text(after[f]));\n    progress.done++;\n    if (changed) progress.fields_changed++;\n    if (r.reworded === true) progress.reworded++;\n    if (changed || r.reworded === true) progress.to_check++;\n    if (r.review?.skipped || r.skipped) progress.skipped++;\n  }\n}\nreturn $input.all().map(item => ({ json: { progress, ...item.json } }));"
       }
     },
     {
@@ -333,12 +333,12 @@
     {
       "id": "b1a0c003-0000-4000-8000-000000000016",
       "name": "one row per ticket",
-      "notes": "Die Schleife gibt am Ende alle Ergebnisse von read rewrite zurück. fields_changed nennt die Felder, die seit since geändert wurden, reworded true heißt, beim Befund hat sich mehr als der Hinweis nach ADR 93 geändert. Nur diese Zeilen werden geprüft.",
+      "notes": "Die Schleife gibt am Ende alle Ergebnisse von read rewrite zurück. fields_changed nennt die Felder, die seit since geändert wurden, reworded true heißt, beim Befund hat sich mehr als der Hinweis nach ADR 93 geändert. Nur diese Tickets kommen in die Datei, sie werden kontrolliert.",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [2200, 200],
       "parameters": {
-        "jsCode": "// Eine Zeile je Ticket mit allen Werten vor dem Lauf und danach, ADR 96\nconst FIELDS = ['device_type', 'brand', 'device_model', 'power_supply', 'year_of_manufacture', 'product_age',\n                'product_age_qualifier', 'problem'];\nconst text = value => String(value ?? '').replace(/[\\t\\r\\n]+/g, ' ');\nreturn $input.all().map(({ json: r }) => {\n  const before = r.review?.values_before ?? r.values_before ?? {};\n  const after = r.values_after ?? {};\n  const changed = FIELDS.filter(f => f !== 'problem' && text(before[f]) !== text(after[f]));\n  const row = {\n    number: r.number,\n    link: `https://helpdesk.makerspace-gt.de/#ticket/zoom/${r.id}`,\n    title: r.title ?? '',\n    fields_changed: changed.join(', '),\n    reworded: r.reworded === undefined ? '' : String(r.reworded),\n    skipped: [...new Set([r.review?.skipped, r.skipped].filter(Boolean))].join(', '),\n  };\n  for (const f of FIELDS) {\n    row[`${f}_before`] = text(before[f]);\n    row[`${f}_after`] = text(after[f]);\n  }\n  return { json: row };\n});"
+        "jsCode": "// Eine Zeile je Ticket zum Kontrollieren mit allen Werten vor dem Lauf und danach, ADR 96\nconst FIELDS = ['device_type', 'brand', 'device_model', 'power_supply', 'year_of_manufacture', 'product_age',\n                'product_age_qualifier', 'problem'];\nconst text = value => String(value ?? '').replace(/[\\t\\r\\n]+/g, ' ');\nreturn $input.all().flatMap(({ json: r }) => {\n  const before = r.review?.values_before ?? r.values_before ?? {};\n  const after = r.values_after ?? {};\n  const changed = FIELDS.filter(f => f !== 'problem' && text(before[f]) !== text(after[f]));\n  // Nur Tickets mit geänderten Feldern oder umformuliertem Befund, wie to_check in count tickets\n  if (changed.length === 0 && r.reworded !== true) return [];\n  const row = {\n    number: r.number,\n    link: `https://helpdesk.makerspace-gt.de/#ticket/zoom/${r.id}`,\n    title: r.title ?? '',\n    fields_changed: changed.join(', '),\n    reworded: r.reworded === undefined ? '' : String(r.reworded),\n    skipped: [...new Set([r.review?.skipped, r.skipped].filter(Boolean))].join(', '),\n  };\n  for (const f of FIELDS) {\n    row[`${f}_before`] = text(before[f]);\n    row[`${f}_after`] = text(after[f]);\n  }\n  return { json: row };\n});"
       }
     },
     {
@@ -396,10 +396,7 @@
       "main": [[{ "node": "only the ticket id", "type": "main", "index": 0 }]]
     },
     "only the ticket id": {
-      "main": [[
-        { "node": "count tickets", "type": "main", "index": 0 },
-        { "node": "Loop Over Items", "type": "main", "index": 0 }
-      ]]
+      "main": [[{ "node": "Loop Over Items", "type": "main", "index": 0 }]]
     },
     "Loop Over Items": {
       "main": [
@@ -417,6 +414,9 @@
       "main": [[{ "node": "read rewrite", "type": "main", "index": 0 }]]
     },
     "read rewrite": {
+      "main": [[{ "node": "count tickets", "type": "main", "index": 0 }]]
+    },
+    "count tickets": {
       "main": [[{ "node": "Loop Over Items", "type": "main", "index": 0 }]]
     },
     "one row per ticket": {

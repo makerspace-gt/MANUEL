@@ -33,6 +33,8 @@ Der Categorizer bietet die A- und B-Einträge an und dazu jeden C-Eintrag, der i
 * Der Katalog wird dabei nicht erweitert. Geräte ohne passenden Eintrag, etwa eine French Press, bleiben Sache der Durchsicht nach ADR 55.
 * Die Auswahl wächst während der Erprobung. Die Zählung nach xref:0085-korrekturen-der-art-aus-der-tickethistorie-zaehlen.adoc[ADR 85] nennt deshalb, ab wann ein Eintrag wählbar war.
 
+Nachtrag vom 31.12.2026. Die Auswahl steht seitdem in {repo}/zammad/ai.rb[ai.rb], für den Categorizer und für den Agenten zum Berichtigen der Felder nach xref:0089-felder-mit-einem-zweiten-agenten-berichtigen.adoc[ADR 89]. Anlass war ein Probelauf nach xref:0096-agenten-nach-der-kontrolle-von-2025-nachschaerfen.adoc[ADR 96], in dem der Agent zum Berichtigen den C-Eintrag Bürostuhl durch Stuhl ersetzte, weil er Bürostuhl nicht wählen konnte. 23 von 444 Tickets der drei Kontrollen haben eine solche Art. Der tägliche Job steht noch aus, bis dahin aktualisiert jedes Einspielen des Teils `ai` die Auswahl.
+
 === Konsequenzen
 
 * Gut, weil der Categorizer seltene Geräte unseres Repair Café lernt, ohne dass jemand die Liste pflegt.

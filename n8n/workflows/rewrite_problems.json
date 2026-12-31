@@ -19,7 +19,7 @@
     {
       "id": "b1a0c003-0000-4000-8000-000000000002",
       "name": "set tags",
-      "notes": "Alle Termine von 2024 und 2025, ADR 96. done_since leer heißt alle Tickets. Nach einem Abbruch die Startzeit des Laufs eintragen, dann macht er mit dem Rest weiter.",
+      "notes": "Alle Termine von 2024 und 2025, ADR 96. done_since leer heißt alle Tickets. Nach einem Abbruch die Startzeit des Laufs eintragen, dann macht er mit dem Rest weiter. original_since: Werte vor der ersten Änderung seit dann gelten in der Datei als vorher, damit auch Probeläufe und abgebrochene Läufe mit dem ursprünglichen Wert erscheinen.",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [220, 300],
@@ -36,6 +36,12 @@
               "id": "b1a0c003-0000-4000-8000-0000000000a2",
               "name": "done_since",
               "value": "",
+              "type": "string"
+            },
+            {
+              "id": "b1a0c003-0000-4000-8000-0000000000a8",
+              "name": "original_since",
+              "value": "2026-12-31T11:00:00Z",
               "type": "string"
             }
           ]
@@ -400,7 +406,7 @@
       "typeVersion": 2,
       "position": [2860, 200],
       "parameters": {
-        "jsCode": "// Eine Zeile je Ticket mit allen Werten vor review und nach rewrite, ADR 96\nconst FIELDS = ['device_type', 'brand', 'device_model', 'power_supply', 'year_of_manufacture', 'product_age',\n                'product_age_qualifier', 'problem'];\nconst text = value => String(value ?? '').replace(/[\\t\\r\\n]+/g, ' ');\nreturn $input.all().map(({ json: r }) => {\n  const before = r.review?.values_before ?? r.values_before ?? {};\n  const after = r.values_after ?? {};\n  const changed = FIELDS.filter(f => f !== 'problem' && text(before[f]) !== text(after[f]));\n  const row = {\n    number: r.number,\n    link: `https://helpdesk.makerspace-gt.de/#ticket/zoom/${r.id}`,\n    title: r.title ?? '',\n    fields_changed: changed.join(', '),\n    reworded: r.reworded === undefined ? '' : String(r.reworded),\n    skipped: [r.review?.skipped, r.skipped].filter(Boolean).join(', '),\n  };\n  for (const f of FIELDS) {\n    row[`${f}_before`] = text(before[f]);\n    row[`${f}_after`] = text(after[f]);\n  }\n  return { json: row };\n});"
+        "jsCode": "// Eine Zeile je Ticket mit allen Werten vor review und nach rewrite, ADR 96\nconst FIELDS = ['device_type', 'brand', 'device_model', 'power_supply', 'year_of_manufacture', 'product_age',\n                'product_age_qualifier', 'problem'];\nconst MARK = '[KI-unterstützt erstellt gemäß Art. 50 Abs. 2 KI-VO]';\nconst text = value => String(value ?? '').replace(/[\\t\\r\\n]+/g, ' ');\nconst unmarked = value => text(value).split(MARK).join('').trim();\n// Wurde ein Feld seit original_since schon geändert, etwa im Probelauf, gilt der Wert davor als vorher.\n// Zammad kürzt Werte in der Historie auf 500 Zeichen\nconst since = $('set tags').first().json.original_since;\nconst history = new Map($('merge ticket data with history for done check').all().map(i => [i.json.id, i.json.history ?? []]));\nconst original = (id, field) => {\n  if (!since) return undefined;\n  const first = (history.get(id) ?? []).find(e => e.object === 'Ticket' && e.type === 'updated' && e.attribute === field\n    && new Date(e.created_at) >= new Date(since));\n  return first ? first.value_from ?? '' : undefined;\n};\nreturn $input.all().map(({ json: r }) => {\n  const before = { ...(r.review?.values_before ?? r.values_before ?? {}) };\n  for (const f of FIELDS) {\n    const value = original(r.id, f);\n    if (value !== undefined) before[f] = value;\n  }\n  const after = r.values_after ?? {};\n  const changed = FIELDS.filter(f => f !== 'problem' && text(before[f]) !== text(after[f]));\n  const ran = r.reworded !== undefined;\n  const row = {\n    number: r.number,\n    link: `https://helpdesk.makerspace-gt.de/#ticket/zoom/${r.id}`,\n    title: r.title ?? '',\n    fields_changed: changed.join(', '),\n    reworded: ran || original(r.id, 'problem') !== undefined ? String(unmarked(before.problem) !== unmarked(after.problem)) : '',\n    skipped: [r.review?.skipped, r.skipped].filter(Boolean).join(', '),\n  };\n  for (const f of FIELDS) {\n    row[`${f}_before`] = text(before[f]);\n    row[`${f}_after`] = text(after[f]);\n  }\n  return { json: row };\n});"
       }
     },
     {

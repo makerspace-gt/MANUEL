@@ -193,5 +193,7 @@ include::../../docs/adr/0093-ki-befunde-nach-ai-act-kennzeichnen.adoc[]
 
 include::../../docs/adr/0094-anhaenge-in-einem-eigenen-schritt-auswerten.adoc[]
 
+include::../../docs/adr/0095-eingebettete-bilder-als-anhang-zeigen.adoc[]
+
 :leveloffset: -2
 :sectnums:

@@ -1,0 +1,74 @@
+ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
+[[adr-0095]]
+= 0095 Eingebettete Bilder als Anhang zeigen
+
+[horizontal]
+Status:: angenommen
+Datum:: 2026-12-31
+Beteiligte:: Michael Prange
+
+== Kontext und Problem
+
+Gäste fügen Fotos vom Gerät oder vom Typenschild nach xref:0034-jedes-geraet-mit-ticket-und-typenschild-erfassen.adoc[ADR 34] oft direkt in eine E-Mail ein, etwa am Handy. Solche Bilder sind eingebettet, der Text verweist mit `cid:` auf sie. Zammad zeigt sie nur im Text, in der Liste der Anhänge einer Nachricht und in der Seitenleiste „Anhänge“ fehlen sie.
+
+Das legt der Server fest. `Ticket::Article.insert_urls` ersetzt jedes `cid:` im Text durch einen Link und nimmt die Datei dabei aus der Liste der Anhänge. Beide Oberflächen, die alte über `attributes_with_association_names` und die neue über `attachmentsWithoutInline`, zeigen nur, was übrig bleibt. Die REST-API führt die eingebetteten Dateien seit Zammad 7 gesondert als `inline_attachments`.
+
+Wie erscheinen eingebettete Fotos als Anhang, ohne dass jedes Logo aus einer Signatur mitkommt?
+
+== Entscheidungskriterien
+
+* Fotos von Gästen sind auf einen Blick in der Seitenleiste zu finden
+* Kein Rauschen durch Logos und Symbole aus Signaturen
+* Kleiner Eingriff, der ein Update von Zammad übersteht oder dabei auffällt
+
+== Betrachtete Optionen
+
+* Alles lassen, wie Zammad es macht
+* Alle eingebetteten Dateien zusätzlich als Anhang
+* Eingebettete Bilder ab 50 KB zusätzlich als Anhang
+* Wie zuvor, aber nur in den Gruppen des Repair Café
+
+== Entscheidung
+
+Gewählt wurde „Eingebettete Bilder ab 50 KB zusätzlich als Anhang“.
+
+* Der Initializer {repo}/zammad/inline_attachments.rb[inline_attachments.rb] überschreibt nur `Ticket::Article.insert_urls`. Er lässt Zammad die Arbeit machen und hängt danach eingebettete Bilder ab 50 KB wieder an die Liste der Anhänge. Im Text bleiben sie, `inline_attachments` der REST-API bleibt unverändert.
+* Logos und Symbole aus Signaturen sind meist kleiner als 50 KB, Fotos vom Handy liegen weit darüber.
+* Es gilt für alle Gruppen. Eine Prüfung der Gruppe kostet bei jeder Nachricht eine Abfrage, und Fotos in anderen Gruppen stören nicht.
+* Fehlt die Methode nach einem Update, schreibt der Initializer beim Start eine Warnung ins Log und tut nichts.
+* Die Auswertung der Anhänge nach xref:0094-anhaenge-in-einem-eigenen-schritt-auswerten.adoc[ADR 94] hängt davon nicht ab, sie liest alle Dateien einer Nachricht.
+
+== Konsequenzen
+
+* Gut, weil Fotos von Gästen in der Seitenleiste stehen, egal wie sie in die Mail kamen.
+* Schlecht, weil ein eingebettetes Bild ab 50 KB doppelt zu sehen ist, im Text und darunter als Anhang.
+* Schlecht, weil auch ein großes Bild aus einer zitierten Mail oder einem Newsletter als Anhang erscheint.
+* Schlecht, weil es ein Initializer ist. Die Änderung wirkt erst nach einem Neustart von Railsserver und Scheduler.
+
+== Vor- und Nachteile der Optionen
+
+=== Alles lassen
+
+* Gut, weil Zammad unverändert bleibt.
+* Schlecht, weil eingebettete Fotos in der Seitenleiste fehlen.
+
+=== Alle eingebetteten Dateien
+
+* Gut, weil nichts fehlt.
+* Schlecht, weil jedes Logo aus jeder Signatur als Anhang erscheint.
+
+=== Bilder ab 50 KB
+
+* Gut, weil Fotos erscheinen und kleine Grafiken nicht.
+* Schlecht, weil die Grenze ein Schätzwert ist.
+
+=== Nur in den Gruppen des Repair Café
+
+* Gut, weil andere Gruppen unberührt bleiben.
+* Schlecht, weil `insert_urls` die Gruppe nicht kennt und je Nachricht nachschlagen müsste.
+
+== Quellen
+
+* {repo}/quellen/zammad/app/models/ticket/article.rb?plain=1#L104-L145[Zammad, Ticket::Article.insert_urls]
+* {repo}/quellen/zammad/app/models/ticket/article.rb?plain=1#L317-L329[Zammad, attributes_with_association_names mit inline_attachments]
+* {repo}/quellen/zammad/app/graphql/gql/types/ticket/article_type.rb?plain=1#L38[Zammad, attachmentsWithoutInline]

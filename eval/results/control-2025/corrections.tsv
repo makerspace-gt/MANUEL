@@ -1,0 +1,98 @@
+number	field	ai	ai_name	now	now_name
+173638	device_type			25.20.1236	3D-Drucker
+173587	device_type	24.41.608	Wasserpumpe	24.41.1326	Bewässerungspumpe
+175087	device_type	105.47.541	Stuhl	105.47.1456	Bürostuhl
+175479	device_type	105.47.541	Stuhl	105.47.1456	Bürostuhl
+175489	device_type	105.47.541	Stuhl	105.47.1456	Bürostuhl
+174343	device_type	15.40.889	Tischlampe	13.30.436	CD-Player
+173791	device_type	29.42.913	Eismaschine	37.42.1029	Fleischwolf
+173125	device_type	13.30.804	Bluetooth Musikbox	32.44.1475	Hörbox (z.B. Tonie, Tiger, Hörbert)
+175304	device_type	11.24.459	Kopfhörer	11.24.459.1	Kopfhörer, In-Ear
+173650	device_type	29.42.923	Küchenwaage	35.7.795	Kurzzeitwecker (Eieruhr)
+175793	device_type	3.36.1284	Akku-Leuchte	15.40.539	LED-Licht/LED-Leuchte
+176426	device_type			37.42.1664	Mixeraufsatz
+175815	device_type	32.44.421	Spielzeug	101.49.552	Puppe
+173014	device_type			23.32.404	Radio
+172870	device_type	29.42.1242	Küchengerät	29.42.679	Reibe, elektrisch
+173974	device_type	24.41.477	Akkuschrauber / Akkubohrer	24.41.1492	Schlagschrauber
+176087	device_type	34.45.402	Staubsauger	103.48.1146	Schlauch
+175225	device_type			105.47.1709	Schrank
+175491	device_type			22.19.1391	Software
+175428	device_type	24.41.577	Kettensäge	103.48.494	Sonstiges
+176425	device_type			103.48.494	Sonstiges
+175493	device_type	26.33.902	Diaprojektor	26.33.1753	Space-Projektor
+173310	device_type	37.42.429	Küchenmaschine	32.44.421	Spielzeug
+174935	device_type	34.45.1045	Handstaubsauger	34.45.402	Staubsauger
+175480	device_type	102.51.858	Astschere	24.41.571	Stichsäge
+174153	device_type	28.46.1157	Zeitschaltuhr	35.7.622	Uhr
+174315	device_type			35.7.622	Uhr
+174946	device_type	13.30.441	Lautsprecher(boxen)	13.30.544	Verstärker
+172870	power_supply	none	ohne Kabel (Mechanik)	mains	230 V
+173121	power_supply			mains	230 V
+173262	power_supply			mains	230 V
+173309	power_supply			mains	230 V
+173630	power_supply	adapter	mit Netzteil	mains	230 V
+173974	power_supply			mains	230 V
+175088	power_supply	adapter	mit Netzteil	mains	230 V
+175325	power_supply			mains	230 V
+175706	power_supply			mains	230 V
+176052	power_supply	adapter	mit Netzteil	mains	230 V
+176427	power_supply	battery	Batterie	mains	230 V
+176590	power_supply	battery	Batterie	mains	230 V
+173124	power_supply			rechargeable	Akku
+173125	power_supply	mains	230 V	rechargeable	Akku
+174245	power_supply			rechargeable	Akku
+174312	power_supply	mains	230 V	rechargeable	Akku
+174950	power_supply	adapter	mit Netzteil	rechargeable	Akku
+175130	power_supply			rechargeable	Akku
+175475	power_supply			rechargeable	Akku
+176011	power_supply	none	ohne Kabel (Mechanik)	rechargeable	Akku
+173281	power_supply	adapter	mit Netzteil	battery	Batterie
+173310	power_supply	mains	230 V	battery	Batterie
+176132	power_supply			battery	Batterie
+176424	power_supply	mains	230 V	battery	Batterie
+176569	power_supply	rechargeable	Akku	battery	Batterie
+176598	power_supply	none	ohne Kabel (Mechanik)	battery	Batterie
+174954	power_supply	rechargeable	Akku	adapter	mit Netzteil
+175493	power_supply	mains	230 V	adapter	mit Netzteil
+175793	power_supply	mains	230 V	adapter	mit Netzteil
+175813	power_supply	none	ohne Kabel (Mechanik)	adapter	mit Netzteil
+176134	power_supply	mains	230 V	adapter	mit Netzteil
+176430	power_supply	mains	230 V	adapter	mit Netzteil
+176431	power_supply	mains	230 V	adapter	mit Netzteil
+173650	power_supply	battery	Batterie	none	ohne Kabel (Mechanik)
+174922	power_supply	mains	230 V	none	ohne Kabel (Mechanik)
+175132	power_supply	mains	230 V	none	ohne Kabel (Mechanik)
+175428	power_supply			none	ohne Kabel (Mechanik)
+175767	power_supply	mains	230 V	none	ohne Kabel (Mechanik)
+176103	power_supply	mains	230 V	none	ohne Kabel (Mechanik)
+173791	power_supply	mains	230 V		
+174153	power_supply	battery	Batterie		
+175087	power_supply	none	ohne Kabel (Mechanik)		
+175479	power_supply	none	ohne Kabel (Mechanik)		
+175489	power_supply	none	ohne Kabel (Mechanik)		
+173267	product_age_qualifier			about	etwa
+174912	product_age_qualifier			about	etwa
+173267	product_age			10	
+174912	product_age			61	
+173256	year_of_manufacture			2023	
+173267	year_of_manufacture			2015	
+174912	year_of_manufacture			1964	
+175302	year_of_manufacture			2005	
+173648	problem	Der CD-Spieler springt nicht an und die CD klemmt drin. Nach dem Handauflegen konnte das Gerät repariert werden.		Der CD-Spieler springt nicht an und die CD klemmt drin. Beim Termin war kein Fehler zu finden, er funktionierte ordnungsgemäß.	
+173770	problem	Die Sicherung des Handmixers ist defekt, es müssen zwei Ohm-Widerstände auf der Unterseite eingelötet werden. Der Gesamtaufwand war zu hoch, daher wurde das Gerät nicht repariert.		Die Sicherung des Handmixers ist defekt, es müssen zwei 2 Ohm-Widerstände auf der Unterseite eingelötet werden. Der Gesamtaufwand war zu hoch, daher wurde das Gerät nicht repariert.	
+174153	problem	An der Zeitschaltuhr waren verschiedene Defekte vorhanden. Sie wurde gereinigt und geklebt. Konnte repariert werden.		An der ""Stechuhr"" waren verschiedene Defekte vorhanden. Sie wurde gereinigt und geklebt. Konnte repariert werden.	
+174315	problem	Die Uhr und das Ladegerät sind defekt. Die Uhr ist nicht reparierbar.		Die Uhr ist defekt. Die Uhr ist nicht reparierbar.	
+174923	problem	Der Fuß des Staubsaugers ließ sich nicht wieder zusammenschrauben. Die Federn wurden richtig positioniert, sodass der Staubsauger konnte repariert werden.		Der Fuß des Staubsaugers ließ sich nicht wieder zusammenschrauben. Die Federn wurden richtig positioniert, sodass der Staubsauger repariert werden konnte.	
+174956	problem	Der Rasierer war schwergängig. Nach dem Auftragen von WD-40 konnte repariert werden.		Der Rasierer war schwergängig. Nach dem Auftragen von WD-40 konnte er repariert werden.	
+175813	problem	Der USB-Stick bootet die Linux-Installationen nicht mehr. Es konnte nicht weitergearbeitet werden, daher wurde der Stick nicht repariert.		Der USB-Stick bootet die Linux-Installationen nicht mehr. Das konnte nicht repariert werden.	
+175816	problem	Das Kabel des Staubsaugers ist explodiert. Es wurde aufgelegt. Konnte repariert werden.		Das Kabel des Staubsaugers hat beim Einstecken geblitzt. Das Gerät wurde untersucht und es war kein Defekt feststellbar.	
+175827	problem	Der Dampfreiniger heizt nicht mehr auf. Die Heizwicklung wurde von Hand aufgelegt. Konnte repariert werden.		Der Dampfreiniger heizt nicht mehr auf. Beim Termin war kein Fehler zu finden, er funktionierte ordnungsgemäß.	
+176035	problem	Das Smartphone zeigte Warnmeldungen und Störungen. Es wurden sehr viele Apps deinstalliert, sodass das Gerät konarte repariert werden konnte.		Das Smartphone zeigte Warnmeldungen und Störungen. Es wurden sehr viele Apps deinstalliert, sodass das Gerät repariert werden konnte.	
+176090	problem	Die Schalter des Radioweckers mussten neu eingestellt werden. Nach dem Einstellen der Kontakte konnte das Gerät repariert werden.		Der Radioweckers musste neu eingestellt werden. Nach dem Richten der Kontakte konnte das Gerät repariert werden.	
+176103	problem	Der Kurzzeitwecker stoppt mittendrin. Es gibt keine weiteren Informationen zum Ergebnis.		Der Kurzzeitwecker stoppt mittendrin. Das Gerät konnte nicht repariert werden.	
+176187	problem	Die Mechanik des Multitrackers klemmte, der Tonabnehmerkopf blieb in ausgefederter Position stehen. Die Mechanik wurde gereinigt und repariert. Konnte repariert werden.		Die Mechanik des Multitrackers klemmte, der Tonabnehmerkopf blieb in ausgefederter Position stehen. Die Mechanik wurde gereinigt. Konnte repariert werden.	
+176188	problem	Das Kabel des Staubsaugers steckt im Gehäuse. Das Kabel wurde gekürzt, sodass der Staubsauger repariert werden konnte.		Das Kabel des Staubsaugers im Gehäuse hatte einen Kabelbruch. Das Kabel wurde gekürzt, sodass der Staubsauger repariert werden konnte.	
+176425	problem	Das Kalksieb ist gerissen. Es fehlte ein Hilfsmittel oder Zubehör, daher wurde es nicht repariert.		Das Kalksieb des Wasserkochers ist gerissen. Es fehlte ein Hilfsmittel oder Zubehör für eine Reparatur.	
+176429	problem	Der Satubsauger geht nicht mehr an. Nach dem Auflegen der Hand war das Gerät wieder funktionsfähig.		Der Satubsauger geht nicht mehr an. Beim Termin war kein Fehler zu finden, er funktionierte ordnungsgemäß.	
+176580	problem	Am Videorekorder kam kein Strom an. Nach dem Auflegen des Handhörers konnte das Gerät repariert werden.		Am Videorekorder kam kein Strom an. Beim Termin war kein Fehler zu finden, er funktionierte ordnungsgemäß.	

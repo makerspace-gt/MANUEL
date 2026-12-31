@@ -133,24 +133,34 @@ Die Agenten werden nicht am Schreibtisch verbessert, sondern an echten Terminen.
 * Im Befund fallen Sätze darüber weg, dass im Ticket etwas fehlt. Fehlende Reparaturinformationen vom Hersteller, etwa ein Schaltplan, bleiben dagegen als Grund stehen <<adr-0092>>. Nennt das Ticket keinen Defekt, steht nur das Ergebnis da, damit das Gerät in der Statistik landet <<adr-0088>>.
 * Die Websuche sucht seitdem auch bei einer Marke ohne Bezeichnung, um Schreibfehler wie Chivo für Tchibo zu finden, und trägt die Markteinführung auch als Baujahr ein. Das Baujahr hat Michael Prange in beiden Runden jedes Mal von Hand nachgetragen <<adr-0087>>.
 
-.Präzision und Trefferquote je Feld in den beiden Kontrollen
-[cols="3,2,2,2,2",options="header"]
+*Runde 3, die übrigen 13 Termine von 2025.* Die Kontrolle vom 31.12.2026 umfasste 212 Geräte, schon mit den Regeln aus Runde 2. Die Stromversorgung fehlte deutlich seltener, die Trefferquote stieg von 62 auf 81 Prozent. Alle Werte zu Alter und Baujahr blieben stehen.
+
+* Die zweite Runde der Details setzte die Marke aus der Websuche zurück, etwa von Canton auf Kanton. Der Agent las keine Notizen, sah die schon eingetragenen Felder nicht und hielt sich an den Titel, der aus der alten Marke entstanden war. Er soll künftig alle Notizen lesen, seine Felder sehen und den Titel nur als Hinweis nehmen. Bei mehreren Geräten nehmen alle Agenten dasselbe.
+* Als Marke gilt der Hersteller in seiner eigenen Schreibweise, also Philips statt Senseo und MEDION statt Medion. Eine Marke wie „Stahlmanuela“, die weder im Ticket noch in der Websuche steht, darf er nicht erfinden.
+* Im Befund nahm das Modell „Handauflegen“ wörtlich, etwa „Die Heizwicklung wurde von Hand aufgelegt“. Gemeint ist, dass beim Termin kein Fehler zu finden war. Sätze wie „sodass der Staubsauger konnte repariert werden“ oder „und repariert. Konnte repariert werden.“ zeigen, dass das Ergebnis besser als eigener Satz steht. „daher“ bleibt für Gründe, warum etwas nicht repariert wurde.
+* Seit dem 30.12.2026 endet ein Befund der KI mit einem Hinweis nach der KI-Verordnung <<adr-0093>>. Deshalb werden alle Befunde der KI von 2024 und 2025 nach den neuen Regeln neu geschrieben. Erneut geprüft werden nur die, bei denen sich mehr als der Hinweis ändert.
+
+.Präzision und Trefferquote je Feld in den drei Kontrollen
+[cols="3,2,2,2,2,2,2",options="header"]
 |===
-|Feld |Präzision 2024 |Trefferquote 2024 |Präzision 2025 Q1 |Trefferquote 2025 Q1
-|Art des Geräts |93 % |93 % |88 % |87 %
-|Stromversorgung |92 % |66 % |89 % |62 %
-|Befund |89 % |91 % |82 % |79 %
-|Alter in Jahren |30 % |23 % |100 % |100 %
-|Baujahr |– |0 % |– |0 %
+|Feld |Präzision 2024 |Trefferquote 2024 |Präzision 2025 Q1 |Trefferquote 2025 Q1 |Präzision 2025 ab April |Trefferquote 2025 ab April
+|Art des Geräts |93 % |93 % |88 % |87 % |90 % |87 %
+|Stromversorgung |92 % |66 % |89 % |62 % |84 % |81 %
+|Befund |89 % |91 % |82 % |79 % |92 % |92 %
+|Alter in Jahren |30 % |23 % |100 % |100 % |100 % |82 %
+|Baujahr |– |0 % |– |0 % |100 % |64 %
 |===
 
-Die beiden Runden sind nicht direkt vergleichbar. Es sind andere Geräte, Runde 2 lief schon mit den Regeln aus Runde 1, und beim Befund zählt jede Änderung als falsch, auch eine kleine. Die Summen liegen unter {repo}/eval/results/control-2024/totals.tsv[control-2024] und {repo}/eval/results/control-2025-q1/totals.tsv[control-2025-q1], daneben je Eintrag des Katalogs in `counts.tsv`, je Ticket in `control.tsv` und die Korrekturen in `corrections.tsv` <<adr-0002>>.
+Die Runden sind nicht direkt vergleichbar. Es sind andere Geräte, jede Runde lief schon mit den Regeln der vorigen, und beim Befund zählt jede Änderung als falsch, auch eine kleine. Die Summen liegen unter {repo}/eval/results/control-2024/totals.tsv[control-2024], {repo}/eval/results/control-2025-q1/totals.tsv[control-2025-q1] und {repo}/eval/results/control-2025/totals.tsv[control-2025], daneben je Eintrag des Katalogs in `counts.tsv`, je Ticket in `control.tsv` und die Korrekturen in `corrections.tsv` <<adr-0002>>.
 
 .Kontrolle der zehn Termine von 2024
 image::../../docs/grafiken/kontrolle-2024-hell.svg[Wie oft MANUEL 2024 richtig lag,width=100%]
 
 .Kontrolle der drei Termine aus dem ersten Quartal 2025
 image::../../docs/grafiken/kontrolle-2025-q1-hell.svg[Wie oft MANUEL 2025 Q1 richtig lag,width=100%]
+
+.Kontrolle der übrigen 13 Termine von 2025
+image::../../docs/grafiken/kontrolle-2025-hell.svg[Wie oft MANUEL 2025 ab April richtig lag,width=100%]
 
 === Wirkung der Aufbereitung
 

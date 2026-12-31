@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='880.00pt' height='500.00pt' viewBox='0 0 880.00 500.00'>
+<style>@media (prefers-color-scheme: dark) {
+[style*='fill: #FCFCFB'] { fill: #1A1A19 !important; }
+[style*='stroke: #FCFCFB'] { stroke: #1A1A19 !important; }
+[style*='fill: #0B0B0B'] { fill: #F0EFEC !important; }
+[style*='stroke: #0B0B0B'] { stroke: #F0EFEC !important; }
+[style*='fill: #52514E'] { fill: #C3C2B7 !important; }
+[style*='stroke: #52514E'] { stroke: #C3C2B7 !important; }
+[style*='fill: #E4E3DF'] { fill: #3A3A37 !important; }
+[style*='stroke: #E4E3DF'] { stroke: #3A3A37 !important; }
+[style*='fill: #B5B4AE'] { fill: #5C5B55 !important; }
+[style*='stroke: #B5B4AE'] { stroke: #5C5B55 !important; }
+[style*='fill: #9A9992'] { fill: #75746E !important; }
+[style*='stroke: #9A9992'] { stroke: #75746E !important; }
+[style*='fill: #2A78D6'] { fill: #3987E5 !important; }
+[style*='stroke: #2A78D6'] { stroke: #3987E5 !important; }
+[style*='fill: #EB6834'] { fill: #D95926 !important; }
+[style*='stroke: #EB6834'] { stroke: #D95926 !important; }
+}</style>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FCFCFB;'/>
+<defs>
+  <clipPath id='cpMC4wMHw4ODAuMDB8MC4wMHw1MDAuMDA='>
+    <rect x='0.00' y='0.00' width='880.00' height='500.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw4ODAuMDB8MC4wMHw1MDAuMDA=)'>
+<rect x='0.00' y='0.00000000000011' width='880.00' height='500.00' style='stroke-width: 1.07; stroke: none; fill: #FCFCFB;' />
+</g>
+<defs>
+  <clipPath id='cpMTEyLjYyfDg1Ni4wOXwxMDEuMDl8Mzk4LjQ3'>
+    <rect x='112.62' y='101.09' width='743.47' height='297.38' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMTEyLjYyfDg1Ni4wOXwxMDEuMDl8Mzk4LjQ3)'>
+<polyline points='112.62,398.47 112.62,101.09 ' style='stroke-width: 0.85; stroke: #E4E3DF; stroke-linecap: butt;' />
+<polyline points='181.12,398.47 181.12,101.09 ' style='stroke-width: 0.85; stroke: #E4E3DF; stroke-linecap: butt;' />
+<polyline points='249.61,398.47 249.61,101.09 ' style='stroke-width: 0.85; stroke: #E4E3DF; stroke-linecap: butt;' />
+<polyline points='318.11,398.47 318.11,101.09 ' style='stroke-width: 0.85; stroke: #E4E3DF; stroke-linecap: butt;' />
+<polyline points='386.60,398.47 386.60,101.09 ' style='stroke-width: 0.85; stroke: #E4E3DF; stroke-linecap: butt;' />
+<polyline points='455.10,398.47 455.10,101.09 ' style='stroke-width: 0.85; stroke: #E4E3DF; stroke-linecap: butt;' />
+<polyline points='523.59,398.47 523.59,101.09 ' style='stroke-width: 0.85; stroke: #E4E3DF; stroke-linecap: butt;' />
+<polyline points='592.08,398.47 592.08,101.09 ' style='stroke-width: 0.85; stroke: #E4E3DF; stroke-linecap: butt;' />
+<polyline points='660.58,398.47 660.58,101.09 ' style='stroke-width: 0.85; stroke: #E4E3DF; stroke-linecap: butt;' />
+<rect x='112.62' y='128.04' width='501.38' height='57.62' style='stroke-width: 1.71; stroke: #FCFCFB; stroke-linecap: butt; stroke-linejoin: miter; fill: #2A78D6;' />
+<rect x='112.62' y='220.97' width='452.06' height='57.62' style='stroke-width: 1.71; stroke: #FCFCFB; stroke-linecap: butt; stroke-linejoin: miter; fill: #2A78D6;' />
+<rect x='112.62' y='313.90' width='534.26' height='57.62' style='stroke-width: 1.71; stroke: #FCFCFB; stroke-linecap: butt; stroke-linejoin: miter; fill: #2A78D6;' />
+<rect x='614.00' y='128.04' width='57.54' height='57.62' style='stroke-width: 1.71; stroke: #FCFCFB; stroke-linecap: butt; stroke-linejoin: miter; fill: #EB6834;' />
+<rect x='564.69' y='220.97' width='87.67' height='57.62' style='stroke-width: 1.71; stroke: #FCFCFB; stroke-linecap: butt; stroke-linejoin: miter; fill: #EB6834;' />
+<rect x='646.88' y='313.90' width='46.58' height='57.62' style='stroke-width: 1.71; stroke: #FCFCFB; stroke-linecap: butt; stroke-linejoin: miter; fill: #EB6834;' />
+<rect x='671.54' y='128.04' width='19.18' height='57.62' style='stroke-width: 1.71; stroke: #FCFCFB; stroke-linecap: butt; stroke-linejoin: miter; fill: #8A5CD6;' />
+<rect x='652.36' y='220.97' width='32.88' height='57.62' style='stroke-width: 1.71; stroke: #FCFCFB; stroke-linecap: butt; stroke-linejoin: miter; fill: #8A5CD6;' />
+<rect x='690.72' y='128.04' width='2.74' height='57.62' style='stroke-width: 1.71; stroke: #FCFCFB; stroke-linecap: butt; stroke-linejoin: miter; fill: #E4E3DF;' />
+<rect x='685.24' y='220.97' width='8.22' height='57.62' style='stroke-width: 1.71; stroke: #FCFCFB; stroke-linecap: butt; stroke-linejoin: miter; fill: #E4E3DF;' />
+<text x='363.31' y='160.58' text-anchor='middle' style='font-size: 10.24px; font-weight: bold;fill: #FFFFFF; font-family: "Nimbus Sans";' textLength='17.06px' lengthAdjust='spacingAndGlyphs'>183</text>
+<text x='338.65' y='253.51' text-anchor='middle' style='font-size: 10.24px; font-weight: bold;fill: #FFFFFF; font-family: "Nimbus Sans";' textLength='17.06px' lengthAdjust='spacingAndGlyphs'>165</text>
+<text x='379.75' y='346.44' text-anchor='middle' style='font-size: 10.24px; font-weight: bold;fill: #FFFFFF; font-family: "Nimbus Sans";' textLength='17.06px' lengthAdjust='spacingAndGlyphs'>195</text>
+<text x='642.77' y='160.58' text-anchor='middle' style='font-size: 10.24px; font-weight: bold;fill: #FFFFFF; font-family: "Nimbus Sans";' textLength='11.38px' lengthAdjust='spacingAndGlyphs'>21</text>
+<text x='608.52' y='253.51' text-anchor='middle' style='font-size: 10.24px; font-weight: bold;fill: #FFFFFF; font-family: "Nimbus Sans";' textLength='11.38px' lengthAdjust='spacingAndGlyphs'>32</text>
+<text x='670.17' y='346.44' text-anchor='middle' style='font-size: 10.24px; font-weight: bold;fill: #FFFFFF; font-family: "Nimbus Sans";' textLength='11.38px' lengthAdjust='spacingAndGlyphs'>17</text>
+<text x='668.80' y='253.51' text-anchor='middle' style='font-size: 10.24px; font-weight: bold;fill: #FFFFFF; font-family: "Nimbus Sans";' textLength='11.38px' lengthAdjust='spacingAndGlyphs'>12</text>
+<text x='705.07' y='154.12' style='font-size: 10.24px;fill: #0B0B0B; font-family: "Nimbus Sans";' textLength='68.16px' lengthAdjust='spacingAndGlyphs'>Präzision 90 %</text>
+<text x='705.07' y='167.03' style='font-size: 10.24px;fill: #0B0B0B; font-family: "Nimbus Sans";' textLength='80.59px' lengthAdjust='spacingAndGlyphs'>Trefferquote 87 %</text>
+<text x='705.07' y='247.05' style='font-size: 10.24px;fill: #0B0B0B; font-family: "Nimbus Sans";' textLength='68.16px' lengthAdjust='spacingAndGlyphs'>Präzision 84 %</text>
+<text x='705.07' y='259.96' style='font-size: 10.24px;fill: #0B0B0B; font-family: "Nimbus Sans";' textLength='80.59px' lengthAdjust='spacingAndGlyphs'>Trefferquote 81 %</text>
+<text x='705.07' y='339.98' style='font-size: 10.24px;fill: #0B0B0B; font-family: "Nimbus Sans";' textLength='68.16px' lengthAdjust='spacingAndGlyphs'>Präzision 92 %</text>
+<text x='705.07' y='352.89' style='font-size: 10.24px;fill: #0B0B0B; font-family: "Nimbus Sans";' textLength='80.59px' lengthAdjust='spacingAndGlyphs'>Trefferquote 92 %</text>
+</g>
+<g clip-path='url(#cpMC4wMHw4ODAuMDB8MC4wMHw1MDAuMDA=)'>
+<text x='107.69' y='346.72' text-anchor='end' style='font-size: 11.00px;fill: #0B0B0B; font-family: "Nimbus Sans";' textLength='34.72px' lengthAdjust='spacingAndGlyphs'>Befund</text>
+<text x='107.69' y='253.79' text-anchor='end' style='font-size: 11.00px;fill: #0B0B0B; font-family: "Nimbus Sans";' textLength='83.78px' lengthAdjust='spacingAndGlyphs'>Stromversorgung</text>
+<text x='107.69' y='160.86' text-anchor='end' style='font-size: 11.00px;fill: #0B0B0B; font-family: "Nimbus Sans";' textLength='70.98px' lengthAdjust='spacingAndGlyphs'>Art des Geräts</text>
+<polyline points='112.62,398.47 856.09,398.47 ' style='stroke-width: 1.07; stroke: #B5B4AE; stroke-linecap: butt;' />
+<text x='112.62' y='410.68' text-anchor='middle' style='font-size: 10.00px;fill: #52514E; font-family: "Nimbus Sans";' textLength='5.56px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='181.12' y='410.68' text-anchor='middle' style='font-size: 10.00px;fill: #52514E; font-family: "Nimbus Sans";' textLength='11.12px' lengthAdjust='spacingAndGlyphs'>25</text>
+<text x='249.61' y='410.68' text-anchor='middle' style='font-size: 10.00px;fill: #52514E; font-family: "Nimbus Sans";' textLength='11.12px' lengthAdjust='spacingAndGlyphs'>50</text>
+<text x='318.11' y='410.68' text-anchor='middle' style='font-size: 10.00px;fill: #52514E; font-family: "Nimbus Sans";' textLength='11.12px' lengthAdjust='spacingAndGlyphs'>75</text>
+<text x='386.60' y='410.68' text-anchor='middle' style='font-size: 10.00px;fill: #52514E; font-family: "Nimbus Sans";' textLength='16.69px' lengthAdjust='spacingAndGlyphs'>100</text>
+<text x='455.10' y='410.68' text-anchor='middle' style='font-size: 10.00px;fill: #52514E; font-family: "Nimbus Sans";' textLength='16.69px' lengthAdjust='spacingAndGlyphs'>125</text>
+<text x='523.59' y='410.68' text-anchor='middle' style='font-size: 10.00px;fill: #52514E; font-family: "Nimbus Sans";' textLength='16.69px' lengthAdjust='spacingAndGlyphs'>150</text>
+<text x='592.08' y='410.68' text-anchor='middle' style='font-size: 10.00px;fill: #52514E; font-family: "Nimbus Sans";' textLength='16.69px' lengthAdjust='spacingAndGlyphs'>175</text>
+<text x='660.58' y='410.68' text-anchor='middle' style='font-size: 10.00px;fill: #52514E; font-family: "Nimbus Sans";' textLength='16.69px' lengthAdjust='spacingAndGlyphs'>200</text>
+<text x='484.36' y='422.89' text-anchor='middle' style='font-size: 10.00px;fill: #52514E; font-family: "Nimbus Sans";' textLength='30.28px' lengthAdjust='spacingAndGlyphs'>Geräte</text>
+<rect x='119.24' y='68.51' width='15.01' height='15.01' style='stroke-width: 1.71; stroke: #FCFCFB; stroke-linecap: butt; stroke-linejoin: miter; fill: #2A78D6;' />
+<rect x='174.10' y='68.51' width='15.01' height='15.01' style='stroke-width: 1.71; stroke: #FCFCFB; stroke-linecap: butt; stroke-linejoin: miter; fill: #EB6834;' />
+<rect x='228.39' y='68.51' width='15.01' height='15.01' style='stroke-width: 1.71; stroke: #FCFCFB; stroke-linecap: butt; stroke-linejoin: miter; fill: #8A5CD6;' />
+<rect x='280.77' y='68.51' width='15.01' height='15.01' style='stroke-width: 1.71; stroke: #FCFCFB; stroke-linecap: butt; stroke-linejoin: miter; fill: #E4E3DF;' />
+<text x='140.86' y='79.65' style='font-size: 10.00px;fill: #52514E; font-family: "Nimbus Sans";' textLength='26.62px' lengthAdjust='spacingAndGlyphs'>richtig</text>
+<text x='195.73' y='79.65' style='font-size: 10.00px;fill: #52514E; font-family: "Nimbus Sans";' textLength='26.05px' lengthAdjust='spacingAndGlyphs'>falsch</text>
+<text x='250.01' y='79.65' style='font-size: 10.00px;fill: #52514E; font-family: "Nimbus Sans";' textLength='24.14px' lengthAdjust='spacingAndGlyphs'>fehlte</text>
+<text x='302.39' y='79.65' style='font-size: 10.00px;fill: #52514E; font-family: "Nimbus Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>leer</text>
+<text x='23.91' y='47.32' style='font-size: 12.00px;fill: #52514E; font-family: "Nimbus Sans";' textLength='621.41px' lengthAdjust='spacingAndGlyphs'>212 Geräte aus 13 Terminen des Repair Café vom 05.04. bis 20.12.2025, jedes von Hand geprüft. Stand 31.12.2026.</text>
+<text x='23.91' y='29.60' style='font-size: 16.00px; font-weight: bold;fill: #0B0B0B; font-family: "Nimbus Sans";' textLength='207.14px' lengthAdjust='spacingAndGlyphs'>Wie oft MANUEL richtig lag</text>
+<text x='23.91' y='445.58' style='font-size: 9.00px;fill: #52514E; font-family: "Nimbus Sans";' textLength='458.61px' lengthAdjust='spacingAndGlyphs'>Richtig heißt, der Wert von MANUEL blieb nach der Prüfung stehen. Falsch heißt, er wurde geändert oder gelöscht.</text>
+<text x='23.91' y='459.08' style='font-size: 9.00px;fill: #52514E; font-family: "Nimbus Sans";' textLength='492.86px' lengthAdjust='spacingAndGlyphs'>Fehlte heißt, MANUEL hat nichts eingetragen, bei der Prüfung kam ein Wert dazu. Leer heißt, das Feld blieb bei beiden leer.</text>
+<text x='23.91' y='472.58' style='font-size: 9.00px;fill: #52514E; font-family: "Nimbus Sans";' textLength='593.41px' lengthAdjust='spacingAndGlyphs'>Präzision ist der Anteil der Werte von MANUEL, die stimmen. Trefferquote ist der Anteil der Werte nach der Prüfung, die MANUEL schon richtig hatte.</text>
+<text x='23.91' y='486.08' style='font-size: 9.00px;fill: #52514E; font-family: "Nimbus Sans";' textLength='691.00px' lengthAdjust='spacingAndGlyphs'>Als Wert von MANUEL zählen die KI-Agenten, die Websuche und die Vorschläge aus dem Katalog. Beim Befund zählt jede Änderung nach der KI als falsch, auch eine kleine.</text>
+</g>
+</g>
+</svg>

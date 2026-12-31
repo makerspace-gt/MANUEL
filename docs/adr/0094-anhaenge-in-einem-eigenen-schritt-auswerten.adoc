@@ -1,0 +1,73 @@
+ifndef::repo[:repo: https://github.com/makerspace-gt/MANUEL/blob/main]
+[[adr-0094]]
+= 0094 Anhänge in einem eigenen Schritt auswerten
+
+[horizontal]
+Status:: angenommen
+Datum:: 2026-12-31
+Beteiligte:: Michael Prange
+
+== Kontext und Problem
+
+Nach xref:0034-jedes-geraet-mit-ticket-und-typenschild-erfassen.adoc[ADR 34] schicken Gäste ein Foto vom Typenschild, und Engagierte fotografieren am Tisch. Dazu kommen Bilder von Schäden und manchmal PDFs. Sprachnachrichten schreibt Whisper nach xref:0064-voicemails-lokal-transkribieren.adoc[ADR 64] als Text ins Ticket.
+
+Die Agenten von MANUEL sehen keinen Anhang. Den Kontext baut `Service::AI::Agent::Run::Context::Entity` in Zammad 7.3, und der nimmt von jeder Nachricht nur `body_as_text`. Die Texterkennung von Zammad in `Service::AI::Ticket::PreProcessArticleContent` nutzen nur Zusammenfassung, Wissensdatenbank, Embeddings und Tools. Bei uns ist sie außerdem aus, `setup_providers.rb` in der Rolle für Zammad in docker-compose-server setzt `default_ocr` auf false.
+
+Neben Qwen4 liegt auf MANUEL `mmproj-BF16.gguf`, laut `gufo serve llm --help` lädt Gufo es automatisch. Ob die Schnittstelle Bilder annimmt und Typenschilder zuverlässig liest, ist nicht getestet.
+
+Wie berücksichtigen die Agenten alle Anhänge?
+
+== Entscheidungskriterien
+
+* Alle Arten von Anhängen, nicht nur Text in Bildern
+* Kein Anhang verlässt das Haus, siehe xref:0048-keine-personenbezogenen-daten-nach-aussen-geben.adoc[ADR 48]
+* Nachvollziehbar für das Team, wie die Notiz der Websuche nach xref:0087-art-nach-den-details-bestimmen-und-details-per-websuche-ergaenzen.adoc[ADR 87]
+
+== Betrachtete Optionen
+
+* Texterkennung von Zammad für die Agenten einschalten
+* Eigener Schritt „Anhänge“ in der Kette
+* Beides
+
+== Entscheidung
+
+Gewählt wurde „Eigener Schritt „Anhänge“ in der Kette“.
+
+* {repo}/zammad/set_run.rb[set_run.rb] bekommt einen Schritt `attachments` vor den ersten Details, die Kette aus xref:0091-laeufe-am-satz-aus-n8n-per-ssh-starten.adoc[ADR 91] ruft ihn mit auf.
+* Bilder gehen mit einem eigenen Prompt an Gufo. Er fragt nach Marke, Bezeichnung und Datumscode vom Typenschild und beschreibt sichtbare Schäden. Text aus PDFs wird direkt gelesen.
+* Das Ergebnis steht als interne Notiz „Auswertung der Anhänge“ im Ticket. Die Agenten lesen sie wie die Notiz der Websuche. Wie bei der Websuche läuft der Schritt je Ticket nur einmal, solange keine neuen Anhänge dazukommen.
+* Ortsdaten in Bildern werden nicht ausgewertet.
+* Gebaut wird nach der Kontrolle von 2025 und nach einem Test mit echten Fotos von Typenschildern, ob Qwen4 sie liest. Der Test braucht die GPU und wird vorher abgesprochen.
+
+== Konsequenzen
+
+* Gut, weil jede Art von Anhang zählt und das Team in der Notiz sieht, was gelesen wurde.
+* Gut, weil Marke und Bezeichnung vom Typenschild die Websuche und die Art genauer machen.
+* Schlecht, weil der Schritt nur in der Kette läuft, nicht beim Klick auf ein Makro.
+* Schlecht, weil jedes Bild Zeit auf der GPU kostet und Gufo nur eine Anfrage zugleich bearbeitet.
+* Schlecht, weil die Beschreibung eines Schadens falsch sein kann. Sie ist ein Hinweis für die Agenten, kein Befund.
+
+== Vor- und Nachteile der Optionen
+
+=== Texterkennung von Zammad für die Agenten einschalten
+
+* Gut, weil wenig Code nötig ist und Zammad das Ergebnis je Datei speichert.
+* Gut, weil es auch beim Klick wirkt.
+* Schlecht, weil es nur Bilder erfasst und nur Text darin liest, ein Foto vom Schaden liefert wenig.
+* Schlecht, weil ein Modul den Kontext der Agenten in Zammad ändern müsste.
+
+=== Eigener Schritt „Anhänge“ in der Kette
+
+* Gut, weil Prompt und Arten von Anhängen in unserer Hand sind.
+* Schlecht, weil es mehr Code ist.
+
+=== Beides
+
+* Gut, weil Klick und Kette abgedeckt sind.
+* Schlecht, weil zwei Wege dasselbe Bild auswerten.
+
+== Quellen
+
+* {repo}/quellen/zammad/app/services/service/ai/agent/run/context/entity.rb?plain=1#L101-L115[Zammad, Kontext der Agenten nur aus body_as_text]
+* {repo}/quellen/zammad/app/services/service/ai/ticket/pre_process_article_content.rb?plain=1#L134-L147[Zammad, Texterkennung je Bild]
+* Hilfe von `gufo serve llm` auf MANUEL am 31.12.2026, Option `--mmproj`

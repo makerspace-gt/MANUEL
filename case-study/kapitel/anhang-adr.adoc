@@ -191,5 +191,7 @@ include::../../docs/adr/0092-agenten-nach-der-kontrolle-von-2025-q1-nachschaerfe
 
 include::../../docs/adr/0093-ki-befunde-nach-ai-act-kennzeichnen.adoc[]
 
+include::../../docs/adr/0094-anhaenge-in-einem-eigenen-schritt-auswerten.adoc[]
+
 :leveloffset: -2
 :sectnums:

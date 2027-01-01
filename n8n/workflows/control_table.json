@@ -423,7 +423,7 @@
       ],
       "parameters": {
         "operation": "write",
-        "fileName": "=/home/node/.n8n-files/evaluations/{{ $('set tags').first().json.tags.join('_') }}_control-{{ $now.toFormat(\"yyyy-LL-dd'T'HHmm\") }}.tsv",
+        "fileName": "=/home/node/.n8n-files/evaluations/{{ (t => t.length > 10 ? t[0] + '_bis_' + t.at(-1) : t.join('_'))($('set tags').first().json.tags) }}_control-{{ $now.toFormat(\"yyyy-LL-dd'T'HHmm\") }}.tsv",
         "options": {}
       }
     }

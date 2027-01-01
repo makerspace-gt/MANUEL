@@ -23,6 +23,7 @@ Die Spalten haben nach [ADR 29](../docs/adr/0029-zielgruppe-und-sprache-festlege
 | form_ids | IDs der Kategorien im Laufzettel auf reparatur-initiativen.org, die zu diesem Eintrag gehören |
 | status | Entwurf oder bestätigt |
 | title | kurzer Name für den Betreff in Zammad, etwa „elektrische Zahnbürste“ statt „Zahnbürste, elektrisch“, nur bei Namen mit Komma, Schrägstrich oder Klammer, siehe [ADR 67](../docs/adr/0067-betreff-aus-marke-und-art-schreiben.adoc) |
+| anstiftung_top_category, anstiftung_category | Oberkategorie und Unterkategorie im Laufzettel der anstiftung, Namen der dritten Stelle im Schlüssel aus [kategorien.csv](../quellen/anstiftung/kategorien.csv) |
 
 ## Schlüssel
 

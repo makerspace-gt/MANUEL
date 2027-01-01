@@ -12,7 +12,8 @@ the number of the ORA group, then the id of the category on Restarters.net, then
 form, at the end our own distinction where we split a category of anstiftung. The Restarters id 0
 means that the size of the device decides, as for laptops and flat screens. The column
 restarters_category must be the name of that id, and the id must have power exactly when the ORA
-group has. Each ID of the form belongs to exactly one entry without its own distinction. A name with
+group has. anstiftung_top_category and anstiftung_category are the names of the leading ID of the form.
+Each ID of the form belongs to exactly one entry without its own distinction. A name with
 comma, slash or brackets needs a title for the ticket subject, and the title has none of them. The
 preferred names in equivalents.tsv must be entries in the catalog. A confirmed entry needs
 name_en, ora_group, restarters_category and power. When Zammad itself translates a name_en, the field in
@@ -31,6 +32,7 @@ CATALOG = Path("katalog/kategorien.tsv")
 ORA_GROUPS = Path("eval/decision/ora-gruppen.tsv")
 EQUIVALENT = Path("eval/decision/equivalents.tsv")
 RESTARTERS = Path("quellen/restarters/kategorien.csv")
+FORM = Path("quellen/anstiftung/kategorien.csv")
 ZAMMAD_PO = Path("quellen/zammad/i18n/zammad.de-de.po")
 KEY_PATTERN = re.compile(r"(\d+)\.(\d+)\.(\d+)(\.\d+)?")
 POWER = {"230 V", "mit Netzteil", "Batterie", "Akku", "ohne Kabel (Mechanik)"}
@@ -46,6 +48,7 @@ def main():
     groups = {line.split("\t")[1]: line.split("\t")[0] for line in ORA_GROUPS.read_text(encoding="utf-8").splitlines()
               if line and not line.startswith("#")}
     restarters = {row["id"]: row for row in csv.DictReader(RESTARTERS.open(encoding="utf-8"))}
+    form = {row["id"]: row for row in csv.DictReader(FORM.open(encoding="utf-8"))}
     rows = list(csv.DictReader(CATALOG.open(encoding="utf-8"), delimiter="\t"))
     owner = {}
     problems = []
@@ -72,6 +75,9 @@ def main():
                 problems.append(f"{row['name']}: Strom der Kategorie {match[2]} bei Restarters passt nicht zur ORA-Gruppe")
             if match[3] not in ids:
                 problems.append(f"{row['name']}: führende ID {match[3]} fehlt in form_ids")
+            category = form.get(match[3], {"top_category": "", "category": ""})
+            if (row["anstiftung_top_category"], row["anstiftung_category"]) != (category["top_category"], category["category"]):
+                problems.append(f"{row['name']}: anstiftung_top_category oder anstiftung_category passt nicht zur ID {match[3]} im Schlüssel")
             if not match[4]:
                 for i in ids:
                     other = base.setdefault(i, row["name"])

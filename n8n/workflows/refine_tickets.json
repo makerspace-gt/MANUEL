@@ -56,8 +56,8 @@
         }
       },
       "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 2000,
+      "maxTries": 5,
+      "waitBetweenTries": 5000,
       "credentials": { "httpHeaderAuth": { "id": "manuelZammadApi0", "name": "Zammad API" } }
     },
     {
@@ -127,11 +127,11 @@
             { "name": "o_id", "value": "={{ $json.id }}" }
           ]
         },
-        "options": { "batching": { "batch": { "batchSize": 10, "batchInterval": 500 } } }
+        "options": { "batching": { "batch": { "batchSize": 5, "batchInterval": 1000 } } }
       },
       "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 2000,
+      "maxTries": 5,
+      "waitBetweenTries": 5000,
       "credentials": { "httpHeaderAuth": { "id": "manuelZammadApi0", "name": "Zammad API" } }
     },
     {
@@ -174,11 +174,11 @@
         "url": "=https://helpdesk.makerspace-gt.de/api/v1/ticket_history/{{ $json.id }}",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
-        "options": { "batching": { "batch": { "batchSize": 10, "batchInterval": 500 } } }
+        "options": { "batching": { "batch": { "batchSize": 5, "batchInterval": 1000 } } }
       },
       "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 2000,
+      "maxTries": 5,
+      "waitBetweenTries": 5000,
       "credentials": { "httpHeaderAuth": { "id": "manuelZammadApi0", "name": "Zammad API" } }
     },
     {
@@ -352,11 +352,11 @@
         "url": "=https://helpdesk.makerspace-gt.de/api/v1/tickets/{{ $json.id }}",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
-        "options": { "batching": { "batch": { "batchSize": 10, "batchInterval": 500 } } }
+        "options": { "batching": { "batch": { "batchSize": 5, "batchInterval": 1000 } } }
       },
       "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 2000,
+      "maxTries": 5,
+      "waitBetweenTries": 5000,
       "credentials": { "httpHeaderAuth": { "id": "manuelZammadApi0", "name": "Zammad API" } }
     },
     {
@@ -369,11 +369,11 @@
         "url": "=https://helpdesk.makerspace-gt.de/api/v1/ticket_history/{{ $json.id }}",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
-        "options": { "batching": { "batch": { "batchSize": 10, "batchInterval": 500 } } }
+        "options": { "batching": { "batch": { "batchSize": 5, "batchInterval": 1000 } } }
       },
       "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 2000,
+      "maxTries": 5,
+      "waitBetweenTries": 5000,
       "credentials": { "httpHeaderAuth": { "id": "manuelZammadApi0", "name": "Zammad API" } }
     },
     {

@@ -95,8 +95,8 @@
         }
       },
       "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 2000,
+      "maxTries": 5,
+      "waitBetweenTries": 5000,
       "credentials": {
         "httpHeaderAuth": {
           "id": "manuelZammadApi0",
@@ -200,15 +200,15 @@
         "options": {
           "batching": {
             "batch": {
-              "batchSize": 10,
-              "batchInterval": 500
+              "batchSize": 5,
+              "batchInterval": 1000
             }
           }
         }
       },
       "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 2000,
+      "maxTries": 5,
+      "waitBetweenTries": 5000,
       "credentials": {
         "httpHeaderAuth": {
           "id": "manuelZammadApi0",
@@ -281,15 +281,15 @@
         "options": {
           "batching": {
             "batch": {
-              "batchSize": 10,
-              "batchInterval": 500
+              "batchSize": 5,
+              "batchInterval": 1000
             }
           }
         }
       },
       "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 2000,
+      "maxTries": 5,
+      "waitBetweenTries": 5000,
       "credentials": {
         "httpHeaderAuth": {
           "id": "manuelZammadApi0",
@@ -313,15 +313,15 @@
         "options": {
           "batching": {
             "batch": {
-              "batchSize": 10,
-              "batchInterval": 500
+              "batchSize": 5,
+              "batchInterval": 1000
             }
           }
         }
       },
       "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 2000,
+      "maxTries": 5,
+      "waitBetweenTries": 5000,
       "credentials": {
         "httpHeaderAuth": {
           "id": "manuelZammadApi0",
